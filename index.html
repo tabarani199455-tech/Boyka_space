@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>سوليتير القمم الثلاث</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Boyka Solitaire" />
+  <meta name="application-name" content="Boyka Solitaire" />
+  <meta name="theme-color" content="#4a040c" />
+  <title>Boyka Solitaire</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='40%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%239e1526'/%3E%3Cstop offset='100%25' stop-color='%233b040a'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='50%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='18' y='18' width='476' height='476' rx='96' fill='none' stroke='url(%23gold)' stroke-width='14'/%3E%3Crect x='135' y='96' width='170' height='235' rx='22' transform='rotate(-12 220 213)' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='6'/%3E%3Crect x='205' y='96' width='170' height='235' rx='22' transform='rotate(10 290 213)' fill='%23ffffff' stroke='%23fbbf24' stroke-width='8'/%3E%3Ctext x='295' y='235' font-family='Arial,sans-serif' font-weight='900' font-size='115' text-anchor='middle' fill='%23d90429'%3E%E2%99%A5%3C/text%3E%3Cpath d='M180 355 L210 315 L256 345 L302 315 L332 355 Z' fill='url(%23gold)'/%3E%3Ctext x='256' y='438' font-family='Arial,sans-serif' font-weight='900' font-size='74' letter-spacing='4' text-anchor='middle' fill='url(%23gold)'%3EBOYKA%3C/text%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="web-manifest-link" rel="manifest" href="" />
   <style>
     :root {
       --bg-crimson-dark: #4a040c;
@@ -1271,7 +1279,16 @@
       .gold-coin, .gold-restart-btn { width: 34px; height: 34px; }
       .combo-num { font-size: 14px; }
       .progress-pill { font-size: 11px; padding: 4px 8px; }
-      .modal-card { padding: 14px 16px; max-height: 92dvh; overflow-y: auto; }
+      .modal-backdrop { padding: 6px; align-items: center; }
+      .modal-card { padding: 10px 14px; max-height: 94dvh; overflow-y: auto; max-width: 440px; }
+      .modal-title { font-size: 18px; }
+      .modal-subtitle { margin: 3px 0 8px; font-size: 11px; }
+      .mode-tabs { margin-bottom: 8px; }
+      .mode-tab-btn { padding: 7px 6px; font-size: 12px; }
+      .rounds-grid { gap: 5px; margin-bottom: 8px; }
+      .round-choice-btn { padding: 6px 4px; font-size: 12px; }
+      .custom-round-row { padding: 5px 10px; margin-bottom: 8px; font-size: 11px; }
+      .modal-btn { padding: 9px; font-size: 14px; }
       .modal-badge { display: none; }
     }
   </style>
@@ -1283,7 +1300,7 @@
     <!-- Top Utility Header -->
     <header class="top-bar">
       <div style="display:flex;align-items:center;gap:8px;">
-        <div class="title-pill">سوليتير القمم الثلاث</div>
+        <div class="title-pill" style="direction:ltr;">Boyka Solitaire</div>
         <button id="btn-open-account" class="account-chip-btn" type="button" title="حسابي">
           <span id="header-account-avatar">👑</span>
           <span id="header-account-name">تسجيل / حساب</span>
@@ -1469,8 +1486,28 @@
       <div class="suit-watermark"></div>
       <div class="home-screen-card">
         <div>
-          <div class="home-logo-emblem">♠️ ♥️ ♣️ ♦️</div>
-          <h1 class="home-main-title">سوليتير القمم الثلاث</h1>
+          <div class="home-logo-emblem" style="display:flex;justify-content:center;margin-bottom:6px;">
+            <svg width="64" height="64" viewBox="0 0 512 512" style="border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.65);border:2px solid #fde047;">
+              <defs>
+                <radialGradient id="logoBg" cx="50%" cy="40%" r="65%">
+                  <stop offset="0%" stop-color="#9e1526"/>
+                  <stop offset="100%" stop-color="#3b040a"/>
+                </radialGradient>
+                <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fffbeb"/>
+                  <stop offset="50%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+              </defs>
+              <rect width="512" height="512" rx="112" fill="url(#logoBg)"/>
+              <rect x="135" y="90" width="170" height="235" rx="22" transform="rotate(-12 220 207)" fill="#ffffff" stroke="#cbd5e1" stroke-width="6"/>
+              <rect x="205" y="90" width="170" height="235" rx="22" transform="rotate(10 290 207)" fill="#ffffff" stroke="#fbbf24" stroke-width="8"/>
+              <text x="295" y="230" font-family="Arial,sans-serif" font-weight="900" font-size="115" text-anchor="middle" fill="#d90429">♥</text>
+              <path d="M180 352 L210 312 L256 342 L302 312 L332 352 Z" fill="url(#logoGold)"/>
+              <text x="256" y="438" font-family="Arial,sans-serif" font-weight="900" font-size="76" letter-spacing="4" text-anchor="middle" fill="url(#logoGold)">BOYKA</text>
+            </svg>
+          </div>
+          <h1 class="home-main-title" style="direction:ltr;">Boyka Solitaire</h1>
           <p class="home-sub-tagline">تحدي السرعة والذكاء • فردي أو جماعي أون لاين</p>
 
           <div id="home-profile-card" class="home-profile-banner" title="إدارة الحساب">
@@ -2091,61 +2128,80 @@
         conns: {},
         hostConn: null,
         init: function () {
-          if (this.peer || typeof Peer === "undefined") return;
-          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var code = "";
-          for (var i = 0; i < 5; i++) {
-            code += chars.charAt(Math.floor(Math.random() * chars.length));
+          try {
+            if (this.peer) return;
+            var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            var code = "";
+            for (var i = 0; i < 5; i++) {
+              code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            if (!state.myPeerId) state.myPeerId = code;
+            if (myRoomCodeEl) myRoomCodeEl.textContent = state.myPeerId;
+
+            if (typeof Peer === "undefined") {
+              if (onlineStatusText) {
+                onlineStatusText.style.color = "#fca5a5";
+                onlineStatusText.textContent = "تعذر تحميل خدمة الأون لاين، تأكد من اتصالك بالإنترنت وأعد المحاولة.";
+              }
+              return;
+            }
+
+            var peerConfig = {
+              debug: 0,
+              config: {
+                iceServers: [
+                  { urls: "stun:stun.l.google.com:19302" },
+                  { urls: "stun:stun1.l.google.com:19302" },
+                  { urls: "stun:stun2.l.google.com:19302" }
+                ]
+              }
+            };
+
+            this.peer = new Peer(state.myPeerId, peerConfig);
+
+            this.peer.on("open", function (id) {
+              state.myPeerId = id;
+              if (myRoomCodeEl) myRoomCodeEl.textContent = id;
+              if (onlineStatusText) {
+                onlineStatusText.style.color = "#bae6fd";
+                onlineStatusText.textContent = "غرفتك جاهزة (حتى 4 لاعبين). شارك الكود أو انضم لغرفة.";
+              }
+            });
+
+            this.peer.on("connection", function (incomingConn) {
+              if (!state.isHost) {
+                incomingConn.close();
+                return;
+              }
+              var currentCount = 1 + Object.keys(state.playersMap).length;
+              if (currentCount >= 4) {
+                incomingConn.on("open", function () {
+                  incomingConn.send({ type: "ROOM_FULL" });
+                  setTimeout(function () { incomingConn.close(); }, 300);
+                });
+                return;
+              }
+              net.attachHostClient(incomingConn);
+            });
+
+            this.peer.on("error", function (err) {
+              var reason = "تعذر الاتصال بالخادم.";
+              if (err && err.type === "peer-unavailable") {
+                reason = "كود الغرفة غير موجود أو صاحب الغرفة لم يفتح صفحة الأون لاين بعد.";
+              } else if (err && err.type === "network") {
+                reason = "انقطع الاتصال بالإنترنت.";
+              }
+              if (onlineStatusText) {
+                onlineStatusText.style.color = "#fca5a5";
+                onlineStatusText.textContent = reason;
+              }
+            });
+          } catch (e) {
+            if (onlineStatusText) {
+              onlineStatusText.style.color = "#fca5a5";
+              onlineStatusText.textContent = "حدث خطأ أثناء تهيئة الأون لاين.";
+            }
           }
-          state.myPeerId = code;
-          myRoomCodeEl.textContent = code;
-
-          var peerConfig = {
-            debug: 0,
-            config: {
-              iceServers: [
-                { urls: "stun:stun.l.google.com:19302" },
-                { urls: "stun:stun1.l.google.com:19302" },
-                { urls: "stun:stun2.l.google.com:19302" }
-              ]
-            }
-          };
-
-          this.peer = new Peer(code, peerConfig);
-
-          this.peer.on("open", function (id) {
-            state.myPeerId = id;
-            myRoomCodeEl.textContent = id;
-            onlineStatusText.style.color = "#bae6fd";
-            onlineStatusText.textContent = "غرفتك جاهزة (حتى 4 لاعبين). شارك الكود أو انضم لغرفة.";
-          });
-
-          this.peer.on("connection", function (incomingConn) {
-            if (!state.isHost) {
-              incomingConn.close();
-              return;
-            }
-            var currentCount = 1 + Object.keys(state.playersMap).length;
-            if (currentCount >= 4) {
-              incomingConn.on("open", function () {
-                incomingConn.send({ type: "ROOM_FULL" });
-                setTimeout(function () { incomingConn.close(); }, 300);
-              });
-              return;
-            }
-            net.attachHostClient(incomingConn);
-          });
-
-          this.peer.on("error", function (err) {
-            var reason = "تعذر الاتصال بالخادم.";
-            if (err && err.type === "peer-unavailable") {
-              reason = "كود الغرفة غير موجود أو صاحب الغرفة لم يفتح صفحة الأون لاين بعد.";
-            } else if (err && err.type === "network") {
-              reason = "انقطع الاتصال بالإنترنت.";
-            }
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = reason;
-          });
         },
         join: function (targetCode) {
           var cleanCode = (targetCode || "").trim().toUpperCase();
@@ -3065,8 +3121,8 @@
         tabOnlineBtn.classList.add("active");
         tabSoloBtn.classList.remove("active");
         onlineSetupBox.classList.remove("hidden");
-        net.init();
         updateLobbyPlayersUI();
+        net.init();
       });
 
       if (playerNameInput) {
@@ -3250,10 +3306,109 @@
       });
 
       window.addEventListener("load", function () {
+        generateAppIcons();
         updateAccountUI();
         renderHUD();
         updateTimerUI();
       });
+
+      function generateAppIcons() {
+        try {
+          var canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          var ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          // Crimson Casino Background
+          var bgGrad = ctx.createRadialGradient(256, 200, 40, 256, 256, 360);
+          bgGrad.addColorStop(0, "#9e1526");
+          bgGrad.addColorStop(1, "#3b040a");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          // Gold Border
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 18;
+          ctx.strokeRect(18, 18, 476, 476);
+
+          // Back Card (Left tilted)
+          ctx.save();
+          ctx.translate(215, 200);
+          ctx.rotate(-0.22);
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.roundRect(-80, -110, 160, 220, 20);
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.stroke();
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "900 72px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("♠", 0, 20);
+          ctx.restore();
+
+          // Front Card (Right tilted)
+          ctx.save();
+          ctx.translate(295, 200);
+          ctx.rotate(0.18);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(-80, -110, 160, 220, 20);
+          ctx.fill();
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = "#fbbf24";
+          ctx.stroke();
+          ctx.fillStyle = "#d90429";
+          ctx.font = "900 84px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("♥", 0, 28);
+          ctx.restore();
+
+          // Crown Emblem
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.moveTo(186, 356);
+          ctx.lineTo(212, 318);
+          ctx.lineTo(256, 346);
+          ctx.lineTo(300, 318);
+          ctx.lineTo(326, 356);
+          ctx.closePath();
+          ctx.fill();
+
+          // BOYKA Title
+          ctx.fillStyle = "#fde047";
+          ctx.font = "900 74px Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("BOYKA", 256, 434);
+
+          ctx.fillStyle = "#fef3c7";
+          ctx.font = "700 28px Arial, sans-serif";
+          ctx.fillText("SOLITAIRE", 256, 472);
+
+          var pngDataUrl = canvas.toDataURL("image/png");
+          var appleLink = document.getElementById("apple-touch-icon-link");
+          if (appleLink) appleLink.href = pngDataUrl;
+
+          var manifestObj = {
+            name: "Boyka Solitaire",
+            short_name: "Boyka Solitaire",
+            start_url: ".",
+            display: "standalone",
+            orientation: "landscape",
+            background_color: "#4a040c",
+            theme_color: "#4a040c",
+            icons: [
+              { src: pngDataUrl, sizes: "512x512", type: "image/png" }
+            ]
+          };
+          var manifestLink = document.getElementById("web-manifest-link");
+          if (manifestLink) {
+            manifestLink.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifestObj));
+          }
+        } catch (e) {}
+      }
 
       function tryLockLandscape() {
         try {
