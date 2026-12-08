@@ -28,27 +28,27 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
       overflow: hidden;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg-crimson-dark);
       color: #ffffff;
     }
 
-    /* Main Crimson Felt Container */
     .casino-felt {
       position: relative;
       width: 100%;
-      height: 100%;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       background: radial-gradient(circle at 50% 40%, var(--bg-crimson-light) 0%, var(--bg-crimson-mid) 52%, var(--bg-crimson-dark) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      direction: ltr; /* Keep board geometry consistent */
+      direction: ltr;
     }
 
-    /* Subtle Repeating Card-Suit Watermark */
     .suit-watermark {
       position: absolute;
       inset: 0;
@@ -58,14 +58,13 @@
       background-size: 110px 110px;
     }
 
-    /* Top Utility Bar */
     .top-bar {
       position: relative;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px 2px;
+      padding: 4px 14px 0;
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
@@ -104,13 +103,8 @@
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
-    .pill-btn:hover {
-      background: rgba(0, 0, 0, 0.72);
-    }
-
-    .pill-btn:active {
-      transform: scale(0.94);
-    }
+    .pill-btn:hover { background: rgba(0, 0, 0, 0.72); }
+    .pill-btn:active { transform: scale(0.94); }
 
     .icon-circle-btn {
       width: 34px;
@@ -127,11 +121,8 @@
       transition: transform 0.12s ease;
     }
 
-    .icon-circle-btn:active {
-      transform: scale(0.94);
-    }
+    .icon-circle-btn:active { transform: scale(0.94); }
 
-    /* Main Playfield Stage */
     .board-area {
       position: relative;
       flex: 1;
@@ -150,7 +141,6 @@
       height: 100%;
     }
 
-    /* Ornate Blue Card Back */
     .card-back {
       background-color: #ffffff;
       border-radius: 9px;
@@ -185,7 +175,6 @@
       pointer-events: none;
     }
 
-    /* High-Contrast Playing Card Face */
     .card-face {
       background: linear-gradient(175deg, #ffffff 0%, #f8fafc 100%);
       border-radius: 9px;
@@ -209,13 +198,8 @@
       position: relative;
     }
 
-    .suit-red {
-      color: #d90429;
-    }
-
-    .suit-black {
-      color: #0f172a;
-    }
+    .suit-red { color: #d90429; }
+    .suit-black { color: #0f172a; }
 
     .corner-pip {
       display: flex;
@@ -228,25 +212,10 @@
       padding: 1px 2px;
     }
 
-    .corner-top {
-      align-self: flex-start;
-    }
-
-    .corner-bottom {
-      align-self: flex-end;
-      transform: rotate(180deg);
-    }
-
-    .corner-rank {
-      font-weight: 900;
-      letter-spacing: -0.04em;
-    }
-
-    .corner-suit {
-      font-weight: 800;
-      line-height: 1;
-      margin-top: 1px;
-    }
+    .corner-top { align-self: flex-start; }
+    .corner-bottom { align-self: flex-end; transform: rotate(180deg); }
+    .corner-rank { font-weight: 900; letter-spacing: -0.04em; }
+    .corner-suit { font-weight: 800; line-height: 1; margin-top: 1px; }
 
     .center-artwork {
       position: absolute;
@@ -270,9 +239,7 @@
       z-index: 50 !important;
     }
 
-    .card-playable:active {
-      transform: translateY(-2px) scale(0.97);
-    }
+    .card-playable:active { transform: translateY(-2px) scale(0.97); }
 
     .card-hint {
       animation: hintPulse 1.05s infinite ease-in-out;
@@ -286,18 +253,14 @@
       50% { transform: translateY(-8px) scale(1.05); }
     }
 
-    .card-flip-in {
-      animation: flipReveal 0.3s ease-out forwards;
-    }
+    .card-flip-in { animation: flipReveal 0.3s ease-out forwards; }
 
     @keyframes flipReveal {
       0% { transform: scaleX(0.15) scaleY(0.95); }
       100% { transform: scaleX(1) scaleY(1); }
     }
 
-    .card-shake {
-      animation: shakeX 0.28s ease-in-out;
-    }
+    .card-shake { animation: shakeX 0.28s ease-in-out; }
 
     @keyframes shakeX {
       0%, 100% { transform: translateX(0); }
@@ -305,41 +268,19 @@
       75% { transform: translateX(6px); }
     }
 
-    /* Gift Boxes */
-    .gift-bob {
-      animation: giftFloat 2.5s ease-in-out infinite;
-    }
-
-    @keyframes giftFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .gift-unlocked {
-      animation: giftPop 0.65s ease-out forwards;
-    }
-
-    @keyframes giftPop {
-      0% { transform: scale(1) rotate(0deg); opacity: 1; }
-      45% { transform: scale(1.45) rotate(-8deg); opacity: 1; }
-      100% { transform: scale(0) rotate(12deg) translateY(-25px); opacity: 0; }
-    }
-
-    /* Bottom HUD Footer */
     .hud-footer {
       position: relative;
       z-index: 30;
       width: 100%;
       max-width: 1200px;
-      margin: 0 auto;
-      padding: 4px 10px 10px;
+      margin: -34px auto 0;
+      padding: 0 10px 18px;
       display: grid;
       grid-template-columns: 1.15fr 0.95fr 1.1fr 1.3fr;
-      align-items: end;
+      align-items: center;
       gap: 8px;
     }
 
-    /* Player Stats Card (Bottom Left) */
     .player-card {
       background: rgba(12, 14, 22, 0.85);
       border: 1.5px solid rgba(245, 158, 11, 0.55);
@@ -367,10 +308,7 @@
       box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
     }
 
-    .player-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .player-info { flex: 1; min-width: 0; }
 
     .player-name {
       font-size: 12px;
@@ -407,11 +345,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .player-substats strong {
-      color: #ffffff;
-    }
+    .player-substats strong { color: #ffffff; }
 
-    /* Stock & Waste Piles */
     .piles-group {
       display: flex;
       align-items: center;
@@ -427,21 +362,19 @@
       transition: transform 0.12s ease;
     }
 
-    .stock-btn:active {
-      transform: scale(0.94);
-    }
+    .stock-btn:active { transform: scale(0.94); }
 
     .pile-card-size {
-      width: 68px;
-      height: 96px;
+      width: 102px;
+      height: 140px;
     }
 
     .stock-count-badge {
-      font-size: 24px;
+      font-size: 32px;
       font-weight: 900;
       color: #0f172a;
       background: rgba(255, 255, 255, 0.96);
-      padding: 2px 8px;
+      padding: 3px 11px;
       border-radius: 7px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
       border: 1.5px solid #cbd5e1;
@@ -485,29 +418,12 @@
       padding: 2px;
     }
 
-    .bonus-badge-tag {
-      position: absolute;
-      top: -8px;
-      right: -4px;
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-      color: #451a03;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* Center Timer Capsule */
     .timer-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding-bottom: 2px;
+      justify-content: center;
+      padding-bottom: 6px;
     }
 
     .timer-label {
@@ -562,7 +478,6 @@
       transition: width 0.3s linear;
     }
 
-    /* Bottom Right Controls & Combo Coin */
     .right-hud {
       display: flex;
       align-items: flex-end;
@@ -632,24 +547,54 @@
       transition: transform 0.12s ease;
     }
 
-    .gold-restart-btn:active {
-      transform: scale(0.93);
-    }
+    .gold-restart-btn:active { transform: scale(0.93); }
 
-    /* Online Opponent Bar & Mode Styles */
     .online-opponent-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(12, 14, 22, 0.85);
       border: 1.5px solid #38bdf8;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #e0f2fe;
       direction: rtl;
+    }
+
+    .opp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .lobby-players-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .lobby-player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
     }
 
     .online-status-dot {
@@ -767,7 +712,6 @@
       min-height: 16px;
     }
 
-    /* Floating Score & Particles */
     .floating-score {
       position: absolute;
       pointer-events: none;
@@ -798,7 +742,6 @@
       z-index: 90;
     }
 
-    /* End of Round Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -888,9 +831,8 @@
       cursor: pointer;
     }
 
-    .modal-btn:active {
-      transform: scale(0.97);
-    }
+    .modal-btn:active { transform: scale(0.97); }
+    .modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .rounds-grid {
       display: grid;
@@ -945,17 +887,302 @@
       text-align: center;
     }
 
-    .hidden {
-      display: none !important;
+    .account-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 12px;
+      border-radius: 999px;
+      background: rgba(12, 14, 22, 0.72);
+      border: 1.5px solid #fbbf24;
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      direction: rtl;
     }
 
-    /* Responsive Adjustments for Portrait Mobile Screens */
+    .account-chip-btn:active { transform: scale(0.95); }
+
+    .avatar-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .avatar-opt-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .avatar-opt-btn.selected {
+      border-color: #fde047;
+      background: rgba(251, 191, 36, 0.25);
+      transform: scale(1.08);
+    }
+
+    .auth-field {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .auth-error {
+      font-size: 12px;
+      color: #fca5a5;
+      min-height: 16px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .profile-stat-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .profile-stat-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .profile-stat-lbl {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* Main Lobby / Home Screen */
+    .home-screen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: radial-gradient(circle at 50% 35%, #9e1526 0%, #610812 55%, #2b0207 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      direction: rtl;
+    }
+
+    .home-screen-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(45, 5, 11, 0.94) 0%, rgba(18, 2, 5, 0.97) 100%);
+      border: 2.5px solid #fbbf24;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(251, 191, 36, 0.12);
+      text-align: center;
+    }
+
+    .home-logo-emblem {
+      font-size: 38px;
+      line-height: 1;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+    }
+
+    .home-main-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .home-sub-tagline {
+      margin: 2px 0 14px;
+      font-size: 12px;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+
+    .home-profile-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .home-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: right;
+    }
+
+    .home-avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      border: 2px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .home-menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .home-action-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #fff3b8;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.13s ease;
+    }
+
+    .home-action-btn:active { transform: scale(0.97); }
+
+    .home-btn-solo {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #451a03;
+    }
+
+    .home-btn-online {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: #bae6fd;
+    }
+
+    .home-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .home-btn-sec {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      background: rgba(0, 0, 0, 0.5);
+      color: #fef08a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .home-btn-sec:active { transform: scale(0.96); }
+
+    @media (max-height: 460px) and (orientation: landscape) {
+      .home-screen-card {
+        max-width: 560px;
+        padding: 12px 16px;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 14px;
+        align-items: center;
+      }
+      .home-logo-emblem { font-size: 28px; margin-bottom: 2px; }
+      .home-main-title { font-size: 20px; }
+      .home-sub-tagline { margin-bottom: 8px; font-size: 11px; }
+      .home-profile-banner { margin-bottom: 0; padding: 6px 10px; }
+      .home-action-btn { padding: 10px 12px; font-size: 14px; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Force Landscape Orientation Overlay on Mobile Portrait */
+    .rotate-device-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, #7a0d19 0%, #2b0207 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      direction: rtl;
+    }
+
+    .rotate-phone-anim {
+      width: 64px;
+      height: 112px;
+      border: 4px solid #fde047;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 22px;
+      animation: rotatePhoneHint 2.2s infinite ease-in-out;
+    }
+
+    @keyframes rotatePhoneHint {
+      0%, 20% { transform: rotate(0deg); }
+      50%, 80% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @media screen and (max-width: 900px) and (orientation: portrait) {
+      .rotate-device-overlay {
+        display: flex !important;
+      }
+    }
+
     @media (max-width: 720px) {
       .hud-footer {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto auto;
         gap: 6px;
-        padding: 4px 8px 8px;
+        margin-top: -8px;
+        padding: 0 8px 14px;
       }
 
       .player-card {
@@ -977,45 +1204,75 @@
       }
 
       .pile-card-size {
-        width: 56px;
-        height: 80px;
+        width: 82px;
+        height: 114px;
       }
 
       .stock-count-badge {
-        font-size: 20px;
-        padding: 1px 6px;
+        font-size: 26px;
+        padding: 2px 8px;
       }
 
-      .timer-section {
-        grid-column: 2 / 3;
-        grid-row: 1 / 2;
+      .bonus-slot-hint { font-size: 12px; }
+      .icon-circle-btn { width: 28px; height: 28px; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .casino-felt { justify-content: flex-start; }
+      .top-bar { padding: 2px 10px 0; flex-shrink: 0; }
+
+      .board-area {
+        flex: 0 0 auto;
+        height: calc(100dvh - 162px);
+        min-height: 140px;
       }
 
-      .gold-pill-frame {
-        padding: 5px 10px;
-        max-width: 165px;
+      .hud-footer {
+        grid-template-columns: 1.15fr 0.95fr 1.1fr 1.3fr;
+        grid-template-rows: 1fr;
+        gap: 6px;
+        margin-top: -36px;
+        padding: 0 10px 26px;
+        align-items: flex-end;
+        flex-shrink: 0;
       }
 
-      .timer-digits {
-        font-size: 16px;
+      .player-card { grid-column: auto; grid-row: auto; padding: 4px 7px; }
+      .player-avatar { width: 30px; height: 30px; font-size: 15px; }
+      .player-name { font-size: 11px; }
+      .player-score-label { display: none; }
+      .player-score-val { font-size: 14px; }
+      .player-substats { margin-top: 2px; padding-top: 2px; font-size: 9px; }
+
+      .piles-group { grid-column: auto; grid-row: auto; gap: 10px; }
+
+      .pile-card-size {
+        width: 96px;
+        height: 130px;
       }
+
+      .stock-count-badge {
+        font-size: 30px;
+        padding: 3px 10px;
+      }
+
+      .timer-label { font-size: 10px; margin-bottom: 2px; }
+      .gold-pill-frame { padding: 4px 10px; max-width: 145px; }
+      .timer-digits { font-size: 15px; }
 
       .right-hud {
-        grid-column: 2 / 3;
-        grid-row: 2 / 3;
+        grid-column: auto;
+        grid-row: auto;
         gap: 6px;
-        align-items: center;
+        align-items: flex-end;
+        padding-bottom: 6px;
       }
 
-      .gold-coin, .gold-restart-btn {
-        width: 35px;
-        height: 35px;
-      }
-
-      .progress-pill {
-        font-size: 11px;
-        padding: 4px 8px;
-      }
+      .gold-coin, .gold-restart-btn { width: 34px; height: 34px; }
+      .combo-num { font-size: 14px; }
+      .progress-pill { font-size: 11px; padding: 4px 8px; }
+      .modal-card { padding: 14px 16px; max-height: 92dvh; overflow-y: auto; }
+      .modal-badge { display: none; }
     }
   </style>
 </head>
@@ -1025,12 +1282,14 @@
 
     <!-- Top Utility Header -->
     <header class="top-bar">
-      <div class="title-pill">سوليتير القمم الثلاث</div>
-      <div id="opponent-hud" class="online-opponent-pill hidden">
-        <span id="opponent-dot" class="online-status-dot"></span>
-        <span>الخصم: <strong id="opponent-score" style="color:#fde047;">0</strong></span>
-        <span>(<span id="opponent-cards">28</span> ورقة)</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="title-pill">سوليتير القمم الثلاث</div>
+        <button id="btn-open-account" class="account-chip-btn" type="button" title="حسابي">
+          <span id="header-account-avatar">👑</span>
+          <span id="header-account-name">تسجيل / حساب</span>
+        </button>
       </div>
+      <div id="opponent-hud" class="online-opponent-pill hidden"></div>
       <div class="top-actions">
         <button id="btn-hint" class="pill-btn" type="button" title="إظهار ورقة صالحة">
           <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
@@ -1057,11 +1316,10 @@
 
     <!-- Bottom HUD Bar -->
     <footer class="hud-footer">
-      <!-- Left: Player Stats Panel -->
-      <div class="player-card">
-        <div class="player-avatar">👑</div>
+      <div class="player-card" id="hud-player-card" style="cursor:pointer;" title="اضغط لفتح حسابك">
+        <div id="hud-player-avatar" class="player-avatar">👑</div>
         <div class="player-info">
-          <div class="player-name">اللاعب 1</div>
+          <div id="hud-player-name" class="player-name">اللاعب 1</div>
           <div class="player-score-label">النتيجة الإجمالية</div>
           <div id="hud-score" class="player-score-val">0</div>
           <div class="player-substats">
@@ -1071,7 +1329,6 @@
         </div>
       </div>
 
-      <!-- Center-Left: Stock & Primary Waste Piles -->
       <div class="piles-group">
         <button id="stock-pile" class="stock-btn" type="button" title="اسحب ورقة من الحزمة">
           <div id="stock-card-visual" class="card-back pile-card-size">
@@ -1087,7 +1344,6 @@
         <div id="waste-pile" class="pile-card-size"></div>
       </div>
 
-      <!-- Center: Time Remaining Capsule -->
       <div class="timer-section">
         <div class="timer-label">الوقت المتبقي</div>
         <div class="gold-pill-frame">
@@ -1098,7 +1354,6 @@
         </div>
       </div>
 
-      <!-- Right: 3-Combo Bonus Card, Combo Coin, Cards Counter, New Deal Button -->
       <div class="right-hud">
         <div id="bonus-waste-pile" class="bonus-waste-slot pile-card-size" title="ورقة البونيس عند 3 كومبو">
           <span class="bonus-slot-hint">بونيس<br>3 كومبو</span>
@@ -1136,7 +1391,7 @@
             <strong id="modal-base-score">0</strong>
           </div>
           <div class="breakdown-row">
-            <span>مكافأة الهدايا</span>
+            <span>مكافأة القمم</span>
             <strong id="modal-peak-bonus" style="color:#7dd3fc;">+0</strong>
           </div>
           <div class="breakdown-row">
@@ -1153,20 +1408,23 @@
       </div>
     </div>
 
-    <!-- Setup Modal: Choose Number of Rounds (البارتيات) -->
+    <!-- Setup Modal -->
     <div id="setup-modal" class="modal-backdrop">
       <div class="modal-card">
         <div class="modal-badge">🃏</div>
         <h2 class="modal-title">إعداد السلسلة</h2>
-        <p class="modal-subtitle">اختر وضع اللعب (فردي أو أون لاين مع صديق) وعدد البارتيات:</p>
+        <p class="modal-subtitle">اختر وضع اللعب (فردي أو جماعي حتى 4 لاعبين) وعدد البارتيات:</p>
 
         <div class="mode-tabs">
           <button type="button" id="tab-solo" class="mode-tab-btn active">لعب فردي</button>
-          <button type="button" id="tab-online" class="mode-tab-btn">أون لاين (1 ضد 1)</button>
+          <button type="button" id="tab-online" class="mode-tab-btn">أون لاين (2 - 4 لاعبين)</button>
         </div>
 
         <div id="online-setup-box" class="online-panel hidden">
-          <div style="font-size:12px;color:#e0f2fe;font-weight:700;">كود غرفتك (أرسله لصديقك):</div>
+          <div style="margin-bottom:8px;">
+            <input id="player-name-input" class="join-input" type="text" maxlength="16" placeholder="أدخل اسمك هنا (مثلاً: بويكا)" style="width:100%;text-align:center;direction:rtl;" />
+          </div>
+          <div style="font-size:12px;color:#e0f2fe;font-weight:700;">كود غرفتك (حتى 4 لاعبين):</div>
           <div class="room-code-box">
             <span id="my-room-code" class="room-code-display">----</span>
             <button type="button" id="btn-copy-code" class="copy-code-btn">نسخ</button>
@@ -1176,7 +1434,15 @@
             <input id="join-room-input" class="join-input" type="text" maxlength="8" placeholder="كود الغرفة" />
             <button type="button" id="btn-join-room" class="join-btn">انضمام</button>
           </div>
-          <div id="online-status-text" class="online-msg">في انتظار الاتصال...</div>
+          <div id="connected-opponent-badge" class="hidden" style="margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(34,197,94,0.12);border:1px solid #4ade80;color:#86efac;font-size:12px;font-weight:800;">
+            <div>اللاعبون في الغرفة (<span id="lobby-player-count">1</span>/4):</div>
+            <div id="lobby-players-list" class="lobby-players-list"></div>
+          </div>
+          <div id="online-status-text" class="online-msg">في انتظار دخول لاعب واحد على الأقل (2 إلى 4 لاعبين)...</div>
+        </div>
+
+        <div id="host-rounds-note" class="hidden" style="font-size:12px;color:#fde047;margin-bottom:8px;font-weight:800;">
+          🔒 صاحب الغرفة فقط يحدد عدد البارتيات
         </div>
 
         <div class="rounds-grid" id="rounds-presets">
@@ -1194,7 +1460,117 @@
         </div>
 
         <button id="btn-start-match" class="modal-btn" type="button">ابدأ اللعب</button>
+        <button id="btn-back-to-home" type="button" style="width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px solid rgba(251,191,36,0.4);background:rgba(0,0,0,0.4);color:#fde68a;font-size:12px;font-weight:800;cursor:pointer;">العودة للواجهة الرئيسية</button>
       </div>
+    </div>
+
+    <!-- Main Home / Lobby Screen -->
+    <div id="home-screen" class="home-screen-overlay">
+      <div class="suit-watermark"></div>
+      <div class="home-screen-card">
+        <div>
+          <div class="home-logo-emblem">♠️ ♥️ ♣️ ♦️</div>
+          <h1 class="home-main-title">سوليتير القمم الثلاث</h1>
+          <p class="home-sub-tagline">تحدي السرعة والذكاء • فردي أو جماعي أون لاين</p>
+
+          <div id="home-profile-card" class="home-profile-banner" title="إدارة الحساب">
+            <div class="home-profile-left">
+              <div id="home-avatar-icon" class="home-avatar-circle">👑</div>
+              <div>
+                <div id="home-player-name" style="font-size:14px;font-weight:900;color:#ffffff;">اللاعب 1</div>
+                <div style="font-size:11px;color:#fde047;">أعلى سكور: <strong id="home-best-score">0</strong></div>
+              </div>
+            </div>
+            <span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:4px 9px;border-radius:999px;border:1px solid rgba(56,189,248,0.4);">حسابي</span>
+          </div>
+        </div>
+
+        <div class="home-menu-buttons">
+          <button id="home-play-solo-btn" type="button" class="home-action-btn home-btn-solo">
+            <span>🃏</span>
+            <span>لعب فردي</span>
+          </button>
+
+          <button id="home-play-online-btn" type="button" class="home-action-btn home-btn-online">
+            <span>🌐</span>
+            <span>لعب أون لاين (2 - 4 لاعبين)</span>
+          </button>
+
+          <div class="home-secondary-row">
+            <button id="home-account-btn" type="button" class="home-btn-sec">👤 إنشاء / دخول حساب</button>
+            <button id="home-sound-btn" type="button" class="home-btn-sec">🔊 الصوت: مفعل</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account / Auth Modal -->
+    <div id="account-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div id="account-modal-badge" class="modal-badge">👤</div>
+        <h2 id="account-modal-title" class="modal-title">حساب اللاعب</h2>
+        <p id="account-modal-subtitle" class="modal-subtitle">أنشئ حساباً لحفظ نقاطك وإحصائياتك واسمك الدائم</p>
+
+        <!-- Auth View (Login / Register) -->
+        <div id="auth-forms-view">
+          <div class="mode-tabs">
+            <button type="button" id="tab-register" class="mode-tab-btn active">حساب جديد</button>
+            <button type="button" id="tab-login" class="mode-tab-btn">تسجيل الدخول</button>
+          </div>
+
+          <div id="avatar-picker-wrap">
+            <div style="font-size:11px;color:#fde68a;font-weight:700;">اختر صورتك الرمزية:</div>
+            <div class="avatar-picker-grid" id="avatar-picker-grid">
+              <button type="button" class="avatar-opt-btn selected" data-avatar="👑">👑</button>
+              <button type="button" class="avatar-opt-btn" data-avatar="🦁">🦁</button>
+              <button type="button" class="avatar-opt-btn" data-avatar="🦅">🦅</button>
+              <button type="button" class="avatar-opt-btn" data-avatar="🃏">🃏</button>
+              <button type="button" class="avatar-opt-btn" data-avatar="🔥">🔥</button>
+              <button type="button" class="avatar-opt-btn" data-avatar="💎">💎</button>
+            </div>
+          </div>
+
+          <input id="auth-username-input" class="auth-field" type="text" maxlength="16" placeholder="اسم المستخدم (مثلاً: بويكا)" />
+          <input id="auth-password-input" class="auth-field" type="password" maxlength="24" placeholder="كلمة المرور (4 أحرف على الأقل)" />
+          <div id="auth-error-msg" class="auth-error"></div>
+
+          <button id="btn-submit-auth" class="modal-btn" type="button">إنشاء الحساب والدخول</button>
+          <button id="btn-close-account-guest" type="button" style="margin-top:10px;background:none;border:none;color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">متابعة كزائر بدون حساب</button>
+        </div>
+
+        <!-- Logged-in Profile View -->
+        <div id="profile-details-view" class="hidden">
+          <div style="font-size:18px;font-weight:900;color:#ffffff;margin-top:4px;" id="profile-display-name">اللاعب</div>
+          <div style="font-size:11px;color:#86efac;margin-top:2px;">حساب نشط ومحفوظ على جهازك ✓</div>
+
+          <div class="profile-stats-grid">
+            <div class="profile-stat-box">
+              <div id="stat-best-score" class="profile-stat-val">0</div>
+              <div class="profile-stat-lbl">أعلى سكور</div>
+            </div>
+            <div class="profile-stat-box">
+              <div id="stat-games-played" class="profile-stat-val">0</div>
+              <div class="profile-stat-lbl">بارتيات ملعوبة</div>
+            </div>
+            <div class="profile-stat-box">
+              <div id="stat-games-won" class="profile-stat-val">0</div>
+              <div class="profile-stat-lbl">مرات الفوز</div>
+            </div>
+          </div>
+
+          <button id="btn-close-profile" class="modal-btn" type="button">العودة للعبة</button>
+          <button id="btn-logout-account" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:10px;border:1px solid #f87171;background:rgba(127,29,29,0.55);color:#fecaca;font-size:13px;font-weight:800;cursor:pointer;">تسجيل الخروج</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mandatory Landscape Orientation Overlay for Mobile -->
+    <div id="rotate-device-overlay" class="rotate-device-overlay">
+      <div class="rotate-phone-anim">🃏</div>
+      <h2 style="margin:0 0 8px;font-size:22px;font-weight:900;color:#fde047;">يرجى تدوير الهاتف بالعرض</h2>
+      <p style="margin:0;font-size:14px;color:#fef3c7;max-width:290px;line-height:1.5;">
+        هذه اللعبة مصممة للعب في الوضع العرضي (Landscape) فقط لتظهر القمم الثلاث والأوراق بالكامل.
+      </p>
     </div>
   </div>
 
@@ -1203,7 +1579,6 @@
     (function () {
       "use strict";
 
-      // Safe Storage Wrapper
       var memoryStorage = {};
       function safeGetStorage(key, fallback) {
         try {
@@ -1221,7 +1596,22 @@
         } catch (e) {}
       }
 
-      // Safe Web Audio API Sound Effects
+      function getAccountsDB() {
+        try {
+          var raw = safeGetStorage("tripeaks_accounts_db", "{}");
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveAccountsDB(db) {
+        try {
+          safeSetStorage("tripeaks_accounts_db", JSON.stringify(db));
+        } catch (e) {}
+      }
+
       var sfx = {
         enabled: true,
         ctx: null,
@@ -1289,7 +1679,6 @@
         }
       };
 
-      // Card Definitions
       var SUITS = [
         { id: "spades", symbol: "♠", color: "black" },
         { id: "hearts", symbol: "♥", color: "red" },
@@ -1313,7 +1702,6 @@
         { value: 13, label: "K" }
       ];
 
-      // 28-Card TriPeaks Pyramid Structure
       var PYRAMID_BLUEPRINT = [
         { id: 0, row: 0, col: 3, peak: 0, children: [3, 4] },
         { id: 1, row: 0, col: 9, peak: 1, children: [5, 6] },
@@ -1348,7 +1736,6 @@
         { id: 27, row: 3, col: 18, peak: 2, children: [] }
       ];
 
-      // Game State
       var state = {
         currentRound: 1,
         totalRounds: 3,
@@ -1367,33 +1754,36 @@
         isGameOver: false,
         hintCardId: null,
         isOnline: false,
+        isConnected: false,
         isHost: true,
+        myPeerId: "",
+        playerName: safeGetStorage("tripeaks_player_name", "اللاعب 1"),
+        playerAvatar: "👑",
+        currentUser: null,
+        playersMap: {},
         localReady: false,
-        opponentReady: false,
-        opponentScore: 0,
-        opponentRemaining: 28,
-        opponentDone: false,
         sharedSeed: null
       };
 
-      // DOM Elements
       var stageEl = document.getElementById("pyramid-stage");
+      var wastePileEl = document.getElementById("waste-pile");
+      var bonusWastePileEl = document.getElementById("bonus-waste-pile");
       var stockBtn = document.getElementById("stock-pile");
       var stockCardVisual = document.getElementById("stock-card-visual");
       var stockEmptyVisual = document.getElementById("stock-empty-visual");
       var stockCountEl = document.getElementById("stock-count");
-      var wastePileEl = document.getElementById("waste-pile");
-      var bonusWastePileEl = document.getElementById("bonus-waste-pile");
-
       var hudScoreEl = document.getElementById("hud-score");
-      var hudLevelEl = document.getElementById("hud-level");
       var hudHighscoreEl = document.getElementById("hud-highscore");
+      var hudPlayerNameEl = document.getElementById("hud-player-name");
+      var hudPlayerAvatarEl = document.getElementById("hud-player-avatar");
+      var headerAccountAvatarEl = document.getElementById("header-account-avatar");
+      var headerAccountNameEl = document.getElementById("header-account-name");
+      var hudLevelEl = document.getElementById("hud-level");
       var hudTimerEl = document.getElementById("hud-timer");
       var timerProgressEl = document.getElementById("timer-progress");
       var hudCombosEl = document.getElementById("hud-combos");
       var comboCoinEl = document.getElementById("combo-coin");
       var hudRemainingEl = document.getElementById("hud-remaining");
-
       var modalEl = document.getElementById("game-modal");
       var modalBadgeEl = document.getElementById("modal-badge");
       var modalTitleEl = document.getElementById("modal-title");
@@ -1403,165 +1793,153 @@
       var modalTimeBonusEl = document.getElementById("modal-time-bonus");
       var modalTotalScoreEl = document.getElementById("modal-total-score");
       var modalActionBtn = document.getElementById("btn-modal-action");
-
+      var homeScreenEl = document.getElementById("home-screen");
       var setupModalEl = document.getElementById("setup-modal");
       var customRoundsInput = document.getElementById("custom-rounds-input");
       var presetButtons = document.querySelectorAll(".round-choice-btn");
-
       var tabSoloBtn = document.getElementById("tab-solo");
       var tabOnlineBtn = document.getElementById("tab-online");
       var onlineSetupBox = document.getElementById("online-setup-box");
+      var playerNameInput = document.getElementById("player-name-input");
       var myRoomCodeEl = document.getElementById("my-room-code");
       var btnCopyCode = document.getElementById("btn-copy-code");
       var joinRoomInput = document.getElementById("join-room-input");
       var btnJoinRoom = document.getElementById("btn-join-room");
+      var connectedOpponentBadge = document.getElementById("connected-opponent-badge");
+      var lobbyPlayerCountEl = document.getElementById("lobby-player-count");
+      var lobbyPlayersListEl = document.getElementById("lobby-players-list");
       var onlineStatusText = document.getElementById("online-status-text");
       var opponentHudEl = document.getElementById("opponent-hud");
-      var opponentScoreEl = document.getElementById("opponent-score");
-      var opponentCardsEl = document.getElementById("opponent-cards");
       var btnStartMatch = document.getElementById("btn-start-match");
+      var hostRoundsNote = document.getElementById("host-rounds-note");
+      var roundsPresetsEl = document.getElementById("rounds-presets");
 
-      // Online Multiplayer (WebRTC via PeerJS)
-      var net = {
-        peer: null,
-        conn: null,
-        roomCode: "",
-        init: function () {
-          if (this.peer || typeof window.Peer === "undefined") {
-            if (typeof window.Peer === "undefined") {
-              onlineStatusText.textContent = "خدمة الأون لاين غير متوفرة حالياً في المتصفح.";
-            }
-            return;
-          }
-          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var code = "";
-          for (var i = 0; i < 5; i++) {
-            code += chars.charAt(Math.floor(Math.random() * chars.length));
-          }
-          this.roomCode = code;
-          myRoomCodeEl.textContent = code;
-          onlineStatusText.textContent = "جاري تجهيز الغرفة...";
+      var accountModalEl = document.getElementById("account-modal");
+      var authFormsView = document.getElementById("auth-forms-view");
+      var profileDetailsView = document.getElementById("profile-details-view");
+      var tabRegisterBtn = document.getElementById("tab-register");
+      var tabLoginBtn = document.getElementById("tab-login");
+      var avatarPickerWrap = document.getElementById("avatar-picker-wrap");
+      var avatarOptButtons = document.querySelectorAll(".avatar-opt-btn");
+      var authUsernameInput = document.getElementById("auth-username-input");
+      var authPasswordInput = document.getElementById("auth-password-input");
+      var authErrorMsg = document.getElementById("auth-error-msg");
+      var btnSubmitAuth = document.getElementById("btn-submit-auth");
+      var selectedAuthAvatar = "👑";
+      var isRegisterMode = true;
 
-          try {
-            this.peer = new window.Peer("TP3-" + code);
-            var self = this;
-            this.peer.on("open", function () {
-              onlineStatusText.textContent = "الغرفة جاهزة! شارك الكود مع صديقك أو انضم لغرفته.";
-            });
-            this.peer.on("connection", function (connection) {
-              if (self.conn) {
-                connection.close();
-                return;
-              }
-              state.isHost = true;
-              self.bindConnection(connection);
-            });
-            this.peer.on("error", function () {
-              onlineStatusText.textContent = "تعذر الاتصال، تأكد من الكود أو الإنترنت.";
-            });
-          } catch (e) {
-            onlineStatusText.textContent = "تعذر تهيئة الاتصال.";
-          }
-        },
-        join: function (targetCode) {
-          var clean = String(targetCode || "").trim().toUpperCase();
-          if (!clean || !this.peer) return;
-          onlineStatusText.textContent = "جاري الاتصال بالغرفة " + clean + "...";
-          state.isHost = false;
-          var connection = this.peer.connect("TP3-" + clean);
-          this.bindConnection(connection);
-        },
-        bindConnection: function (connection) {
-          var self = this;
-          this.conn = connection;
-          connection.on("open", function () {
-            state.isOnline = true;
-            state.localReady = false;
-            state.opponentReady = false;
-            btnStartMatch.disabled = false;
-            btnStartMatch.textContent = "Start / ابدأ اللعب";
-            onlineStatusText.style.color = "#4ade80";
-            onlineStatusText.textContent = "تم الاتصال بصديقك! اضغط على Start عندما تكون مستعداً.";
-          });
-          connection.on("data", function (msg) {
-            self.handleMessage(msg);
-          });
-          connection.on("close", function () {
-            state.localReady = false;
-            state.opponentReady = false;
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "انقطع اتصال الخصم.";
-            btnStartMatch.disabled = false;
-            btnStartMatch.textContent = "ابدأ اللعب";
-          });
-        },
-        send: function (payload) {
-          if (this.conn && this.conn.open) {
-            try {
-              this.conn.send(payload);
-            } catch (e) {}
-          }
-        },
-        handleMessage: function (msg) {
-          if (!msg || !msg.type) return;
-          if (msg.type === "PLAYER_READY") {
-            state.opponentReady = true;
-            if (typeof msg.totalRounds === "number" && msg.totalRounds >= 1) {
-              state.totalRounds = msg.totalRounds;
-              customRoundsInput.value = String(msg.totalRounds);
-            }
-            if (state.localReady) {
-              if (state.isHost) {
-                var matchSeed = Math.floor(Math.random() * 999999) + 1;
-                state.sharedSeed = matchSeed;
-                net.send({
-                  type: "START_MATCH",
-                  totalRounds: state.totalRounds,
-                  seed: matchSeed
-                });
-                state.localReady = false;
-                state.opponentReady = false;
-                btnStartMatch.disabled = false;
-                btnStartMatch.textContent = "ابدأ اللعب";
-                setupModalEl.classList.add("hidden");
-                initRound(true);
-              } else {
-                onlineStatusText.style.color = "#4ade80";
-                onlineStatusText.textContent = "الخصم جاهز! جاري بدء المباراة...";
-              }
-            } else {
-              onlineStatusText.style.color = "#fde047";
-              onlineStatusText.textContent = "الخصم ضغط على Start وهو مستعد! اضغط Start لبدء اللعبة.";
-            }
-          } else if (msg.type === "START_MATCH") {
-            state.isOnline = true;
-            state.localReady = false;
-            state.opponentReady = false;
-            state.totalRounds = msg.totalRounds;
-            state.sharedSeed = msg.seed;
-            btnStartMatch.disabled = false;
-            btnStartMatch.textContent = "ابدأ اللعب";
-            setupModalEl.classList.add("hidden");
-            initRound(true);
-          } else if (msg.type === "NEXT_ROUND") {
-            state.currentRound = msg.round;
-            state.sharedSeed = msg.seed;
-            initRound(false);
-          } else if (msg.type === "SYNC_SCORE") {
-            state.opponentScore = msg.score;
-            state.opponentRemaining = msg.remaining;
-            opponentScoreEl.textContent = state.opponentScore.toLocaleString();
-            opponentCardsEl.textContent = String(state.opponentRemaining);
-          } else if (msg.type === "ROUND_DONE") {
-            state.opponentScore = msg.score;
-            state.opponentDone = true;
-            opponentScoreEl.textContent = state.opponentScore.toLocaleString();
-          }
+      function loadSavedSession() {
+        var activeUsername = safeGetStorage("tripeaks_active_user", "");
+        if (!activeUsername) return;
+        var db = getAccountsDB();
+        var acc = db[activeUsername.toLowerCase()];
+        if (acc) {
+          state.currentUser = acc;
+          state.playerName = acc.username;
+          state.playerAvatar = acc.avatar || "👑";
+          state.highscore = acc.highscore || 0;
         }
-      };
+      }
 
-      // Seeded Deck Shuffle so Both Online Players Get the Exact Same Cards
-      function seededRandom(seed) {
+      function syncAccountStats(roundWon) {
+        if (!state.currentUser) return;
+        var db = getAccountsDB();
+        var key = state.currentUser.username.toLowerCase();
+        if (!db[key]) return;
+        db[key].played = (db[key].played || 0) + 1;
+        if (roundWon) db[key].won = (db[key].won || 0) + 1;
+        if (state.score > (db[key].highscore || 0)) {
+          db[key].highscore = state.score;
+        }
+        state.currentUser = db[key];
+        state.highscore = db[key].highscore;
+        saveAccountsDB(db);
+      }
+
+      function updateAccountUI() {
+        var name = state.currentUser ? state.currentUser.username : (state.playerName || "اللاعب 1");
+        var avatar = state.currentUser ? (state.currentUser.avatar || "👑") : "👑";
+        if (hudPlayerNameEl) hudPlayerNameEl.textContent = name;
+        if (hudPlayerAvatarEl) hudPlayerAvatarEl.textContent = avatar;
+        if (headerAccountAvatarEl) headerAccountAvatarEl.textContent = avatar;
+        if (headerAccountNameEl) headerAccountNameEl.textContent = state.currentUser ? name : "تسجيل / حساب";
+        var homeNameEl = document.getElementById("home-player-name");
+        var homeAvatarEl = document.getElementById("home-avatar-icon");
+        var homeBestEl = document.getElementById("home-best-score");
+        var homeAccBtn = document.getElementById("home-account-btn");
+        if (homeNameEl) homeNameEl.textContent = name;
+        if (homeAvatarEl) homeAvatarEl.textContent = avatar;
+        if (homeBestEl) homeBestEl.textContent = (state.highscore || 0).toLocaleString();
+        if (homeAccBtn) homeAccBtn.textContent = state.currentUser ? ("👤 " + name) : "👤 إنشاء / دخول حساب";
+        if (playerNameInput && state.currentUser) {
+          playerNameInput.value = state.currentUser.username;
+        }
+      }
+
+      function openAccountModal() {
+        authErrorMsg.textContent = "";
+        if (state.currentUser) {
+          authFormsView.classList.add("hidden");
+          profileDetailsView.classList.remove("hidden");
+          document.getElementById("account-modal-badge").textContent = state.currentUser.avatar || "👑";
+          document.getElementById("account-modal-title").textContent = "ملفي الشخصي";
+          document.getElementById("account-modal-subtitle").textContent = "إحصائيات حسابك المحفوظة";
+          document.getElementById("profile-display-name").textContent = (state.currentUser.avatar || "👑") + " " + state.currentUser.username;
+          document.getElementById("stat-best-score").textContent = (state.currentUser.highscore || 0).toLocaleString();
+          document.getElementById("stat-games-played").textContent = String(state.currentUser.played || 0);
+          document.getElementById("stat-games-won").textContent = String(state.currentUser.won || 0);
+        } else {
+          profileDetailsView.classList.add("hidden");
+          authFormsView.classList.remove("hidden");
+          document.getElementById("account-modal-badge").textContent = "👤";
+          document.getElementById("account-modal-title").textContent = isRegisterMode ? "إنشاء حساب جديد" : "تسجيل الدخول";
+          document.getElementById("account-modal-subtitle").textContent = isRegisterMode
+            ? "اختر اسماً وكلمة مرور لحفظ تقدمك ونقاطك"
+            : "أدخل بيانات حسابك لاسترجاع نقاطك";
+        }
+        accountModalEl.classList.remove("hidden");
+      }
+
+      loadSavedSession();
+
+      if (playerNameInput && !playerNameInput.value) {
+        playerNameInput.value = state.playerName === "اللاعب 1" ? "" : state.playerName;
+      }
+
+      function getCleanPlayerName() {
+        if (state.currentUser) {
+          state.playerName = state.currentUser.username;
+          if (hudPlayerNameEl) hudPlayerNameEl.textContent = state.playerName;
+          return state.playerName;
+        }
+        var raw = playerNameInput ? playerNameInput.value.trim() : "";
+        if (!raw) raw = state.playerName || "اللاعب 1";
+        state.playerName = raw;
+        safeSetStorage("tripeaks_player_name", raw);
+        if (hudPlayerNameEl) hudPlayerNameEl.textContent = raw;
+        return raw;
+      }
+
+      function syncRoundsControlLock() {
+        var isGuestInOnline = tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost;
+        if (hostRoundsNote) {
+          hostRoundsNote.classList.toggle("hidden", !isGuestInOnline);
+        }
+        if (customRoundsInput) {
+          customRoundsInput.disabled = isGuestInOnline;
+          customRoundsInput.style.opacity = isGuestInOnline ? "0.6" : "1";
+        }
+        if (roundsPresetsEl) {
+          roundsPresetsEl.style.pointerEvents = isGuestInOnline ? "none" : "auto";
+          roundsPresetsEl.style.opacity = isGuestInOnline ? "0.6" : "1";
+        }
+        for (var i = 0; i < presetButtons.length; i++) {
+          var btnRounds = parseInt(presetButtons[i].getAttribute("data-rounds"), 10);
+          presetButtons[i].classList.toggle("selected", btnRounds === state.totalRounds);
+        }
+      }
+
+      function createSeededRandom(seed) {
         var s = seed % 2147483647;
         if (s <= 0) s += 2147483646;
         return function () {
@@ -1570,237 +1948,710 @@
         };
       }
 
-      // Create & Shuffle 52-Card Deck
       function createShuffledDeck(seed) {
+        var rng = seed ? createSeededRandom(seed) : Math.random;
         var deck = [];
         for (var s = 0; s < SUITS.length; s++) {
           for (var r = 0; r < RANKS.length; r++) {
             deck.push({
-              suit: SUITS[s].id,
-              symbol: SUITS[s].symbol,
-              color: SUITS[s].color,
-              value: RANKS[r].value,
-              label: RANKS[r].label
+              suit: SUITS[s],
+              rank: RANKS[r],
+              uid: SUITS[s].id + "_" + RANKS[r].value
             });
           }
         }
-        var rng = typeof seed === "number" ? seededRandom(seed) : Math.random;
         for (var i = deck.length - 1; i > 0; i--) {
           var j = Math.floor(rng() * (i + 1));
-          var temp = deck[i];
+          var tmp = deck[i];
           deck[i] = deck[j];
-          deck[j] = temp;
+          deck[j] = tmp;
         }
         return deck;
       }
 
-      // Check +1 / -1 Rank Adjacency (with A <-> K wrap)
-      function isRankAdjacent(valA, valB) {
-        var diff = Math.abs(valA - valB);
+      function isCardExposed(cardId) {
+        var node = PYRAMID_BLUEPRINT[cardId];
+        if (!node.children || node.children.length === 0) return true;
+        for (var i = 0; i < node.children.length; i++) {
+          var childCard = state.tableau[node.children[i]];
+          if (childCard && !childCard.removed) return false;
+        }
+        return true;
+      }
+
+      function canPlayCard(cardObj, targetCard) {
+        if (!cardObj || !targetCard) return false;
+        var v1 = cardObj.rank.value;
+        var v2 = targetCard.rank.value;
+        var diff = Math.abs(v1 - v2);
         return diff === 1 || diff === 12;
       }
 
-      // Check If Tableau Card Matches Primary Waste OR Active 3-Combo Bonus Card
-      function canMatchCard(card) {
-        if (!card) return false;
-        if (state.waste && isRankAdjacent(card.value, state.waste.value)) return true;
-        if (state.bonusWaste && isRankAdjacent(card.value, state.bonusWaste.value)) return true;
-        return false;
+      function canPlayAgainstAnyWaste(cardObj) {
+        return canPlayCard(cardObj, state.waste) || canPlayCard(cardObj, state.bonusWaste);
       }
 
-      // Build Large High-Contrast Card Face HTML
-      function buildCardFaceHTML(card, cardW) {
-        var colorClass = card.color === "red" ? "suit-red" : "suit-black";
-        var isCourt = card.label === "K" || card.label === "Q" || card.label === "J";
-        var courtEmblem = card.label === "K" ? "♛" : (card.label === "Q" ? "♕" : (card.label === "J" ? "♞" : ""));
+      function countRemainingCards() {
+        var count = 0;
+        for (var i = 0; i < state.tableau.length; i++) {
+          if (!state.tableau[i].removed) count++;
+        }
+        return count;
+      }
 
-        var rankSize = Math.max(13, Math.round(cardW * 0.28));
-        var miniSuitSize = Math.max(11, Math.round(cardW * 0.22));
-        var centerPipSize = Math.max(24, Math.round(cardW * 0.58));
+      function updateLobbyPlayersUI() {
+        var myName = getCleanPlayerName();
+        var ids = Object.keys(state.playersMap);
+        var totalInRoom = 1 + ids.length;
+        state.isConnected = ids.length > 0;
 
-        var centerHTML = isCourt
-          ? '<div style="display:flex;flex-direction:column;align-items:center;line-height:0.95;">' +
-              '<span style="font-size:' + Math.round(centerPipSize * 0.8) + 'px;">' + courtEmblem + '</span>' +
-              '<span style="font-size:' + Math.round(centerPipSize * 0.54) + 'px;">' + card.symbol + '</span>' +
+        if (lobbyPlayerCountEl) lobbyPlayerCountEl.textContent = String(totalInRoom);
+        if (lobbyPlayersListEl) {
+          var rows = [];
+          rows.push(
+            '<div class="lobby-player-item">' +
+              '<span>👑 ' + myName + ' (أنت' + (state.isHost ? ' - صاحب الغرفة' : '') + ')</span>' +
+              '<span style="color:' + (state.localReady ? '#4ade80' : '#fde047') + ';">' + (state.localReady ? 'جاهز ✅' : 'ينتظر...') + '</span>' +
             '</div>'
-          : '<span style="font-size:' + centerPipSize + 'px;line-height:1;">' + card.symbol + '</span>';
+          );
+          for (var i = 0; i < ids.length; i++) {
+            var p = state.playersMap[ids[i]];
+            rows.push(
+              '<div class="lobby-player-item">' +
+                '<span>🎮 ' + p.name + '</span>' +
+                '<span style="color:' + (p.ready ? '#4ade80' : '#fde047') + ';">' + (p.ready ? 'جاهز ✅' : 'ينتظر...') + '</span>' +
+              '</div>'
+            );
+          }
+          lobbyPlayersListEl.innerHTML = rows.join("");
+        }
+
+        if (state.isConnected) {
+          connectedOpponentBadge.classList.remove("hidden");
+        } else {
+          connectedOpponentBadge.classList.add("hidden");
+        }
+
+        syncRoundsControlLock();
+
+        if (tabOnlineBtn.classList.contains("active")) {
+          if (!state.isConnected) {
+            btnStartMatch.disabled = true;
+            btnStartMatch.textContent = "بانتظار دخول لاعب للغرفة...";
+            onlineStatusText.style.color = "#bae6fd";
+            onlineStatusText.textContent = "في انتظار دخول لاعب واحد على الأقل (2 إلى 4 لاعبين)...";
+          } else if (state.localReady) {
+            btnStartMatch.disabled = true;
+            btnStartMatch.textContent = "تم التأكيد - في انتظار البقية...";
+          } else {
+            btnStartMatch.disabled = false;
+            btnStartMatch.textContent = "Start / ابدأ اللعب (" + totalInRoom + "/4)";
+            onlineStatusText.style.color = "#4ade80";
+            onlineStatusText.textContent = "اللاعبون جاهزون في الغرفة (" + totalInRoom + "/4)! اضغطوا Start للبدء.";
+          }
+        }
+      }
+
+      function checkAllPlayersReadyToStart() {
+        if (!state.isHost || !state.isConnected || !state.localReady) return;
+        var ids = Object.keys(state.playersMap);
+        if (ids.length === 0) return;
+        for (var i = 0; i < ids.length; i++) {
+          if (!state.playersMap[ids[i]].ready) return;
+        }
+        var matchSeed = Math.floor(Math.random() * 900000) + 100000;
+        state.sharedSeed = matchSeed;
+        net.broadcast({
+          type: "START_MATCH",
+          totalRounds: state.totalRounds,
+          seed: matchSeed
+        });
+        state.localReady = false;
+        for (var j = 0; j < ids.length; j++) {
+          state.playersMap[ids[j]].ready = false;
+          state.playersMap[ids[j]].score = 0;
+          state.playersMap[ids[j]].remaining = 28;
+          state.playersMap[ids[j]].done = false;
+        }
+        setupModalEl.classList.add("hidden");
+        initRound(true);
+      }
+
+      function areAllPlayersDoneRound() {
+        if (!state.isGameOver) return false;
+        var ids = Object.keys(state.playersMap);
+        for (var i = 0; i < ids.length; i++) {
+          if (!state.playersMap[ids[i]].done) return false;
+        }
+        return true;
+      }
+
+      var net = {
+        peer: null,
+        conns: {},
+        hostConn: null,
+        init: function () {
+          if (this.peer || typeof Peer === "undefined") return;
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+          var code = "";
+          for (var i = 0; i < 5; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+          state.myPeerId = code;
+          myRoomCodeEl.textContent = code;
+
+          var peerConfig = {
+            debug: 0,
+            config: {
+              iceServers: [
+                { urls: "stun:stun.l.google.com:19302" },
+                { urls: "stun:stun1.l.google.com:19302" },
+                { urls: "stun:stun2.l.google.com:19302" }
+              ]
+            }
+          };
+
+          this.peer = new Peer(code, peerConfig);
+
+          this.peer.on("open", function (id) {
+            state.myPeerId = id;
+            myRoomCodeEl.textContent = id;
+            onlineStatusText.style.color = "#bae6fd";
+            onlineStatusText.textContent = "غرفتك جاهزة (حتى 4 لاعبين). شارك الكود أو انضم لغرفة.";
+          });
+
+          this.peer.on("connection", function (incomingConn) {
+            if (!state.isHost) {
+              incomingConn.close();
+              return;
+            }
+            var currentCount = 1 + Object.keys(state.playersMap).length;
+            if (currentCount >= 4) {
+              incomingConn.on("open", function () {
+                incomingConn.send({ type: "ROOM_FULL" });
+                setTimeout(function () { incomingConn.close(); }, 300);
+              });
+              return;
+            }
+            net.attachHostClient(incomingConn);
+          });
+
+          this.peer.on("error", function (err) {
+            var reason = "تعذر الاتصال بالخادم.";
+            if (err && err.type === "peer-unavailable") {
+              reason = "كود الغرفة غير موجود أو صاحب الغرفة لم يفتح صفحة الأون لاين بعد.";
+            } else if (err && err.type === "network") {
+              reason = "انقطع الاتصال بالإنترنت.";
+            }
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = reason;
+          });
+        },
+        join: function (targetCode) {
+          var cleanCode = (targetCode || "").trim().toUpperCase();
+          if (!cleanCode || cleanCode.length < 4 || !this.peer) {
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = "أدخل كود الغرفة كاملاً (5 أحرف).";
+            return;
+          }
+          if (cleanCode === state.myPeerId) {
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = "لا يمكنك الانضمام إلى كود غرفتك الخاصة.";
+            return;
+          }
+          if (this.hostConn) {
+            try { this.hostConn.close(); } catch (e) {}
+          }
+          state.isHost = false;
+          state.playersMap = {};
+          onlineStatusText.style.color = "#fde047";
+          onlineStatusText.textContent = "جاري الاتصال بالغرفة " + cleanCode + "...";
+          var c = this.peer.connect(cleanCode, { reliable: true });
+          this.attachGuestToHost(c);
+        },
+        attachHostClient: function (c) {
+          var clientId = c.peer;
+          this.conns[clientId] = c;
+
+          c.on("open", function () {
+            state.playersMap[clientId] = {
+              name: "لاعب " + (Object.keys(state.playersMap).length + 2),
+              score: 0,
+              remaining: 28,
+              ready: false,
+              done: false
+            };
+            state.isOnline = true;
+            updateLobbyPlayersUI();
+            net.broadcastRoomRoster();
+          });
+
+          c.on("data", function (msg) {
+            if (!msg || typeof msg !== "object") return;
+            net.handleHostReceivedMessage(clientId, msg);
+          });
+
+          c.on("close", function () {
+            delete net.conns[clientId];
+            delete state.playersMap[clientId];
+            updateLobbyPlayersUI();
+            net.broadcastRoomRoster();
+            renderHUD();
+          });
+        },
+        handleHostReceivedMessage: function (senderId, msg) {
+          if (!state.playersMap[senderId]) {
+            state.playersMap[senderId] = { name: "لاعب", score: 0, remaining: 28, ready: false, done: false };
+          }
+          if (msg.type === "HELLO") {
+            if (msg.name && String(msg.name).trim()) {
+              state.playersMap[senderId].name = String(msg.name).trim();
+            }
+            updateLobbyPlayersUI();
+            this.broadcastRoomRoster();
+          } else if (msg.type === "PLAYER_READY") {
+            state.playersMap[senderId].ready = true;
+            if (msg.name && String(msg.name).trim()) {
+              state.playersMap[senderId].name = String(msg.name).trim();
+            }
+            updateLobbyPlayersUI();
+            this.broadcastRoomRoster();
+            checkAllPlayersReadyToStart();
+          } else if (msg.type === "SYNC_SCORE") {
+            state.playersMap[senderId].score = msg.score || 0;
+            state.playersMap[senderId].remaining = typeof msg.remaining === "number" ? msg.remaining : 28;
+            if (msg.name && String(msg.name).trim()) {
+              state.playersMap[senderId].name = String(msg.name).trim();
+            }
+            this.broadcastRoomRoster();
+            renderHUD();
+          } else if (msg.type === "ROUND_FINISHED") {
+            state.playersMap[senderId].score = msg.score || 0;
+            state.playersMap[senderId].remaining = 0;
+            state.playersMap[senderId].done = true;
+            this.broadcastRoomRoster();
+            renderHUD();
+            if (areAllPlayersDoneRound()) {
+              showRoundEndModal(countRemainingCards() === 0);
+            }
+          }
+        },
+        attachGuestToHost: function (c) {
+          this.hostConn = c;
+          c.on("open", function () {
+            state.isOnline = true;
+            state.isConnected = true;
+            c.send({ type: "HELLO", name: getCleanPlayerName() });
+            updateLobbyPlayersUI();
+          });
+
+          c.on("data", function (msg) {
+            if (!msg || typeof msg !== "object") return;
+            net.handleGuestMessage(msg);
+          });
+
+          c.on("close", function () {
+            state.isConnected = false;
+            state.isHost = true;
+            state.playersMap = {};
+            updateLobbyPlayersUI();
+            renderHUD();
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = "انقطع الاتصال بصاحب الغرفة.";
+          });
+        },
+        handleGuestMessage: function (msg) {
+          if (msg.type === "ROOM_FULL") {
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = "الغرفة ممتلئة (الحد الأقصى 4 لاعبين).";
+            return;
+          }
+          if (msg.type === "ROOM_ROSTER" && msg.roster) {
+            var nextMap = {};
+            var ids = Object.keys(msg.roster);
+            for (var i = 0; i < ids.length; i++) {
+              if (ids[i] !== state.myPeerId) {
+                nextMap[ids[i]] = msg.roster[ids[i]];
+              }
+            }
+            state.playersMap = nextMap;
+            if (typeof msg.totalRounds === "number" && msg.totalRounds >= 1) {
+              state.totalRounds = msg.totalRounds;
+              customRoundsInput.value = String(msg.totalRounds);
+            }
+            updateLobbyPlayersUI();
+            renderHUD();
+            if (areAllPlayersDoneRound() && !modalEl.classList.contains("hidden")) {
+              showRoundEndModal(countRemainingCards() === 0);
+            }
+          } else if (msg.type === "START_MATCH") {
+            state.totalRounds = msg.totalRounds || 3;
+            state.sharedSeed = msg.seed;
+            state.localReady = false;
+            setupModalEl.classList.add("hidden");
+            initRound(true);
+          } else if (msg.type === "NEXT_ROUND") {
+            state.currentRound = msg.round;
+            state.sharedSeed = msg.seed;
+            modalEl.classList.add("hidden");
+            initRound(false);
+          }
+        },
+        broadcastRoomRoster: function () {
+          if (!state.isHost) return;
+          var roster = {};
+          roster[state.myPeerId] = {
+            name: getCleanPlayerName(),
+            score: state.score,
+            remaining: countRemainingCards(),
+            ready: state.localReady,
+            done: state.isGameOver
+          };
+          var keys = Object.keys(state.playersMap);
+          for (var i = 0; i < keys.length; i++) {
+            roster[keys[i]] = state.playersMap[keys[i]];
+          }
+          this.broadcast({ type: "ROOM_ROSTER", roster: roster, totalRounds: state.totalRounds });
+        },
+        broadcast: function (payload) {
+          var keys = Object.keys(this.conns);
+          for (var i = 0; i < keys.length; i++) {
+            var c = this.conns[keys[i]];
+            if (c && c.open) {
+              try { c.send(payload); } catch (e) {}
+            }
+          }
+        },
+        sendToHost: function (payload) {
+          if (this.hostConn && this.hostConn.open) {
+            try { this.hostConn.send(payload); } catch (e) {}
+          }
+        },
+        syncProgress: function () {
+          if (!state.isOnline || !state.isConnected) return;
+          var myName = getCleanPlayerName();
+          var rem = countRemainingCards();
+          if (state.isHost) {
+            this.broadcastRoomRoster();
+          } else {
+            this.sendToHost({
+              type: "SYNC_SCORE",
+              name: myName,
+              score: state.score,
+              remaining: rem
+            });
+          }
+        }
+      };
+
+      function showRoundEndModal(isCleared) {
+        var ids = Object.keys(state.playersMap);
+        var waitForOpponents = state.isOnline && state.isConnected && !areAllPlayersDoneRound();
+        var isSeriesOver = state.currentRound >= state.totalRounds;
+
+        if (waitForOpponents) {
+          modalBadgeEl.textContent = "⏳";
+          modalTitleEl.textContent = isCleared ? "أنهيت القمم!" : "انتهت محاولاتك";
+          modalSubtitleEl.textContent = "بانتظار إنهاء باقي اللاعبين للبارتي الحالي...";
+          modalBaseScoreEl.textContent = state.score.toLocaleString();
+          modalPeakBonusEl.textContent = "البارتي " + state.currentRound + " / " + state.totalRounds;
+          modalTimeBonusEl.textContent = "جاري الانتظار...";
+          modalTotalScoreEl.textContent = state.score.toLocaleString();
+          modalActionBtn.disabled = true;
+          modalActionBtn.textContent = "في انتظار باقي اللاعبين...";
+          modalEl.classList.remove("hidden");
+          return;
+        }
+
+        modalActionBtn.disabled = false;
+
+        if (state.isOnline && state.isConnected) {
+          var ranking = [{ name: getCleanPlayerName() + " (أنت)", score: state.score }];
+          for (var i = 0; i < ids.length; i++) {
+            ranking.push({ name: state.playersMap[ids[i]].name, score: state.playersMap[ids[i]].score || 0 });
+          }
+          ranking.sort(function (a, b) { return b.score - a.score; });
+          var topScore = ranking[0].score;
+          var iAmFirst = ranking[0].name.indexOf("(أنت)") !== -1;
+
+          var rankLines = [];
+          for (var r = 0; r < ranking.length; r++) {
+            rankLines.push((r + 1) + ". " + ranking[r].name + ": " + ranking[r].score.toLocaleString());
+          }
+
+          if (isSeriesOver) {
+            modalBadgeEl.textContent = iAmFirst ? "🏆" : "🥈";
+            modalTitleEl.textContent = iAmFirst ? "فزت بالمركز الأول!" : "نهاية السلسلة الجماعية";
+            modalSubtitleEl.textContent = rankLines.join(" | ");
+            modalBaseScoreEl.textContent = ranking[0].name;
+            modalPeakBonusEl.textContent = topScore.toLocaleString();
+            modalTimeBonusEl.textContent = state.score.toLocaleString();
+            modalTotalScoreEl.textContent = state.score.toLocaleString();
+            modalActionBtn.textContent = "العودة للقائمة";
+          } else {
+            modalBadgeEl.textContent = isCleared ? "🏆" : "⌛";
+            modalTitleEl.textContent = "نهاية البارتي " + state.currentRound + " من " + state.totalRounds;
+            modalSubtitleEl.textContent = rankLines.join(" | ");
+            modalBaseScoreEl.textContent = ranking[0].name;
+            modalPeakBonusEl.textContent = topScore.toLocaleString();
+            modalTimeBonusEl.textContent = state.score.toLocaleString();
+            modalTotalScoreEl.textContent = state.score.toLocaleString();
+            modalActionBtn.textContent = state.isHost ? "البارتي التالي (" + (state.currentRound + 1) + ")" : "بانتظار صاحب الغرفة...";
+            if (!state.isHost) modalActionBtn.disabled = true;
+          }
+          modalEl.classList.remove("hidden");
+          return;
+        }
+
+        if (isSeriesOver) {
+          modalBadgeEl.textContent = isCleared ? "🏆" : "🏁";
+          modalTitleEl.textContent = "نهاية السلسلة!";
+          modalSubtitleEl.textContent = "أكملت جميع البارتيات (" + state.totalRounds + " / " + state.totalRounds + ")";
+          modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
+          modalPeakBonusEl.textContent = state.totalRounds + " بارتي";
+          modalTimeBonusEl.textContent = state.highscore.toLocaleString();
+          modalTotalScoreEl.textContent = state.score.toLocaleString();
+          modalActionBtn.textContent = "تغيير عدد البارتيات / إعادة";
+        } else {
+          modalBadgeEl.textContent = isCleared ? "🏆" : "⌛";
+          modalTitleEl.textContent = isCleared ? "أحسنت! انتهى البارتي " + state.currentRound : "انتهى الوقت / الحزمة";
+          modalSubtitleEl.textContent = "البارتي " + state.currentRound + " من " + state.totalRounds + " — رصيدك التراكمي محفوظ";
+          modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
+          modalPeakBonusEl.textContent = "+" + ((state.peaksCleared.filter(Boolean).length) * 3000).toLocaleString();
+          modalTimeBonusEl.textContent = "+" + (state.timeLeft * 150).toLocaleString();
+          modalTotalScoreEl.textContent = state.score.toLocaleString();
+          modalActionBtn.textContent = "البارتي التالي (" + (state.currentRound + 1) + " / " + state.totalRounds + ")";
+        }
+        modalEl.classList.remove("hidden");
+      }
+
+      function renderCardFaceHTML(cardObj, cardWidth, cardHeight) {
+        var colorClass = cardObj.suit.color === "red" ? "suit-red" : "suit-black";
+        var rankSize = Math.max(12, Math.round(cardWidth * 0.25));
+        var cornerSuitSize = Math.max(10, Math.round(cardWidth * 0.20));
+        var centerSuitSize = Math.max(20, Math.round(cardWidth * 0.44));
+
+        var centerHTML = "";
+        if (cardObj.rank.value >= 11) {
+          var badgeChar = cardObj.rank.value === 11 ? "♞" : (cardObj.rank.value === 12 ? "♛" : "♚");
+          centerHTML =
+            '<div style="font-size:' + Math.round(cardWidth * 0.34) + 'px;line-height:1;">' + badgeChar + '</div>' +
+            '<div style="font-size:' + Math.round(cardWidth * 0.24) + 'px;line-height:1;margin-top:2px;">' + cardObj.suit.symbol + '</div>';
+        } else {
+          centerHTML = '<div style="font-size:' + centerSuitSize + 'px;line-height:1;">' + cardObj.suit.symbol + '</div>';
+        }
 
         return (
           '<div class="card-face-layout ' + colorClass + '">' +
             '<div class="corner-pip corner-top">' +
-              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + card.label + '</span>' +
-              '<span class="corner-suit" style="font-size:' + miniSuitSize + 'px;">' + card.symbol + '</span>' +
+              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + cardObj.rank.label + '</span>' +
+              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardObj.suit.symbol + '</span>' +
             '</div>' +
             '<div class="center-artwork">' + centerHTML + '</div>' +
             '<div class="corner-pip corner-bottom">' +
-              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + card.label + '</span>' +
-              '<span class="corner-suit" style="font-size:' + miniSuitSize + 'px;">' + card.symbol + '</span>' +
+              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + cardObj.rank.label + '</span>' +
+              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardObj.suit.symbol + '</span>' +
             '</div>' +
           '</div>'
         );
       }
 
-      // Build Blue Gift Box SVG
-      function buildGiftBoxSVG(unlocked, sizePx) {
-        var animClass = unlocked ? "gift-unlocked" : "gift-bob";
-        return (
-          '<div class="' + animClass + '" style="display:flex;align-items:center;justify-content:center;">' +
-            '<svg width="' + sizePx + '" height="' + sizePx + '" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 5px 8px rgba(0,0,0,0.65));">' +
-              '<rect x="10" y="24" width="44" height="32" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>' +
-              '<rect x="7" y="16" width="50" height="10" rx="2.5" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.5"/>' +
-              '<rect x="27" y="16" width="10" height="40" fill="#38bdf8"/>' +
-              '<rect x="10" y="35" width="44" height="8" fill="#38bdf8" opacity="0.9"/>' +
-              '<path d="M32 16 C24 6, 14 10, 20 16 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.2"/>' +
-              '<path d="M32 16 C40 6, 50 10, 44 16 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.2"/>' +
-              '<circle cx="32" cy="15" r="3.5" fill="#bae6fd" stroke="#1d4ed8" stroke-width="1.2"/>' +
-            '</svg>' +
-          '</div>'
-        );
+      function spawnFloatingScore(text, x, y, isPenalty) {
+        var el = document.createElement("div");
+        el.className = "floating-score" + (isPenalty ? " floating-penalty" : "");
+        el.textContent = text;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.getElementById("game-root").appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 880);
       }
 
-      // Particle Burst
-      function spawnParticles(x, y, colors, count) {
-        var palette = colors || ["#ffe793", "#38bdf8", "#ffffff", "#fbbf24"];
-        var total = count || 18;
-        for (var i = 0; i < total; i++) {
+      function spawnSparkles(x, y, color) {
+        var root = document.getElementById("game-root");
+        var sparkColor = color || "#fde047";
+        for (var i = 0; i < 12; i++) {
           var p = document.createElement("div");
           p.className = "particle";
-          var size = 5 + Math.random() * 6;
+          var size = 4 + Math.random() * 5;
           p.style.width = size + "px";
           p.style.height = size + "px";
-          p.style.backgroundColor = palette[i % palette.length];
+          p.style.backgroundColor = sparkColor;
           p.style.left = x + "px";
           p.style.top = y + "px";
-          stageEl.appendChild(p);
+          root.appendChild(p);
 
-          var angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
-          var velocity = 40 + Math.random() * 65;
-          var dx = Math.cos(angle) * velocity;
-          var dy = Math.sin(angle) * velocity - 15;
+          var angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+          var dist = 28 + Math.random() * 48;
+          var tx = Math.cos(angle) * dist;
+          var ty = Math.sin(angle) * dist - 14;
 
           if (p.animate) {
             p.animate([
               { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-              { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.1)", opacity: 0 }
+              { transform: "translate(calc(-50% + " + tx + "px), calc(-50% + " + ty + "px)) scale(0)", opacity: 0 }
             ], {
-              duration: 550,
-              easing: "ease-out"
-            }).onfinish = function () {
-              if (this.effect && this.effect.target && this.effect.target.parentNode) {
-                this.effect.target.parentNode.removeChild(this.effect.target);
-              }
-            };
-          } else {
-            (function (el) {
-              setTimeout(function () {
-                if (el.parentNode) el.parentNode.removeChild(el);
-              }, 500);
-            })(p);
+              duration: 500 + Math.random() * 220,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "forwards"
+            });
+          }
+
+          (function (node) {
+            setTimeout(function () {
+              if (node.parentNode) node.parentNode.removeChild(node);
+            }, 750);
+          })(p);
+        }
+      }
+
+      function updateHighscoreIfNeeded() {
+        if (state.score > state.highscore) {
+          state.highscore = state.score;
+          safeSetStorage("tripeaks_highscore", state.highscore);
+          if (state.currentUser) {
+            var db = getAccountsDB();
+            var key = state.currentUser.username.toLowerCase();
+            if (db[key]) {
+              db[key].highscore = state.highscore;
+              state.currentUser = db[key];
+              saveAccountsDB(db);
+            }
           }
         }
       }
 
-      // Floating Score Text
-      function spawnFloatingText(x, y, text, isPenalty) {
-        var el = document.createElement("div");
-        el.className = "floating-score" + (isPenalty ? " floating-penalty" : "");
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        el.textContent = text;
-        stageEl.appendChild(el);
-        setTimeout(function () {
-          if (el.parentNode) el.parentNode.removeChild(el);
-        }, 850);
+      function renderHUD() {
+        updateAccountUI();
+        if (hudPlayerNameEl) hudPlayerNameEl.textContent = getCleanPlayerName();
+        hudScoreEl.textContent = state.score.toLocaleString();
+        hudHighscoreEl.textContent = state.highscore.toLocaleString();
+        hudLevelEl.textContent = state.currentRound + " / " + state.totalRounds;
+        hudCombosEl.textContent = state.combo;
+        hudRemainingEl.textContent = countRemainingCards();
+
+        var ids = Object.keys(state.playersMap);
+        if (state.isOnline && state.isConnected && ids.length > 0) {
+          opponentHudEl.classList.remove("hidden");
+          var chips = [];
+          for (var i = 0; i < ids.length; i++) {
+            var p = state.playersMap[ids[i]];
+            chips.push(
+              '<span class="opp-chip">' +
+                '<span class="online-status-dot"></span>' +
+                '<span>' + p.name + ': ' + (p.score || 0).toLocaleString() + ' (' + (typeof p.remaining === "number" ? p.remaining : 28) + ')</span>' +
+              '</span>'
+            );
+          }
+          opponentHudEl.innerHTML = chips.join("");
+        } else {
+          opponentHudEl.classList.add("hidden");
+        }
+
+        if (state.stock.length > 0) {
+          stockCardVisual.classList.remove("hidden");
+          stockEmptyVisual.classList.add("hidden");
+          stockCountEl.textContent = state.stock.length;
+        } else {
+          stockCardVisual.classList.add("hidden");
+          stockEmptyVisual.classList.remove("hidden");
+        }
+
+        var wasteRect = wastePileEl.getBoundingClientRect();
+        var w = wasteRect.width || 96;
+        var h = wasteRect.height || 130;
+        var wasteUid = state.waste ? state.waste.uid : "";
+        if (state.waste && wastePileEl.getAttribute("data-rendered-uid") !== wasteUid) {
+          wastePileEl.setAttribute("data-rendered-uid", wasteUid);
+          wastePileEl.innerHTML =
+            '<div class="card-face card-flip-in" style="width:100%;height:100%;">' +
+              renderCardFaceHTML(state.waste, w, h) +
+            '</div>';
+        }
+
+        var bonusUid = state.bonusWaste ? state.bonusWaste.uid : "";
+        if (state.bonusWaste) {
+          bonusWastePileEl.classList.add("active");
+          if (bonusWastePileEl.getAttribute("data-rendered-uid") !== bonusUid) {
+            bonusWastePileEl.setAttribute("data-rendered-uid", bonusUid);
+            bonusWastePileEl.innerHTML =
+              '<div class="card-face card-flip-in" style="width:100%;height:100%;">' +
+                renderCardFaceHTML(state.bonusWaste, w, h) +
+              '</div>';
+          }
+        } else {
+          bonusWastePileEl.classList.remove("active");
+          if (bonusWastePileEl.getAttribute("data-rendered-uid") !== "") {
+            bonusWastePileEl.setAttribute("data-rendered-uid", "");
+            bonusWastePileEl.innerHTML = '<span class="bonus-slot-hint">بونيس<br>3 كومبو</span>';
+          }
+        }
       }
 
-      // Render 3-Peak Pyramid & Gift Boxes
       function renderPyramid() {
         stageEl.innerHTML = "";
-        var stageW = stageEl.clientWidth || window.innerWidth;
-        var stageH = stageEl.clientHeight || Math.max(260, window.innerHeight - 170);
+        var rect = stageEl.getBoundingClientRect();
+        var stageW = rect.width || window.innerWidth;
+        var stageH = rect.height || (window.innerHeight * 0.62);
 
-        var horizontalPadding = stageW < 640 ? 6 : 24;
-        var availableW = stageW - horizontalPadding * 2;
-        var gapX = stageW < 420 ? -2 : (stageW < 640 ? 2 : 5);
+        var isLandscapeMobile = window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
+        var hPadding = isLandscapeMobile ? 16 : Math.max(16, stageW * 0.03);
+        var availW = stageW - hPadding * 2;
+        var topGap = isLandscapeMobile ? 2 : 6;
+        var bottomGap = isLandscapeMobile ? 4 : 8;
+        var availH = Math.max(120, stageH - topGap - bottomGap);
 
-        var cardW = Math.floor((availableW - gapX * 9) / 10);
-        cardW = Math.max(32, Math.min(cardW, 96));
+        var rowStepFactor = isLandscapeMobile ? 0.36 : 0.42;
+        var maxCardWByWidth = availW / 10.35;
+        var maxCardWByHeight = availH / ((1 + 3 * rowStepFactor) * 1.42);
+        var cardW = Math.floor(Math.min(maxCardWByWidth, maxCardWByHeight, 92));
+        cardW = Math.max(30, cardW);
         var cardH = Math.round(cardW * 1.42);
 
-        var verticalOverlap = Math.round(cardH * 0.42);
-        var giftSpace = stageW < 640 ? 38 : 54;
-        var totalNeededH = giftSpace + cardH + verticalOverlap * 3;
+        var colStep = cardW * 0.518;
+        var rowStep = cardH * rowStepFactor;
+        var totalGridW = 18 * colStep + cardW;
+        var totalGridH = 3 * rowStep + cardH;
 
-        if (totalNeededH > stageH - 8) {
-          var scaleFactor = (stageH - 8) / totalNeededH;
-          cardW = Math.max(28, Math.floor(cardW * scaleFactor));
-          cardH = Math.round(cardW * 1.42);
-        }
+        var startX = Math.max(6, (stageW - totalGridW) / 2);
+        var startY = isLandscapeMobile
+          ? Math.max(2, (stageH - totalGridH) * 0.25)
+          : Math.max(4, (stageH - totalGridH) * 0.42);
 
-        var stepX = (cardW + gapX) / 2;
-        var stepY = Math.round(cardH * 0.42);
-        var totalGridW = cardW + stepX * 18;
-        var startX = (stageW - totalGridW) / 2;
-        var totalPyramidH = giftSpace + cardH + stepY * 3;
-        var startY = Math.max(4, (stageH - totalPyramidH) / 2) + giftSpace;
-
-        // Render 3 Peak Gift Boxes
-        var peakCols = [3, 9, 15];
-        var giftSize = stageW < 640 ? 38 : 52;
-        for (var pIdx = 0; pIdx < peakCols.length; pIdx++) {
-          var col = peakCols[pIdx];
-          var giftX = startX + col * stepX + cardW / 2;
-          var giftY = startY - (stageW < 640 ? 21 : 32);
-
-          if (!state.peaksCleared[pIdx]) {
-            var giftWrapper = document.createElement("div");
-            giftWrapper.style.position = "absolute";
-            giftWrapper.style.left = giftX + "px";
-            giftWrapper.style.top = giftY + "px";
-            giftWrapper.style.transform = "translate(-50%, -50%)";
-            giftWrapper.style.zIndex = "15";
-            giftWrapper.id = "peak-gift-" + pIdx;
-            giftWrapper.innerHTML = buildGiftBoxSVG(false, giftSize);
-            stageEl.appendChild(giftWrapper);
-          }
-        }
-
-        // Render 28 Cards
         for (var i = 0; i < state.tableau.length; i++) {
-          var slot = state.tableau[i];
-          if (slot.cleared) continue;
+          var card = state.tableau[i];
+          if (card.removed) continue;
 
-          var left = startX + slot.col * stepX;
-          var top = startY + slot.row * stepY;
+          var bp = PYRAMID_BLUEPRINT[i];
+          var x = startX + bp.col * colStep;
+          var y = startY + bp.row * rowStep;
 
           var cardEl = document.createElement("div");
           cardEl.style.position = "absolute";
-          cardEl.style.left = left + "px";
-          cardEl.style.top = top + "px";
+          cardEl.style.left = x + "px";
+          cardEl.style.top = y + "px";
           cardEl.style.width = cardW + "px";
           cardEl.style.height = cardH + "px";
-          cardEl.style.zIndex = String(10 + slot.row);
-          cardEl.setAttribute("data-id", String(slot.id));
+          cardEl.style.zIndex = String(10 + bp.row);
 
-          if (slot.faceUp) {
-            var playable = canMatchCard(slot.card);
-            cardEl.className =
-              "card-face" +
-              (playable ? " card-playable" : "") +
-              (slot.justFlipped ? " card-flip-in" : "") +
-              (state.hintCardId === slot.id ? " card-hint" : "");
-            cardEl.innerHTML = buildCardFaceHTML(slot.card, cardW);
-            slot.justFlipped = false;
+          if (card.faceUp) {
+            var playable = canPlayAgainstAnyWaste(card);
+            cardEl.className = "card-face" + (playable ? " card-playable" : "");
+            if (card.justFlipped) {
+              cardEl.className += " card-flip-in";
+              card.justFlipped = false;
+            }
+            if (state.hintCardId === card.id) {
+              cardEl.className += " card-hint";
+            }
+            cardEl.innerHTML = renderCardFaceHTML(card, cardW, cardH);
 
-            (function (currentSlot, currentLeft, currentTop) {
-              cardEl.addEventListener("click", function () {
-                handleTableauCardClick(
-                  currentSlot.id,
-                  currentLeft + cardW / 2,
-                  currentTop + cardH / 2
-                );
+            (function (clickedCard, element) {
+              element.addEventListener("click", function () {
+                handleTableauCardClick(clickedCard, element);
               });
-            })(slot, left, top);
+            })(card, cardEl);
           } else {
             cardEl.className = "card-back";
             cardEl.innerHTML = '<div class="card-back-inner"></div>';
@@ -1810,241 +2661,258 @@
         }
       }
 
-      // Render Stock, Waste, 3-Combo Bonus Card & HUD
-      function renderHUD() {
-        wastePileEl.innerHTML = "";
-        if (state.waste) {
-          var wasteW = wastePileEl.clientWidth || 64;
-          var wasteCard = document.createElement("div");
-          wasteCard.className = "card-face";
-          wasteCard.style.width = "100%";
-          wasteCard.style.height = "100%";
-          wasteCard.innerHTML = buildCardFaceHTML(state.waste, wasteW);
-          wastePileEl.appendChild(wasteCard);
-        }
+      function updateTimerUI() {
+        var mins = Math.floor(state.timeLeft / 60);
+        var secs = state.timeLeft % 60;
+        hudTimerEl.textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+        var pct = Math.max(0, Math.min(100, (state.timeLeft / state.maxTime) * 100));
+        timerProgressEl.style.width = pct + "%";
 
-        bonusWastePileEl.innerHTML = "";
-        if (state.bonusWaste) {
-          var bonusW = bonusWastePileEl.clientWidth || 64;
-          bonusWastePileEl.classList.add("active");
-          var bonusCard = document.createElement("div");
-          bonusCard.className = "card-face";
-          bonusCard.style.width = "100%";
-          bonusCard.style.height = "100%";
-          bonusCard.innerHTML = buildCardFaceHTML(state.bonusWaste, bonusW);
-          bonusWastePileEl.appendChild(bonusCard);
-
-          var tag = document.createElement("span");
-          tag.className = "bonus-badge-tag";
-          tag.textContent = "بونيس";
-          bonusWastePileEl.appendChild(tag);
+        if (state.timeLeft <= 12) {
+          timerProgressEl.style.background = "linear-gradient(90deg, #ef4444 0%, #f97316 100%)";
         } else {
-          bonusWastePileEl.classList.remove("active");
-          bonusWastePileEl.innerHTML = '<span class="bonus-slot-hint">بونيس<br>3 كومبو</span>';
-        }
-
-        var remainingStock = state.stock.length;
-        if (remainingStock > 0) {
-          stockCardVisual.classList.remove("hidden");
-          stockEmptyVisual.classList.add("hidden");
-          stockCountEl.textContent = String(remainingStock);
-        } else {
-          stockCardVisual.classList.add("hidden");
-          stockEmptyVisual.classList.remove("hidden");
-        }
-
-        hudScoreEl.textContent = state.score.toLocaleString();
-        hudLevelEl.textContent = state.currentRound + " / " + state.totalRounds;
-        hudHighscoreEl.textContent = state.highscore.toLocaleString();
-        hudCombosEl.textContent = String(state.combo);
-
-        var remainingCards = 0;
-        for (var i = 0; i < state.tableau.length; i++) {
-          if (!state.tableau[i].cleared) remainingCards++;
-        }
-        hudRemainingEl.textContent = String(remainingCards);
-
-        if (state.isOnline) {
-          opponentHudEl.classList.remove("hidden");
-          opponentScoreEl.textContent = state.opponentScore.toLocaleString();
-          opponentCardsEl.textContent = String(state.opponentRemaining);
-          net.send({
-            type: "SYNC_SCORE",
-            score: state.score,
-            remaining: remainingCards
-          });
-        } else {
-          opponentHudEl.classList.add("hidden");
+          timerProgressEl.style.background = "linear-gradient(90deg, #2dd4bf 0%, #67e8f9 50%, #6ee7b7 100%)";
         }
       }
 
-      function renderAll() {
-        renderPyramid();
-        renderHUD();
-      }
-
-      // Uncover Face-Down Cards Once Both Children Below Are Cleared
-      function updateUncoveredCards() {
-        var flippedAny = false;
-        for (var i = 0; i < state.tableau.length; i++) {
-          var slot = state.tableau[i];
-          if (!slot.cleared && !slot.faceUp && slot.children.length === 2) {
-            var leftChild = state.tableau[slot.children[0]];
-            var rightChild = state.tableau[slot.children[1]];
-            if (leftChild.cleared && rightChild.cleared) {
-              slot.faceUp = true;
-              slot.justFlipped = true;
-              flippedAny = true;
-            }
+      function startTimer() {
+        stopTimer();
+        var roundStepMs = Math.max(300, Math.round(((60 - (state.currentRound - 1) * 2) * 1000) / 60));
+        state.timerInterval = setInterval(function () {
+          if (state.isGameOver) {
+            stopTimer();
+            return;
           }
-        }
-        if (flippedAny) {
-          sfx.cardFlip();
+          state.timeLeft--;
+          updateTimerUI();
+          if (state.timeLeft <= 0) {
+            state.timeLeft = 0;
+            updateTimerUI();
+            endRound(false, "انتهى الوقت!");
+          }
+        }, roundStepMs);
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
         }
       }
 
-      // Check Peak Gift Box Unlocks
-      function checkPeakUnlocks() {
-        var giftSize = (stageEl.clientWidth || window.innerWidth) < 640 ? 38 : 52;
-        for (var peakIdx = 0; peakIdx < 3; peakIdx++) {
-          if (!state.peaksCleared[peakIdx] && state.tableau[peakIdx].cleared) {
-            state.peaksCleared[peakIdx] = true;
-            var peakBonus = 1000 * state.currentRound;
-            state.score += peakBonus;
-            state.roundScore += peakBonus;
-            saveHighscore();
+      function checkPeaksAndWin(cardRect) {
+        for (var p = 0; p < 3; p++) {
+          if (!state.peaksCleared[p] && state.tableau[p].removed) {
+            state.peaksCleared[p] = true;
+            state.score += 3000;
+            state.roundScore += 3000;
+            updateHighscoreIfNeeded();
             sfx.giftUnlock();
-
-            var giftEl = document.getElementById("peak-gift-" + peakIdx);
-            if (giftEl) {
-              var gx = parseFloat(giftEl.style.left);
-              var gy = parseFloat(giftEl.style.top);
-              giftEl.innerHTML = buildGiftBoxSVG(true, giftSize);
-              spawnParticles(gx, gy, ["#38bdf8", "#fde047", "#ffffff", "#60a5fa"], 24);
-              spawnFloatingText(gx, gy - 10, "هدية +" + peakBonus + "!");
+            if (cardRect) {
+              spawnSparkles(cardRect.left + cardRect.width / 2, cardRect.top, "#38bdf8");
+              spawnFloatingScore("+3,000 القمة!", cardRect.left + cardRect.width / 2, cardRect.top - 10, false);
             }
           }
         }
-      }
 
-      function saveHighscore() {
-        if (state.score > state.highscore) {
-          state.highscore = state.score;
-          safeSetStorage("tripeaks_highscore", state.highscore);
+        if (countRemainingCards() === 0) {
+          endRound(true);
         }
       }
 
-      // Handle Tapping a Face-Up Pyramid Card
-      function handleTableauCardClick(slotId, centerX, centerY) {
-        if (state.isGameOver) return;
+      function checkDeadlock() {
+        if (state.isGameOver || state.stock.length > 0) return;
+        for (var i = 0; i < state.tableau.length; i++) {
+          var c = state.tableau[i];
+          if (!c.removed && c.faceUp && canPlayAgainstAnyWaste(c)) {
+            return;
+          }
+        }
+        setTimeout(function () {
+          if (!state.isGameOver) {
+            endRound(false, "لا توجد حركات متاحة!");
+          }
+        }, 650);
+      }
+
+      function handleTableauCardClick(card, el) {
+        if (state.isGameOver || !card.faceUp || card.removed) return;
         sfx.unlock();
+        state.hintCardId = null;
 
-        var slot = state.tableau[slotId];
-        if (!slot || slot.cleared || !slot.faceUp) return;
+        var rect = el.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        var centerY = rect.top + rect.height / 2;
 
-        var matchesMain = state.waste && isRankAdjacent(slot.card.value, state.waste.value);
-        var matchesBonus = state.bonusWaste && isRankAdjacent(slot.card.value, state.bonusWaste.value);
+        var matchesPrimary = canPlayCard(card, state.waste);
+        var matchesBonus = canPlayCard(card, state.bonusWaste);
 
-        if (matchesMain || matchesBonus) {
-          state.hintCardId = null;
-          slot.cleared = true;
-
-          // Keep the bonus card and the main waste card strictly independent:
-          // - Playing onto the main pile updates only state.waste
-          // - Playing onto the bonus card updates only state.bonusWaste
-          if (matchesBonus && !matchesMain) {
-            state.bonusWaste = slot.card;
-          } else {
-            state.waste = slot.card;
-          }
-
-          state.combo += 1;
-
-          // Unlock a bonus card at 3 combos if none is currently active (never overwrite an existing bonus card)
-          var unlockedBonusCard = false;
-          if (state.combo % 3 === 0 && !state.bonusWaste) {
-            if (state.stock.length > 0) {
-              state.bonusWaste = state.stock.pop();
-            } else {
-              var extraDeck = createShuffledDeck();
-              state.bonusWaste = extraDeck[0];
-            }
-            unlockedBonusCard = true;
-          }
-
-          comboCoinEl.style.transform = "scale(1.22)";
-          setTimeout(function () {
-            comboCoinEl.style.transform = "scale(1)";
-          }, 160);
-
-          // Escalating Combo Multiplier: points scale quadratically as combo grows (1,000 base per card)
-          var comboBonusMultiplier = state.combo * (state.combo + 1) / 2;
-          var pointsEarned = 1000 * comboBonusMultiplier * state.currentRound;
-          state.score += pointsEarned;
-          state.roundScore += pointsEarned;
-          saveHighscore();
-
-          sfx.cardMatch(state.combo);
-          spawnParticles(centerX, centerY, ["#ffe793", "#fbbf24", "#ffffff"], 14);
-          spawnFloatingText(
-            centerX,
-            centerY - 10,
-            unlockedBonusCard
-              ? "+" + pointsEarned.toLocaleString() + " (ورقة بونيس!)"
-              : "+" + pointsEarned.toLocaleString() + (state.combo > 1 ? " (كومبو " + state.combo + "x)" : "")
-          );
-
-          updateUncoveredCards();
-          checkPeakUnlocks();
-          renderAll();
-          checkEndConditions();
-        } else {
-          // Wrong card penalty: -1000 score & reset combo
-          sfx.invalidMove();
+        if (!matchesPrimary && !matchesBonus) {
           state.combo = 0;
           state.score = Math.max(0, state.score - 1000);
-          renderHUD();
-          spawnFloatingText(centerX, centerY - 12, "-1000", true);
-
-          var cardEl = stageEl.querySelector('[data-id="' + slotId + '"]');
-          if (cardEl) {
-            cardEl.classList.remove("card-shake");
-            void cardEl.offsetWidth;
-            cardEl.classList.add("card-shake");
-          }
-        }
-      }
-
-      // Draw Card From Stock Pile (Removes active bonus card)
-      function handleDrawStock() {
-        if (state.isGameOver) return;
-        sfx.unlock();
-
-        if (state.stock.length === 0) {
+          state.roundScore = Math.max(0, state.roundScore - 1000);
           sfx.invalidMove();
+          el.classList.remove("card-shake");
+          void el.offsetWidth;
+          el.classList.add("card-shake");
+          spawnFloatingScore("-1,000", centerX, centerY - 12, true);
+          renderHUD();
+          renderPyramid();
+          net.syncProgress();
           return;
         }
 
-        state.hintCardId = null;
-        state.combo = 0;
-        // Drawing from stock removes the bonus card
-        state.bonusWaste = null;
-        state.waste = state.stock.pop();
+        card.removed = true;
+        if (matchesPrimary) {
+          state.waste = card;
+        } else {
+          state.bonusWaste = card;
+        }
+        state.combo++;
 
-        sfx.cardFlip();
-        renderAll();
-        checkEndConditions();
+        if (state.combo === 3 && !state.bonusWaste) {
+          var bonusDeck = createShuffledDeck();
+          state.bonusWaste = bonusDeck[0];
+          sfx.giftUnlock();
+        }
+
+        var gained = 1000 * state.combo;
+        state.score += gained;
+        state.roundScore += gained;
+        updateHighscoreIfNeeded();
+
+        sfx.cardMatch(state.combo);
+        spawnSparkles(centerX, centerY, state.combo >= 3 ? "#fde047" : "#ffffff");
+        spawnFloatingScore(
+          "+" + gained.toLocaleString() + (state.combo > 1 ? " (x" + state.combo + ")" : ""),
+          centerX,
+          centerY - 12
+        );
+
+        comboCoinEl.style.transform = "scale(1.22)";
+        setTimeout(function () {
+          comboCoinEl.style.transform = "scale(1)";
+        }, 160);
+
+        for (var i = 0; i < state.tableau.length; i++) {
+          var candidate = state.tableau[i];
+          if (!candidate.removed && !candidate.faceUp && isCardExposed(candidate.id)) {
+            candidate.faceUp = true;
+            candidate.justFlipped = true;
+          }
+        }
+
+        renderHUD();
+        renderPyramid();
+        net.syncProgress();
+        checkPeaksAndWin(rect);
+        if (!state.isGameOver) checkDeadlock();
       }
 
-      // Highlight a Valid Playable Card
-      function triggerHint() {
+      function handleStockDraw() {
+        if (state.isGameOver || state.stock.length === 0) return;
+        sfx.unlock();
+        state.hintCardId = null;
+
+        state.waste = state.stock.pop();
+        state.combo = 0;
+        state.bonusWaste = null;
+        sfx.cardFlip();
+
+        renderHUD();
+        renderPyramid();
+        checkDeadlock();
+      }
+
+      function endRound(isCleared, customReason) {
+        if (state.isGameOver) return;
+        state.isGameOver = true;
+        stopTimer();
+
+        var timeBonus = isCleared ? state.timeLeft * 150 : 0;
+        if (isCleared) {
+          state.score += timeBonus;
+          state.roundScore += timeBonus;
+          updateHighscoreIfNeeded();
+          sfx.winRound();
+        } else {
+          sfx.loseRound();
+        }
+
+        syncAccountStats(isCleared);
+        renderHUD();
+        if (state.isOnline && state.isConnected) {
+          if (state.isHost) {
+            net.broadcastRoomRoster();
+          } else {
+            net.sendToHost({ type: "ROUND_FINISHED", score: state.score });
+          }
+        }
+        showRoundEndModal(isCleared);
+      }
+
+      function initRound(resetCampaign) {
+        if (resetCampaign) {
+          state.currentRound = 1;
+          state.score = 0;
+        }
+
+        state.roundScore = 0;
+        state.combo = 0;
+        state.peaksCleared = [false, false, false];
+        state.maxTime = 60;
+        state.timeLeft = 60;
+        state.isGameOver = false;
+        state.hintCardId = null;
+        state.bonusWaste = null;
+        if (wastePileEl) wastePileEl.removeAttribute("data-rendered-uid");
+        if (bonusWastePileEl) bonusWastePileEl.removeAttribute("data-rendered-uid");
+        var oppKeys = Object.keys(state.playersMap);
+        for (var k = 0; k < oppKeys.length; k++) {
+          state.playersMap[oppKeys[k]].done = false;
+          state.playersMap[oppKeys[k]].remaining = 28;
+        }
+
+        var roundSeed = state.sharedSeed ? (state.sharedSeed + state.currentRound * 997) : null;
+        var deck = createShuffledDeck(roundSeed);
+        state.tableau = [];
+
+        for (var i = 0; i < 28; i++) {
+          var card = deck.pop();
+          var bp = PYRAMID_BLUEPRINT[i];
+          state.tableau.push({
+            id: i,
+            suit: card.suit,
+            rank: card.rank,
+            uid: card.uid,
+            faceUp: bp.row === 3,
+            removed: false,
+            justFlipped: false
+          });
+        }
+
+        state.waste = deck.pop();
+        var targetStockCount = Math.max(10, 23 - (state.currentRound - 1));
+        state.stock = deck.slice(0, targetStockCount);
+
+        modalEl.classList.add("hidden");
+        renderHUD();
+        renderPyramid();
+        updateTimerUI();
+        startTimer();
+        net.syncProgress();
+      }
+
+      stockBtn.addEventListener("click", handleStockDraw);
+
+      document.getElementById("btn-hint").addEventListener("click", function () {
         if (state.isGameOver) return;
         sfx.unlock();
 
         for (var i = 0; i < state.tableau.length; i++) {
-          var slot = state.tableau[i];
-          if (!slot.cleared && slot.faceUp && canMatchCard(slot.card)) {
-            state.hintCardId = slot.id;
+          var c = state.tableau[i];
+          if (!c.removed && c.faceUp && canPlayAgainstAnyWaste(c)) {
+            state.hintCardId = c.id;
             sfx.cardFlip();
             renderPyramid();
             return;
@@ -2052,298 +2920,130 @@
         }
 
         if (state.stock.length > 0) {
-          stockBtn.classList.remove("card-shake");
+          stockBtn.classList.remove("card-hint");
           void stockBtn.offsetWidth;
-          stockBtn.classList.add("card-shake");
-          sfx.cardFlip();
+          stockBtn.classList.add("card-hint");
+          setTimeout(function () {
+            stockBtn.classList.remove("card-hint");
+          }, 1200);
         }
-      }
+      });
 
-      // Check Victory or Out-of-Moves
-      function checkEndConditions() {
-        var anyRemaining = false;
-        for (var i = 0; i < state.tableau.length; i++) {
-          if (!state.tableau[i].cleared) {
-            anyRemaining = true;
-            break;
-          }
-        }
+      document.getElementById("btn-sound").addEventListener("click", function () {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
+        document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
+        if (sfx.enabled) sfx.cardFlip();
+      });
 
-        if (!anyRemaining) {
-          endRound(true, "تم مسح القمم الثلاث!");
-          return;
-        }
-
-        if (state.stock.length === 0) {
-          var anyMoveLeft = false;
-          for (var j = 0; j < state.tableau.length; j++) {
-            var s = state.tableau[j];
-            if (!s.cleared && s.faceUp && canMatchCard(s.card)) {
-              anyMoveLeft = true;
-              break;
-            }
-          }
-          if (!anyMoveLeft) {
-            endRound(false, "انتهت الأوراق المتاحة!");
-          }
-        }
-      }
-
-      // Timer Loop
-      function updateTimerUI() {
-        var secs = Math.max(0, Math.ceil(state.timeLeft));
-        var mins = Math.floor(secs / 60);
-        var remSecs = secs % 60;
-        hudTimerEl.textContent =
-          (mins < 10 ? "0" : "") + mins + ":" + (remSecs < 10 ? "0" : "") + remSecs;
-
-        var pct = (Math.max(0, state.timeLeft) / state.maxTime) * 100;
-        timerProgressEl.style.width = pct + "%";
-
-        if (secs <= 10) {
-          timerProgressEl.style.background = "linear-gradient(90deg, #f43f5e, #fb7185)";
-          hudTimerEl.style.color = "#fda4af";
-        } else {
-          timerProgressEl.style.background = "linear-gradient(90deg, #2dd4bf 0%, #67e8f9 50%, #6ee7b7 100%)";
-          hudTimerEl.style.color = "#ffffff";
-        }
-      }
-
-      function startTimer() {
-        if (state.timerInterval) {
-          clearInterval(state.timerInterval);
-          state.timerInterval = null;
-        }
-        updateTimerUI();
-        // Actual real-world duration decreases by 2 seconds each round (60s, 58s, 56s...)
-        // while the displayed clock always counts down from 01:00 (60 displayed seconds)
-        var actualDuration = Math.max(15, 60 - (state.currentRound - 1) * 2);
-        var displayStepPerSecond = 60 / actualDuration;
-
-        state.timerInterval = setInterval(function () {
-          if (state.isGameOver) {
-            clearInterval(state.timerInterval);
-            state.timerInterval = null;
-            return;
-          }
-          state.timeLeft -= displayStepPerSecond;
-          updateTimerUI();
-          if (state.timeLeft <= 0) {
-            state.timeLeft = 0;
-            updateTimerUI();
-            endRound(false, "انتهى الوقت!");
-          }
-        }, 1000);
-      }
-
-      // End Round & Show Summary Modal
-      function endRound(isWin, reasonText) {
-        if (state.isGameOver) return;
-        state.isGameOver = true;
-        if (state.timerInterval) clearInterval(state.timerInterval);
-
-        var peakBonusTotal = 0;
-        for (var i = 0; i < 3; i++) {
-          if (state.peaksCleared[i]) peakBonusTotal += 1000 * state.currentRound;
-        }
-        var timeBonus = isWin ? Math.ceil(Math.max(0, state.timeLeft)) * 50 * state.currentRound : 0;
-
-        if (isWin) {
-          state.score += timeBonus;
-          saveHighscore();
-          sfx.winRound();
-        } else {
-          sfx.loseRound();
-        }
-
-        var isFinalRound = state.currentRound >= state.totalRounds;
-
-        if (state.isOnline) {
-          net.send({ type: "ROUND_DONE", score: state.score });
-        }
-
-        if (isFinalRound) {
-          var finalResultText = reasonText + " — أتممت " + state.totalRounds + " من " + state.totalRounds + " بارتيات";
-          if (state.isOnline) {
-            if (state.score > state.opponentScore) {
-              modalBadgeEl.textContent = "🏆";
-              modalTitleEl.textContent = "مبروك! فزت على خصمك أون لاين!";
-            } else if (state.score < state.opponentScore) {
-              modalBadgeEl.textContent = "🥈";
-              modalTitleEl.textContent = "فاز خصمك في هذه السلسلة!";
-            } else {
-              modalBadgeEl.textContent = "🤝";
-              modalTitleEl.textContent = "تعادل مثير بينكما!";
-            }
-            finalResultText = "نتيجتك: " + state.score.toLocaleString() + " | نتيجة الخصم: " + state.opponentScore.toLocaleString();
-          } else {
-            modalBadgeEl.textContent = "🏆";
-            modalTitleEl.textContent = "انتهت جميع البارتيات!";
-          }
-          modalSubtitleEl.textContent = finalResultText;
-          modalActionBtn.textContent = "سلسلة جديدة (اختر العدد)";
-          modalActionBtn.onclick = function () {
-            openSetupModal();
-          };
-        } else {
-          modalBadgeEl.textContent = isWin ? "⭐" : "➡️";
-          modalTitleEl.textContent = isWin
-            ? "نهاية البارتي " + state.currentRound + " من " + state.totalRounds
-            : "انتهى البارتي " + state.currentRound + " من " + state.totalRounds;
-          modalSubtitleEl.textContent = reasonText + " — السكور الإجمالي محفوظ للبارتي القادم!";
-          if (state.isOnline && !state.isHost) {
-            modalActionBtn.textContent = "بانتظار المضيف للبارتي التالي...";
-            modalActionBtn.onclick = null;
-          } else {
-            modalActionBtn.textContent = "البارتي التالي (" + (state.currentRound + 1) + "/" + state.totalRounds + ")";
-            modalActionBtn.onclick = function () {
-              state.currentRound += 1;
-              if (state.isOnline && state.isHost) {
-                var nextSeed = Math.floor(Math.random() * 999999) + 1;
-                state.sharedSeed = nextSeed;
-                net.send({ type: "NEXT_ROUND", round: state.currentRound, seed: nextSeed });
-              }
-              initRound(false);
-            };
-          }
-        }
-
-        modalBaseScoreEl.textContent = Math.max(0, state.roundScore - peakBonusTotal).toLocaleString();
-        modalPeakBonusEl.textContent = "+" + peakBonusTotal.toLocaleString();
-        modalTimeBonusEl.textContent = "+" + timeBonus.toLocaleString();
-        modalTotalScoreEl.textContent = state.score.toLocaleString();
-
-        renderHUD();
-        modalEl.classList.remove("hidden");
-      }
-
-      // Open Setup Modal to Choose Number of Rounds
-      function openSetupModal() {
-        if (state.timerInterval) clearInterval(state.timerInterval);
-        state.isGameOver = true;
-        state.localReady = false;
-        state.opponentReady = false;
-        btnStartMatch.disabled = false;
-        btnStartMatch.textContent = state.isOnline ? "Start / ابدأ اللعب" : "ابدأ اللعب";
-        if (state.isOnline) {
-          onlineStatusText.style.color = "#bae6fd";
-          onlineStatusText.textContent = "اضغط على Start عندما تكون مستعداً لسلسلة جديدة.";
-        }
-        modalEl.classList.add("hidden");
-        setupModalEl.classList.remove("hidden");
-      }
-
-      // Initialize New Round
-      function initRound(resetRun) {
-        if (state.timerInterval) {
-          clearInterval(state.timerInterval);
-          state.timerInterval = null;
-        }
-
-        if (resetRun) {
-          state.currentRound = 1;
-          state.score = 0;
-          state.opponentScore = 0;
-          state.opponentRemaining = 28;
-        }
-
-        state.opponentDone = false;
-        state.roundScore = 0;
-        state.combo = 0;
-        state.peaksCleared = [false, false, false];
-        state.isGameOver = false;
-        state.hintCardId = null;
-        state.bonusWaste = null;
-        state.maxTime = 60;
-        state.timeLeft = 60;
-
-        var deck = createShuffledDeck(state.isOnline ? state.sharedSeed : null);
-        state.tableau = [];
-        for (var i = 0; i < PYRAMID_BLUEPRINT.length; i++) {
-          var bp = PYRAMID_BLUEPRINT[i];
-          state.tableau.push({
-            id: bp.id,
-            row: bp.row,
-            col: bp.col,
-            peak: bp.peak,
-            children: bp.children,
-            card: deck[i],
-            faceUp: bp.row === 3,
-            cleared: false,
-            justFlipped: false
-          });
-        }
-
-        state.waste = deck[28];
-        // Start with 23 cards in round 1 and decrease by 1 card each round (minimum 5 cards)
-        var targetStockCount = Math.max(5, 23 - (state.currentRound - 1));
-        state.stock = deck.slice(29, 29 + targetStockCount);
-
-        modalEl.classList.add("hidden");
-        renderAll();
-        startTimer();
-      }
-
-      // Wire Controls
-      stockBtn.addEventListener("click", handleDrawStock);
-      document.getElementById("btn-hint").addEventListener("click", triggerHint);
       document.getElementById("btn-restart").addEventListener("click", function () {
         sfx.unlock();
-        openSetupModal();
+        stopTimer();
+        state.localReady = false;
+        setupModalEl.classList.add("hidden");
+        modalEl.classList.add("hidden");
+        updateAccountUI();
+        homeScreenEl.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-back-to-home").addEventListener("click", function () {
+        sfx.unlock();
+        state.localReady = false;
+        setupModalEl.classList.add("hidden");
+        updateAccountUI();
+        homeScreenEl.classList.remove("hidden");
+      });
+
+      document.getElementById("home-play-solo-btn").addEventListener("click", function () {
+        sfx.unlock();
+        homeScreenEl.classList.add("hidden");
+        tabSoloBtn.click();
+        setupModalEl.classList.remove("hidden");
+      });
+
+      document.getElementById("home-play-online-btn").addEventListener("click", function () {
+        sfx.unlock();
+        homeScreenEl.classList.add("hidden");
+        tabOnlineBtn.click();
+        setupModalEl.classList.remove("hidden");
+      });
+
+      document.getElementById("home-account-btn").addEventListener("click", function () {
+        sfx.unlock();
+        openAccountModal();
+      });
+
+      document.getElementById("home-profile-card").addEventListener("click", function () {
+        sfx.unlock();
+        openAccountModal();
+      });
+
+      document.getElementById("home-sound-btn").addEventListener("click", function () {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
+        document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
+        this.textContent = sfx.enabled ? "🔊 الصوت: مفعل" : "🔇 الصوت: مكتوم";
+        if (sfx.enabled) sfx.cardFlip();
       });
 
       for (var p = 0; p < presetButtons.length; p++) {
         presetButtons[p].addEventListener("click", function () {
+          if (tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost) return;
           for (var k = 0; k < presetButtons.length; k++) {
             presetButtons[k].classList.remove("selected");
           }
           this.classList.add("selected");
           customRoundsInput.value = this.getAttribute("data-rounds");
+          var val = parseInt(customRoundsInput.value, 10);
+          if (!isNaN(val) && val >= 1) {
+            state.totalRounds = Math.min(50, val);
+            if (state.isOnline && state.isHost) net.broadcastRoomRoster();
+          }
         });
       }
 
       customRoundsInput.addEventListener("input", function () {
+        if (tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost) return;
         for (var k = 0; k < presetButtons.length; k++) {
           presetButtons[k].classList.remove("selected");
+        }
+        var val = parseInt(customRoundsInput.value, 10);
+        if (!isNaN(val) && val >= 1) {
+          state.totalRounds = Math.min(50, val);
+          if (state.isOnline && state.isHost) net.broadcastRoomRoster();
         }
       });
 
       document.getElementById("btn-start-match").addEventListener("click", function () {
         sfx.unlock();
+        var myName = getCleanPlayerName();
         var chosen = parseInt(customRoundsInput.value, 10);
         if (isNaN(chosen) || chosen < 1) chosen = 1;
         if (chosen > 50) chosen = 50;
-        state.totalRounds = chosen;
-        if (state.isOnline) {
+        if (!tabOnlineBtn.classList.contains("active") || !state.isConnected || state.isHost) {
+          state.totalRounds = chosen;
+        }
+        if (tabOnlineBtn.classList.contains("active")) {
+          if (!state.isConnected) {
+            btnStartMatch.disabled = true;
+            btnStartMatch.textContent = "بانتظار دخول لاعب للغرفة...";
+            onlineStatusText.style.color = "#fca5a5";
+            onlineStatusText.textContent = "لا يمكنك بدء اللعب قبل دخول لاعب واحد على الأقل إلى الغرفة!";
+            return;
+          }
+          state.isOnline = true;
           state.localReady = true;
-          btnStartMatch.disabled = true;
-          btnStartMatch.textContent = "بانتظار الخصم يضغط Start...";
-          net.send({
-            type: "PLAYER_READY",
-            totalRounds: chosen
-          });
-          if (state.opponentReady) {
-            if (state.isHost) {
-              var matchSeed = Math.floor(Math.random() * 999999) + 1;
-              state.sharedSeed = matchSeed;
-              net.send({
-                type: "START_MATCH",
-                totalRounds: chosen,
-                seed: matchSeed
-              });
-              state.localReady = false;
-              state.opponentReady = false;
-              btnStartMatch.disabled = false;
-              btnStartMatch.textContent = "ابدأ اللعب";
-              setupModalEl.classList.add("hidden");
-              initRound(true);
-            } else {
-              onlineStatusText.style.color = "#4ade80";
-              onlineStatusText.textContent = "الخصم جاهز! جاري بدء المباراة...";
-            }
+          updateLobbyPlayersUI();
+          if (state.isHost) {
+            net.broadcastRoomRoster();
+            checkAllPlayersReadyToStart();
           } else {
+            net.sendToHost({
+              type: "PLAYER_READY",
+              name: myName
+            });
             onlineStatusText.style.color = "#fde047";
-            onlineStatusText.textContent = "تم تأكيد استعدادك! في انتظار ضغط اللاعب الخصم على Start...";
+            onlineStatusText.textContent = "تم تأكيد استعدادك! في انتظار ضغط باقي اللاعبين على Start...";
           }
           return;
         }
@@ -2356,6 +3056,7 @@
         tabSoloBtn.classList.add("active");
         tabOnlineBtn.classList.remove("active");
         onlineSetupBox.classList.add("hidden");
+        syncRoundsControlLock();
         btnStartMatch.disabled = false;
         btnStartMatch.textContent = "ابدأ اللعب";
       });
@@ -2365,36 +3066,73 @@
         tabSoloBtn.classList.remove("active");
         onlineSetupBox.classList.remove("hidden");
         net.init();
+        updateLobbyPlayersUI();
       });
 
+      if (playerNameInput) {
+        playerNameInput.addEventListener("input", function () {
+          getCleanPlayerName();
+          updateLobbyPlayersUI();
+          if (state.isConnected) {
+            if (state.isHost) {
+              net.broadcastRoomRoster();
+            } else {
+              net.sendToHost({ type: "HELLO", name: getCleanPlayerName() });
+            }
+          }
+        });
+      }
+
       btnCopyCode.addEventListener("click", function () {
-        var code = myRoomCodeEl.textContent;
-        if (!code || code === "----") return;
-        var tempInput = document.createElement("input");
-        tempInput.value = code;
-        document.body.appendChild(tempInput);
-        tempInput.select();
+        var code = state.myPeerId;
+        if (!code) return;
         try {
+          var temp = document.createElement("textarea");
+          temp.value = code;
+          document.body.appendChild(temp);
+          temp.select();
           document.execCommand("copy");
-          btnCopyCode.textContent = "تم النسخ!";
-          setTimeout(function () {
-            btnCopyCode.textContent = "نسخ";
-          }, 1500);
+          document.body.removeChild(temp);
+          btnCopyCode.textContent = "تم النسخ ✓";
+          setTimeout(function () { btnCopyCode.textContent = "نسخ"; }, 1400);
         } catch (e) {}
-        document.body.removeChild(tempInput);
       });
 
       btnJoinRoom.addEventListener("click", function () {
+        net.init();
         net.join(joinRoomInput.value);
       });
 
-      document.getElementById("btn-sound").addEventListener("click", function () {
-        sfx.enabled = !sfx.enabled;
-        document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
-        document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
-        if (sfx.enabled) {
-          sfx.unlock();
-          sfx.cardFlip();
+      joinRoomInput.addEventListener("input", function () {
+        if (this.value.trim().length === 5) {
+          net.init();
+          net.join(this.value);
+        }
+      });
+
+      modalActionBtn.addEventListener("click", function () {
+        sfx.unlock();
+        if (state.currentRound >= state.totalRounds) {
+          modalEl.classList.add("hidden");
+          state.localReady = false;
+          updateAccountUI();
+          homeScreenEl.classList.remove("hidden");
+        } else {
+          if (state.isOnline && state.isConnected) {
+            if (!state.isHost) return;
+            state.currentRound++;
+            var nextSeed = Math.floor(Math.random() * 900000) + 100000;
+            state.sharedSeed = nextSeed;
+            net.broadcast({
+              type: "NEXT_ROUND",
+              round: state.currentRound,
+              seed: nextSeed
+            });
+            initRound(false);
+            return;
+          }
+          state.currentRound++;
+          initRound(false);
         }
       });
 
@@ -2404,9 +3142,128 @@
         resizeTimer = setTimeout(renderPyramid, 60);
       });
 
-      // Render Initial Board Behind Setup Modal
-      initRound(true);
-      openSetupModal();
+      document.getElementById("btn-open-account").addEventListener("click", openAccountModal);
+      document.getElementById("hud-player-card").addEventListener("click", openAccountModal);
+      document.getElementById("btn-close-account-guest").addEventListener("click", function () {
+        accountModalEl.classList.add("hidden");
+      });
+      document.getElementById("btn-close-profile").addEventListener("click", function () {
+        accountModalEl.classList.add("hidden");
+      });
+
+      for (var av = 0; av < avatarOptButtons.length; av++) {
+        avatarOptButtons[av].addEventListener("click", function () {
+          for (var j = 0; j < avatarOptButtons.length; j++) {
+            avatarOptButtons[j].classList.remove("selected");
+          }
+          this.classList.add("selected");
+          selectedAuthAvatar = this.getAttribute("data-avatar") || "👑";
+        });
+      }
+
+      tabRegisterBtn.addEventListener("click", function () {
+        isRegisterMode = true;
+        tabRegisterBtn.classList.add("active");
+        tabLoginBtn.classList.remove("active");
+        avatarPickerWrap.classList.remove("hidden");
+        btnSubmitAuth.textContent = "إنشاء الحساب والدخول";
+        document.getElementById("account-modal-title").textContent = "إنشاء حساب جديد";
+        authErrorMsg.textContent = "";
+      });
+
+      tabLoginBtn.addEventListener("click", function () {
+        isRegisterMode = false;
+        tabLoginBtn.classList.add("active");
+        tabRegisterBtn.classList.remove("active");
+        avatarPickerWrap.classList.add("hidden");
+        btnSubmitAuth.textContent = "دخول للحساب";
+        document.getElementById("account-modal-title").textContent = "تسجيل الدخول";
+        authErrorMsg.textContent = "";
+      });
+
+      btnSubmitAuth.addEventListener("click", function () {
+        var username = (authUsernameInput.value || "").trim();
+        var password = (authPasswordInput.value || "").trim();
+        if (username.length < 2) {
+          authErrorMsg.textContent = "يرجى إدخال اسم مستخدم من حرفين على الأقل.";
+          return;
+        }
+        if (password.length < 4) {
+          authErrorMsg.textContent = "كلمة المرور يجب أن تتكون من 4 أحرف على الأقل.";
+          return;
+        }
+        var db = getAccountsDB();
+        var key = username.toLowerCase();
+
+        if (isRegisterMode) {
+          if (db[key]) {
+            authErrorMsg.textContent = "هذا الاسم مستخدم مسبقاً، اختر اسماً آخر أو سجل الدخول.";
+            return;
+          }
+          var newAcc = {
+            username: username,
+            password: password,
+            avatar: selectedAuthAvatar,
+            highscore: state.highscore || 0,
+            played: 0,
+            won: 0
+          };
+          db[key] = newAcc;
+          saveAccountsDB(db);
+          state.currentUser = newAcc;
+          state.playerName = username;
+          state.playerAvatar = selectedAuthAvatar;
+          safeSetStorage("tripeaks_active_user", username);
+          safeSetStorage("tripeaks_player_name", username);
+          authPasswordInput.value = "";
+          updateAccountUI();
+          renderHUD();
+          openAccountModal();
+        } else {
+          var existing = db[key];
+          if (!existing || existing.password !== password) {
+            authErrorMsg.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
+            return;
+          }
+          state.currentUser = existing;
+          state.playerName = existing.username;
+          state.playerAvatar = existing.avatar || "👑";
+          state.highscore = existing.highscore || 0;
+          safeSetStorage("tripeaks_active_user", existing.username);
+          safeSetStorage("tripeaks_player_name", existing.username);
+          safeSetStorage("tripeaks_highscore", state.highscore);
+          authPasswordInput.value = "";
+          updateAccountUI();
+          renderHUD();
+          openAccountModal();
+        }
+      });
+
+      document.getElementById("btn-logout-account").addEventListener("click", function () {
+        state.currentUser = null;
+        state.playerName = "اللاعب 1";
+        state.playerAvatar = "👑";
+        safeSetStorage("tripeaks_active_user", "");
+        updateAccountUI();
+        renderHUD();
+        openAccountModal();
+      });
+
+      window.addEventListener("load", function () {
+        updateAccountUI();
+        renderHUD();
+        updateTimerUI();
+      });
+
+      function tryLockLandscape() {
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock("landscape").catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      document.addEventListener("click", tryLockLandscape, { once: true });
     })();
   </script>
 </body>
