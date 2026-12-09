@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#4a040c" />
   <title>Boyka Solitaire</title>
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='40%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%239e1526'/%3E%3Cstop offset='100%25' stop-color='%233b040a'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='50%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Crect x='18' y='18' width='476' height='476' rx='96' fill='none' stroke='url(%23gold)' stroke-width='14'/%3E%3Crect x='135' y='96' width='170' height='235' rx='22' transform='rotate(-12 220 213)' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='6'/%3E%3Crect x='205' y='96' width='170' height='235' rx='22' transform='rotate(10 290 213)' fill='%23ffffff' stroke='%23fbbf24' stroke-width='8'/%3E%3Ctext x='295' y='235' font-family='Arial,sans-serif' font-weight='900' font-size='115' text-anchor='middle' fill='%23d90429'%3E%E2%99%A5%3C/text%3E%3Cpath d='M180 355 L210 315 L256 345 L302 315 L332 355 Z' fill='url(%23gold)'/%3E%3Ctext x='256' y='438' font-family='Arial,sans-serif' font-weight='900' font-size='74' letter-spacing='4' text-anchor='middle' fill='url(%23gold)'%3EBOYKA%3C/text%3E%3C/svg%3E" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="" />
-  <link id="web-manifest-link" rel="manifest" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='40%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%239e1526'/%3E%3Cstop offset='100%25' stop-color='%233b040a'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='50%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Crect x='14' y='14' width='484' height='484' fill='none' stroke='url(%23gold)' stroke-width='16'/%3E%3Crect x='135' y='88' width='170' height='235' rx='22' transform='rotate(-12 220 205)' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='6'/%3E%3Crect x='205' y='88' width='170' height='235' rx='22' transform='rotate(10 290 205)' fill='%23ffffff' stroke='%23fbbf24' stroke-width='8'/%3E%3Ctext x='295' y='228' font-family='Arial,sans-serif' font-weight='900' font-size='115' text-anchor='middle' fill='%23d90429'%3E%E2%99%A5%3C/text%3E%3Cpath d='M180 352 L210 312 L256 342 L302 312 L332 352 Z' fill='url(%23gold)'/%3E%3Ctext x='256' y='438' font-family='Arial,sans-serif' font-weight='900' font-size='76' letter-spacing='4' text-anchor='middle' fill='url(%23gold)'%3EBOYKA%3C/text%3E%3C/svg%3E" />
+  <link id="web-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Boyka%20Solitaire%22%2C%22short_name%22%3A%22Boyka%20Solitaire%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%234a040c%22%2C%22theme_color%22%3A%22%234a040c%22%7D" />
   <style>
     :root {
       --bg-crimson-dark: #4a040c;
@@ -1308,6 +1308,10 @@
       </div>
       <div id="opponent-hud" class="online-opponent-pill hidden"></div>
       <div class="top-actions">
+        <button id="btn-pause-online" class="pill-btn hidden" type="button" title="طلب إيقاف مؤقت">
+          <span>⏸️ إيقاف</span>
+        </button>
+
         <button id="btn-hint" class="pill-btn" type="button" title="إظهار ورقة صالحة">
           <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
             <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/>
@@ -1609,6 +1613,28 @@
         هذه اللعبة مصممة للعب في الوضع العرضي (Landscape) فقط لتظهر القمم الثلاث والأوراق بالكامل.
       </p>
     </div>
+
+    <!-- Online Pause Request / Active Pause Modal -->
+    <div id="pause-modal" class="modal-backdrop hidden">
+      <div class="modal-card" style="max-width:360px;">
+        <div id="pause-modal-badge" class="modal-badge">⏸️</div>
+        <h2 id="pause-modal-title" class="modal-title">إيقاف مؤقت</h2>
+        <p id="pause-modal-subtitle" class="modal-subtitle">في انتظار موافقة الخصم...</p>
+
+        <div id="pause-countdown-box" class="hidden" style="margin:12px 0;padding:10px;border-radius:12px;background:rgba(0,0,0,0.5);border:1.5px solid #38bdf8;">
+          <div style="font-size:11px;color:#bae6fd;margin-bottom:4px;">ستستأنف اللعبة تلقائياً بعد:</div>
+          <div id="pause-timer-digits" style="font-size:28px;font-weight:900;color:#fde047;font-variant-numeric:tabular-nums;">01:00</div>
+        </div>
+
+        <div id="pause-approval-actions" class="hidden" style="display:flex;gap:8px;margin-top:12px;">
+          <button id="btn-approve-pause" class="modal-btn" type="button" style="background:linear-gradient(180deg,#4ade80 0%,#16a34a 100%);color:#ffffff;">موافقة (1 دقيقة)</button>
+          <button id="btn-reject-pause" class="modal-btn" type="button" style="background:linear-gradient(180deg,#f87171 0%,#dc2626 100%);color:#ffffff;">رفض</button>
+        </div>
+
+        <button id="btn-resume-now" class="modal-btn hidden" type="button" style="margin-top:10px;">استئناف اللعب الآن</button>
+        <button id="btn-cancel-pause-req" class="modal-btn hidden" type="button" style="margin-top:10px;background:rgba(255,255,255,0.15);color:#fef08a;">إلغاء الطلب</button>
+      </div>
+    </div>
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -1799,28 +1825,29 @@
         currentUser: null,
         playersMap: {},
         localReady: false,
-        sharedSeed: null
+        sharedSeed: null,
+        isPaused: false,
+        pauseSecondsLeft: 60,
+        pauseInterval: null
       };
 
       var stageEl = document.getElementById("pyramid-stage");
-      var wastePileEl = document.getElementById("waste-pile");
-      var bonusWastePileEl = document.getElementById("bonus-waste-pile");
       var stockBtn = document.getElementById("stock-pile");
       var stockCardVisual = document.getElementById("stock-card-visual");
       var stockEmptyVisual = document.getElementById("stock-empty-visual");
       var stockCountEl = document.getElementById("stock-count");
+      var wastePileEl = document.getElementById("waste-pile");
+      var bonusWasteEl = document.getElementById("bonus-waste-pile");
+
       var hudScoreEl = document.getElementById("hud-score");
-      var hudHighscoreEl = document.getElementById("hud-highscore");
-      var hudPlayerNameEl = document.getElementById("hud-player-name");
-      var hudPlayerAvatarEl = document.getElementById("hud-player-avatar");
-      var headerAccountAvatarEl = document.getElementById("header-account-avatar");
-      var headerAccountNameEl = document.getElementById("header-account-name");
       var hudLevelEl = document.getElementById("hud-level");
+      var hudHighscoreEl = document.getElementById("hud-highscore");
+      var hudCombosEl = document.getElementById("hud-combos");
+      var hudRemainingEl = document.getElementById("hud-remaining");
       var hudTimerEl = document.getElementById("hud-timer");
       var timerProgressEl = document.getElementById("timer-progress");
-      var hudCombosEl = document.getElementById("hud-combos");
       var comboCoinEl = document.getElementById("combo-coin");
-      var hudRemainingEl = document.getElementById("hud-remaining");
+
       var modalEl = document.getElementById("game-modal");
       var modalBadgeEl = document.getElementById("modal-badge");
       var modalTitleEl = document.getElementById("modal-title");
@@ -1830,292 +1857,294 @@
       var modalTimeBonusEl = document.getElementById("modal-time-bonus");
       var modalTotalScoreEl = document.getElementById("modal-total-score");
       var modalActionBtn = document.getElementById("btn-modal-action");
-      var homeScreenEl = document.getElementById("home-screen");
+
       var setupModalEl = document.getElementById("setup-modal");
       var customRoundsInput = document.getElementById("custom-rounds-input");
-      var presetButtons = document.querySelectorAll(".round-choice-btn");
-      var tabSoloBtn = document.getElementById("tab-solo");
-      var tabOnlineBtn = document.getElementById("tab-online");
-      var onlineSetupBox = document.getElementById("online-setup-box");
-      var playerNameInput = document.getElementById("player-name-input");
+      var opponentHudEl = document.getElementById("opponent-hud");
+      var onlineStatusText = document.getElementById("online-status-text");
       var myRoomCodeEl = document.getElementById("my-room-code");
-      var btnCopyCode = document.getElementById("btn-copy-code");
       var joinRoomInput = document.getElementById("join-room-input");
-      var btnJoinRoom = document.getElementById("btn-join-room");
       var connectedOpponentBadge = document.getElementById("connected-opponent-badge");
       var lobbyPlayerCountEl = document.getElementById("lobby-player-count");
       var lobbyPlayersListEl = document.getElementById("lobby-players-list");
-      var onlineStatusText = document.getElementById("online-status-text");
-      var opponentHudEl = document.getElementById("opponent-hud");
+      var playerNameInput = document.getElementById("player-name-input");
+      var hudPlayerNameEl = document.getElementById("hud-player-name");
+      var hudPlayerAvatarEl = document.getElementById("hud-player-avatar");
       var btnStartMatch = document.getElementById("btn-start-match");
       var hostRoundsNote = document.getElementById("host-rounds-note");
       var roundsPresetsEl = document.getElementById("rounds-presets");
+      var btnPauseOnline = document.getElementById("btn-pause-online");
+      var pauseModalEl = document.getElementById("pause-modal");
+      var pauseModalTitleEl = document.getElementById("pause-modal-title");
+      var pauseModalSubtitleEl = document.getElementById("pause-modal-subtitle");
+      var pauseCountdownBox = document.getElementById("pause-countdown-box");
+      var pauseTimerDigitsEl = document.getElementById("pause-timer-digits");
+      var pauseApprovalActions = document.getElementById("pause-approval-actions");
+      var btnApprovePause = document.getElementById("btn-approve-pause");
+      var btnRejectPause = document.getElementById("btn-reject-pause");
+      var btnResumeNow = document.getElementById("btn-resume-now");
+      var btnCancelPauseReq = document.getElementById("btn-cancel-pause-req");
 
       var accountModalEl = document.getElementById("account-modal");
+      var headerAccountAvatarEl = document.getElementById("header-account-avatar");
+      var headerAccountNameEl = document.getElementById("header-account-name");
       var authFormsView = document.getElementById("auth-forms-view");
       var profileDetailsView = document.getElementById("profile-details-view");
-      var tabRegisterBtn = document.getElementById("tab-register");
-      var tabLoginBtn = document.getElementById("tab-login");
-      var avatarPickerWrap = document.getElementById("avatar-picker-wrap");
-      var avatarOptButtons = document.querySelectorAll(".avatar-opt-btn");
       var authUsernameInput = document.getElementById("auth-username-input");
       var authPasswordInput = document.getElementById("auth-password-input");
       var authErrorMsg = document.getElementById("auth-error-msg");
       var btnSubmitAuth = document.getElementById("btn-submit-auth");
-      var selectedAuthAvatar = "👑";
-      var isRegisterMode = true;
+      var avatarPickerWrap = document.getElementById("avatar-picker-wrap");
+      var authMode = "register";
+      var selectedAvatar = "👑";
 
-      function loadSavedSession() {
+      var homeScreenEl = document.getElementById("home-screen");
+      var homeAvatarIconEl = document.getElementById("home-avatar-icon");
+      var homePlayerNameEl = document.getElementById("home-player-name");
+      var homeBestScoreEl = document.getElementById("home-best-score");
+      var homeSoundBtn = document.getElementById("home-sound-btn");
+
+      function updateHomeScreenUI() {
+        if (homeAvatarIconEl) homeAvatarIconEl.textContent = state.playerAvatar || "👑";
+        if (homePlayerNameEl) {
+          homePlayerNameEl.textContent = state.currentUser ? state.currentUser.username : getCleanPlayerName();
+        }
+        if (homeBestScoreEl) {
+          var best = state.currentUser ? Math.max(state.highscore, state.currentUser.bestScore || 0) : state.highscore;
+          homeBestScoreEl.textContent = best.toLocaleString();
+        }
+        if (homeSoundBtn) {
+          homeSoundBtn.textContent = sfx.enabled ? "🔊 الصوت: مفعل" : "🔇 الصوت: مكتوم";
+        }
+      }
+
+      function syncAccountUI() {
         var activeUsername = safeGetStorage("tripeaks_active_user", "");
-        if (!activeUsername) return;
         var db = getAccountsDB();
-        var acc = db[activeUsername.toLowerCase()];
-        if (acc) {
-          state.currentUser = acc;
-          state.playerName = acc.username;
-          state.playerAvatar = acc.avatar || "👑";
-          state.highscore = acc.highscore || 0;
+        if (activeUsername && db[activeUsername]) {
+          state.currentUser = db[activeUsername];
+          state.playerName = state.currentUser.username;
+          state.playerAvatar = state.currentUser.avatar || "👑";
+          state.highscore = Math.max(state.highscore, state.currentUser.bestScore || 0);
+          safeSetStorage("tripeaks_highscore", state.highscore);
+          safeSetStorage("tripeaks_player_name", state.playerName);
+        } else {
+          state.currentUser = null;
         }
-      }
 
-      function syncAccountStats(roundWon) {
-        if (!state.currentUser) return;
-        var db = getAccountsDB();
-        var key = state.currentUser.username.toLowerCase();
-        if (!db[key]) return;
-        db[key].played = (db[key].played || 0) + 1;
-        if (roundWon) db[key].won = (db[key].won || 0) + 1;
-        if (state.score > (db[key].highscore || 0)) {
-          db[key].highscore = state.score;
-        }
-        state.currentUser = db[key];
-        state.highscore = db[key].highscore;
-        saveAccountsDB(db);
-      }
-
-      function updateAccountUI() {
-        var name = state.currentUser ? state.currentUser.username : (state.playerName || "اللاعب 1");
-        var avatar = state.currentUser ? (state.currentUser.avatar || "👑") : "👑";
-        if (hudPlayerNameEl) hudPlayerNameEl.textContent = name;
-        if (hudPlayerAvatarEl) hudPlayerAvatarEl.textContent = avatar;
-        if (headerAccountAvatarEl) headerAccountAvatarEl.textContent = avatar;
-        if (headerAccountNameEl) headerAccountNameEl.textContent = state.currentUser ? name : "تسجيل / حساب";
-        var homeNameEl = document.getElementById("home-player-name");
-        var homeAvatarEl = document.getElementById("home-avatar-icon");
-        var homeBestEl = document.getElementById("home-best-score");
-        var homeAccBtn = document.getElementById("home-account-btn");
-        if (homeNameEl) homeNameEl.textContent = name;
-        if (homeAvatarEl) homeAvatarEl.textContent = avatar;
-        if (homeBestEl) homeBestEl.textContent = (state.highscore || 0).toLocaleString();
-        if (homeAccBtn) homeAccBtn.textContent = state.currentUser ? ("👤 " + name) : "👤 إنشاء / دخول حساب";
-        if (playerNameInput && state.currentUser) {
-          playerNameInput.value = state.currentUser.username;
-        }
+        var displayName = state.currentUser ? state.currentUser.username : getCleanPlayerName();
+        headerAccountAvatarEl.textContent = state.playerAvatar;
+        headerAccountNameEl.textContent = state.currentUser ? state.currentUser.username : "تسجيل / حساب";
+        hudPlayerAvatarEl.textContent = state.playerAvatar;
+        hudPlayerNameEl.textContent = displayName;
+        if (playerNameInput) playerNameInput.value = displayName;
+        updateHomeScreenUI();
       }
 
       function openAccountModal() {
         authErrorMsg.textContent = "";
         if (state.currentUser) {
-          authFormsView.classList.add("hidden");
-          profileDetailsView.classList.remove("hidden");
           document.getElementById("account-modal-badge").textContent = state.currentUser.avatar || "👑";
           document.getElementById("account-modal-title").textContent = "ملفي الشخصي";
           document.getElementById("account-modal-subtitle").textContent = "إحصائيات حسابك المحفوظة";
           document.getElementById("profile-display-name").textContent = (state.currentUser.avatar || "👑") + " " + state.currentUser.username;
-          document.getElementById("stat-best-score").textContent = (state.currentUser.highscore || 0).toLocaleString();
-          document.getElementById("stat-games-played").textContent = String(state.currentUser.played || 0);
-          document.getElementById("stat-games-won").textContent = String(state.currentUser.won || 0);
+          document.getElementById("stat-best-score").textContent = (state.currentUser.bestScore || 0).toLocaleString();
+          document.getElementById("stat-games-played").textContent = state.currentUser.gamesPlayed || 0;
+          document.getElementById("stat-games-won").textContent = state.currentUser.gamesWon || 0;
+          authFormsView.classList.add("hidden");
+          profileDetailsView.classList.remove("hidden");
         } else {
+          document.getElementById("account-modal-badge").textContent = selectedAvatar;
+          document.getElementById("account-modal-title").textContent = "حساب اللاعب";
+          document.getElementById("account-modal-subtitle").textContent = "أنشئ حساباً لحفظ نقاطك وإحصائياتك واسمك الدائم";
           profileDetailsView.classList.add("hidden");
           authFormsView.classList.remove("hidden");
-          document.getElementById("account-modal-badge").textContent = "👤";
-          document.getElementById("account-modal-title").textContent = isRegisterMode ? "إنشاء حساب جديد" : "تسجيل الدخول";
-          document.getElementById("account-modal-subtitle").textContent = isRegisterMode
-            ? "اختر اسماً وكلمة مرور لحفظ تقدمك ونقاطك"
-            : "أدخل بيانات حسابك لاسترجاع نقاطك";
         }
         accountModalEl.classList.remove("hidden");
       }
 
-      loadSavedSession();
+      function recordAccountMatchResult(finalScore, didWin) {
+        if (!state.currentUser) return;
+        var db = getAccountsDB();
+        var u = db[state.currentUser.username];
+        if (!u) return;
+        u.gamesPlayed = (u.gamesPlayed || 0) + 1;
+        if (didWin) u.gamesWon = (u.gamesWon || 0) + 1;
+        if (finalScore > (u.bestScore || 0)) u.bestScore = finalScore;
+        db[u.username] = u;
+        saveAccountsDB(db);
+        syncAccountUI();
+      }
 
-      if (playerNameInput && !playerNameInput.value) {
-        playerNameInput.value = state.playerName === "اللاعب 1" ? "" : state.playerName;
+      function syncRoundsAccessUI() {
+        var canEditRounds = !state.isOnline || state.isHost;
+        if (hostRoundsNote) {
+          hostRoundsNote.classList.toggle("hidden", canEditRounds);
+        }
+        if (customRoundsInput) {
+          customRoundsInput.disabled = !canEditRounds;
+          customRoundsInput.style.opacity = canEditRounds ? "1" : "0.6";
+        }
+        if (roundsPresetsEl) {
+          var btns = roundsPresetsEl.querySelectorAll(".round-choice-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = !canEditRounds;
+            btns[i].style.opacity = canEditRounds ? "1" : "0.6";
+            btns[i].style.pointerEvents = canEditRounds ? "auto" : "none";
+          }
+        }
+      }
+
+      function applyTotalRoundsUI(val) {
+        var clean = Math.max(1, Math.min(50, parseInt(val, 10) || 3));
+        state.totalRounds = clean;
+        if (customRoundsInput) customRoundsInput.value = clean;
+        if (roundsPresetsEl) {
+          var btns = roundsPresetsEl.querySelectorAll(".round-choice-btn");
+          for (var i = 0; i < btns.length; i++) {
+            var r = parseInt(btns[i].getAttribute("data-rounds"), 10);
+            btns[i].classList.toggle("selected", r === clean);
+          }
+        }
+        renderHUD();
       }
 
       function getCleanPlayerName() {
-        if (state.currentUser) {
-          state.playerName = state.currentUser.username;
-          if (hudPlayerNameEl) hudPlayerNameEl.textContent = state.playerName;
-          return state.playerName;
-        }
-        var raw = playerNameInput ? playerNameInput.value.trim() : "";
-        if (!raw) raw = state.playerName || "اللاعب 1";
-        state.playerName = raw;
-        safeSetStorage("tripeaks_player_name", raw);
-        if (hudPlayerNameEl) hudPlayerNameEl.textContent = raw;
-        return raw;
+        var val = (playerNameInput && playerNameInput.value ? playerNameInput.value : state.playerName || "اللاعب 1").trim();
+        return val || "اللاعب 1";
       }
 
-      function syncRoundsControlLock() {
-        var isGuestInOnline = tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost;
-        if (hostRoundsNote) {
-          hostRoundsNote.classList.toggle("hidden", !isGuestInOnline);
-        }
-        if (customRoundsInput) {
-          customRoundsInput.disabled = isGuestInOnline;
-          customRoundsInput.style.opacity = isGuestInOnline ? "0.6" : "1";
-        }
-        if (roundsPresetsEl) {
-          roundsPresetsEl.style.pointerEvents = isGuestInOnline ? "none" : "auto";
-          roundsPresetsEl.style.opacity = isGuestInOnline ? "0.6" : "1";
-        }
-        for (var i = 0; i < presetButtons.length; i++) {
-          var btnRounds = parseInt(presetButtons[i].getAttribute("data-rounds"), 10);
-          presetButtons[i].classList.toggle("selected", btnRounds === state.totalRounds);
+      function syncPlayerNameUI() {
+        var name = getCleanPlayerName();
+        state.playerName = name;
+        safeSetStorage("tripeaks_player_name", name);
+        if (hudPlayerNameEl) hudPlayerNameEl.textContent = name;
+        if (state.myPeerId && state.playersMap[state.myPeerId]) {
+          state.playersMap[state.myPeerId].name = name;
         }
       }
 
-      function createSeededRandom(seed) {
-        var s = seed % 2147483647;
-        if (s <= 0) s += 2147483646;
-        return function () {
-          s = (s * 16807) % 2147483647;
-          return (s - 1) / 2147483646;
-        };
-      }
-
-      function createShuffledDeck(seed) {
-        var rng = seed ? createSeededRandom(seed) : Math.random;
-        var deck = [];
-        for (var s = 0; s < SUITS.length; s++) {
-          for (var r = 0; r < RANKS.length; r++) {
-            deck.push({
-              suit: SUITS[s],
-              rank: RANKS[r],
-              uid: SUITS[s].id + "_" + RANKS[r].value
-            });
+      if (playerNameInput) {
+        playerNameInput.value = state.playerName;
+        playerNameInput.addEventListener("input", function () {
+          syncPlayerNameUI();
+          if (state.isOnline && state.isConnected) {
+            if (state.isHost) {
+              net.broadcastRoomRoster();
+            } else {
+              net.sendToHost({
+                type: "PLAYER_UPDATE",
+                name: getCleanPlayerName(),
+                ready: state.localReady
+              });
+            }
           }
-        }
-        for (var i = deck.length - 1; i > 0; i--) {
-          var j = Math.floor(rng() * (i + 1));
-          var tmp = deck[i];
-          deck[i] = deck[j];
-          deck[j] = tmp;
-        }
-        return deck;
+        });
       }
+      syncPlayerNameUI();
 
-      function isCardExposed(cardId) {
-        var node = PYRAMID_BLUEPRINT[cardId];
-        if (!node.children || node.children.length === 0) return true;
-        for (var i = 0; i < node.children.length; i++) {
-          var childCard = state.tableau[node.children[i]];
-          if (childCard && !childCard.removed) return false;
-        }
-        return true;
-      }
-
-      function canPlayCard(cardObj, targetCard) {
-        if (!cardObj || !targetCard) return false;
-        var v1 = cardObj.rank.value;
-        var v2 = targetCard.rank.value;
-        var diff = Math.abs(v1 - v2);
-        return diff === 1 || diff === 12;
-      }
-
-      function canPlayAgainstAnyWaste(cardObj) {
-        return canPlayCard(cardObj, state.waste) || canPlayCard(cardObj, state.bonusWaste);
-      }
-
-      function countRemainingCards() {
-        var count = 0;
-        for (var i = 0; i < state.tableau.length; i++) {
-          if (!state.tableau[i].removed) count++;
-        }
-        return count;
-      }
-
-      function updateLobbyPlayersUI() {
-        var myName = getCleanPlayerName();
+      function updateLobbyUI() {
         var ids = Object.keys(state.playersMap);
-        var totalInRoom = 1 + ids.length;
-        state.isConnected = ids.length > 0;
-
-        if (lobbyPlayerCountEl) lobbyPlayerCountEl.textContent = String(totalInRoom);
-        if (lobbyPlayersListEl) {
-          var rows = [];
-          rows.push(
-            '<div class="lobby-player-item">' +
-              '<span>👑 ' + myName + ' (أنت' + (state.isHost ? ' - صاحب الغرفة' : '') + ')</span>' +
-              '<span style="color:' + (state.localReady ? '#4ade80' : '#fde047') + ';">' + (state.localReady ? 'جاهز ✅' : 'ينتظر...') + '</span>' +
-            '</div>'
-          );
-          for (var i = 0; i < ids.length; i++) {
-            var p = state.playersMap[ids[i]];
-            rows.push(
-              '<div class="lobby-player-item">' +
-                '<span>🎮 ' + p.name + '</span>' +
-                '<span style="color:' + (p.ready ? '#4ade80' : '#fde047') + ';">' + (p.ready ? 'جاهز ✅' : 'ينتظر...') + '</span>' +
-              '</div>'
-            );
-          }
-          lobbyPlayersListEl.innerHTML = rows.join("");
-        }
-
-        if (state.isConnected) {
+        var count = ids.length;
+        if (count >= 2) {
+          state.isConnected = true;
           connectedOpponentBadge.classList.remove("hidden");
-        } else {
-          connectedOpponentBadge.classList.add("hidden");
-        }
+          if (lobbyPlayerCountEl) lobbyPlayerCountEl.textContent = count;
+          if (lobbyPlayersListEl) {
+            var html = "";
+            for (var i = 0; i < ids.length; i++) {
+              var p = state.playersMap[ids[i]];
+              var statusBadge = p.ready
+                ? '<span style="color:#4ade80;">✅ جاهز</span>'
+                : '<span style="color:#fde047;">⏳ ينتظر</span>';
+              html += '<div class="lobby-player-item"><span>' + escapeHtml(p.name) + '</span>' + statusBadge + '</div>';
+            }
+            lobbyPlayersListEl.innerHTML = html;
+          }
 
-        syncRoundsControlLock();
+          var allReady = true;
+          var waitingNames = [];
+          for (var j = 0; j < ids.length; j++) {
+            if (!state.playersMap[ids[j]].ready) {
+              allReady = false;
+              waitingNames.push(state.playersMap[ids[j]].name);
+            }
+          }
 
-        if (tabOnlineBtn.classList.contains("active")) {
-          if (!state.isConnected) {
-            btnStartMatch.disabled = true;
-            btnStartMatch.textContent = "بانتظار دخول لاعب للغرفة...";
-            onlineStatusText.style.color = "#bae6fd";
-            onlineStatusText.textContent = "في انتظار دخول لاعب واحد على الأقل (2 إلى 4 لاعبين)...";
+          if (allReady) {
+            onlineStatusText.textContent = "الجميع جاهز (" + count + " لاعبين)! جاري الانطلاق...";
           } else if (state.localReady) {
-            btnStartMatch.disabled = true;
-            btnStartMatch.textContent = "تم التأكيد - في انتظار البقية...";
+            onlineStatusText.textContent = "تم تأكيد جاهزيتك! في انتظار: " + waitingNames.join("، ");
           } else {
-            btnStartMatch.disabled = false;
-            btnStartMatch.textContent = "Start / ابدأ اللعب (" + totalInRoom + "/4)";
-            onlineStatusText.style.color = "#4ade80";
-            onlineStatusText.textContent = "اللاعبون جاهزون في الغرفة (" + totalInRoom + "/4)! اضغطوا Start للبدء.";
+            onlineStatusText.textContent = "اضغط Start عندما تكون مستعداً (اللاعبون: " + count + "/4)";
+          }
+        } else {
+          state.isConnected = false;
+          connectedOpponentBadge.classList.add("hidden");
+          if (state.isOnline) {
+            onlineStatusText.textContent = "في انتظار دخول لاعب واحد على الأقل (2 إلى 4 لاعبين)...";
           }
         }
+        syncStartButtonState();
+      }
+
+      function syncStartButtonState() {
+        if (!btnStartMatch) return;
+        if (!state.isOnline) {
+          btnStartMatch.disabled = false;
+          btnStartMatch.textContent = "ابدأ اللعب";
+          return;
+        }
+        var count = Object.keys(state.playersMap).length;
+        if (count < 2) {
+          btnStartMatch.disabled = true;
+          btnStartMatch.textContent = "في انتظار دخول اللاعبين (1/4)...";
+        } else if (state.localReady) {
+          btnStartMatch.disabled = true;
+          btnStartMatch.textContent = "في انتظار ضغط البقية على Start...";
+        } else {
+          btnStartMatch.disabled = false;
+          btnStartMatch.textContent = "Start (جاهز للعب)";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       function checkAllPlayersReadyToStart() {
-        if (!state.isHost || !state.isConnected || !state.localReady) return;
+        if (!state.isHost) return;
         var ids = Object.keys(state.playersMap);
-        if (ids.length === 0) return;
+        if (ids.length < 2) return;
         for (var i = 0; i < ids.length; i++) {
           if (!state.playersMap[ids[i]].ready) return;
         }
-        var matchSeed = Math.floor(Math.random() * 900000) + 100000;
-        state.sharedSeed = matchSeed;
+        var roundsVal = Math.max(1, Math.min(50, parseInt(customRoundsInput.value, 10) || 3));
+        var seed = Math.floor(Math.random() * 1000000000) + 1;
+        state.totalRounds = roundsVal;
+        state.sharedSeed = seed;
+        for (var k = 0; k < ids.length; k++) {
+          state.playersMap[ids[k]].ready = false;
+          state.playersMap[ids[k]].score = 0;
+          state.playersMap[ids[k]].remaining = 28;
+          state.playersMap[ids[k]].done = false;
+        }
+        state.localReady = false;
         net.broadcast({
           type: "START_MATCH",
-          totalRounds: state.totalRounds,
-          seed: matchSeed
+          totalRounds: roundsVal,
+          seed: seed,
+          players: state.playersMap
         });
-        state.localReady = false;
-        for (var j = 0; j < ids.length; j++) {
-          state.playersMap[ids[j]].ready = false;
-          state.playersMap[ids[j]].score = 0;
-          state.playersMap[ids[j]].remaining = 28;
-          state.playersMap[ids[j]].done = false;
-        }
         setupModalEl.classList.add("hidden");
-        initRound(true);
+        startNewMatch();
       }
 
       function areAllPlayersDoneRound() {
-        if (!state.isGameOver) return false;
         var ids = Object.keys(state.playersMap);
         for (var i = 0; i < ids.length; i++) {
           if (!state.playersMap[ids[i]].done) return false;
@@ -2125,160 +2154,156 @@
 
       var net = {
         peer: null,
-        conns: {},
         hostConn: null,
+        clientConns: {},
         init: function () {
+          if (this.peer) return;
+          if (typeof window.Peer === "undefined") {
+            myRoomCodeEl.textContent = "OFFLINE";
+            onlineStatusText.textContent = "تعذر تحميل خدمة الأون لاين، تحقق من الإنترنت.";
+            return;
+          }
+          var shortCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+          var fullId = "BOYKA-" + shortCode;
+          var self = this;
           try {
-            if (this.peer) return;
-            var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            var code = "";
-            for (var i = 0; i < 5; i++) {
-              code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            if (!state.myPeerId) state.myPeerId = code;
-            if (myRoomCodeEl) myRoomCodeEl.textContent = state.myPeerId;
-
-            if (typeof Peer === "undefined") {
-              if (onlineStatusText) {
-                onlineStatusText.style.color = "#fca5a5";
-                onlineStatusText.textContent = "تعذر تحميل خدمة الأون لاين، تأكد من اتصالك بالإنترنت وأعد المحاولة.";
-              }
-              return;
-            }
-
-            var peerConfig = {
-              debug: 0,
-              config: {
-                iceServers: [
-                  { urls: "stun:stun.l.google.com:19302" },
-                  { urls: "stun:stun1.l.google.com:19302" },
-                  { urls: "stun:stun2.l.google.com:19302" }
-                ]
-              }
-            };
-
-            this.peer = new Peer(state.myPeerId, peerConfig);
-
-            this.peer.on("open", function (id) {
-              state.myPeerId = id;
-              if (myRoomCodeEl) myRoomCodeEl.textContent = id;
-              if (onlineStatusText) {
-                onlineStatusText.style.color = "#bae6fd";
-                onlineStatusText.textContent = "غرفتك جاهزة (حتى 4 لاعبين). شارك الكود أو انضم لغرفة.";
-              }
-            });
-
-            this.peer.on("connection", function (incomingConn) {
-              if (!state.isHost) {
-                incomingConn.close();
-                return;
-              }
-              var currentCount = 1 + Object.keys(state.playersMap).length;
-              if (currentCount >= 4) {
-                incomingConn.on("open", function () {
-                  incomingConn.send({ type: "ROOM_FULL" });
-                  setTimeout(function () { incomingConn.close(); }, 300);
-                });
-                return;
-              }
-              net.attachHostClient(incomingConn);
-            });
-
-            this.peer.on("error", function (err) {
-              var reason = "تعذر الاتصال بالخادم.";
-              if (err && err.type === "peer-unavailable") {
-                reason = "كود الغرفة غير موجود أو صاحب الغرفة لم يفتح صفحة الأون لاين بعد.";
-              } else if (err && err.type === "network") {
-                reason = "انقطع الاتصال بالإنترنت.";
-              }
-              if (onlineStatusText) {
-                onlineStatusText.style.color = "#fca5a5";
-                onlineStatusText.textContent = reason;
-              }
-            });
-          } catch (e) {
-            if (onlineStatusText) {
-              onlineStatusText.style.color = "#fca5a5";
-              onlineStatusText.textContent = "حدث خطأ أثناء تهيئة الأون لاين.";
-            }
-          }
-        },
-        join: function (targetCode) {
-          var cleanCode = (targetCode || "").trim().toUpperCase();
-          if (!cleanCode || cleanCode.length < 4 || !this.peer) {
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "أدخل كود الغرفة كاملاً (5 أحرف).";
+            this.peer = new Peer(fullId, { debug: 0 });
+          } catch (err) {
+            myRoomCodeEl.textContent = "ERROR";
+            onlineStatusText.textContent = "حدث خطأ في تهيئة الاتصال.";
             return;
           }
-          if (cleanCode === state.myPeerId) {
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "لا يمكنك الانضمام إلى كود غرفتك الخاصة.";
-            return;
-          }
-          if (this.hostConn) {
-            try { this.hostConn.close(); } catch (e) {}
-          }
-          state.isHost = false;
-          state.playersMap = {};
-          onlineStatusText.style.color = "#fde047";
-          onlineStatusText.textContent = "جاري الاتصال بالغرفة " + cleanCode + "...";
-          var c = this.peer.connect(cleanCode, { reliable: true });
-          this.attachGuestToHost(c);
-        },
-        attachHostClient: function (c) {
-          var clientId = c.peer;
-          this.conns[clientId] = c;
-
-          c.on("open", function () {
-            state.playersMap[clientId] = {
-              name: "لاعب " + (Object.keys(state.playersMap).length + 2),
+          this.peer.on("open", function () {
+            state.myPeerId = fullId;
+            state.isHost = true;
+            state.playersMap = {};
+            state.playersMap[fullId] = {
+              id: fullId,
+              name: getCleanPlayerName(),
+              ready: false,
               score: 0,
               remaining: 28,
-              ready: false,
               done: false
             };
-            state.isOnline = true;
-            updateLobbyPlayersUI();
-            net.broadcastRoomRoster();
+            myRoomCodeEl.textContent = shortCode;
+            onlineStatusText.textContent = "غرفتك جاهزة (حتى 4 لاعبين)! شارك الكود مع أصدقائك.";
+            syncRoundsAccessUI();
+            updateLobbyUI();
           });
-
-          c.on("data", function (msg) {
-            if (!msg || typeof msg !== "object") return;
-            net.handleHostReceivedMessage(clientId, msg);
+          this.peer.on("connection", function (conn) {
+            if (!state.isHost) {
+              conn.close();
+              return;
+            }
+            if (Object.keys(state.playersMap).length >= 4) {
+              conn.on("open", function () {
+                conn.send({ type: "ROOM_FULL" });
+                setTimeout(function () { conn.close(); }, 300);
+              });
+              return;
+            }
+            self.setupHostClientConn(conn);
           });
-
-          c.on("close", function () {
-            delete net.conns[clientId];
-            delete state.playersMap[clientId];
-            updateLobbyPlayersUI();
-            net.broadcastRoomRoster();
+          this.peer.on("error", function () {
+            onlineStatusText.textContent = "تعذر الاتصال، تأكد من الكود أو الإنترنت.";
+          });
+        },
+        setupHostClientConn: function (conn) {
+          var self = this;
+          this.clientConns[conn.peer] = conn;
+          conn.on("open", function () {
+            state.playersMap[conn.peer] = {
+              id: conn.peer,
+              name: "لاعب " + (Object.keys(state.playersMap).length + 1),
+              ready: false,
+              score: 0,
+              remaining: 28,
+              done: false
+            };
+            self.broadcastRoomRoster();
+            updateLobbyUI();
+          });
+          conn.on("data", function (data) {
+            self.handleHostData(conn.peer, data);
+          });
+          conn.on("close", function () {
+            delete self.clientConns[conn.peer];
+            delete state.playersMap[conn.peer];
+            self.broadcastRoomRoster();
+            updateLobbyUI();
             renderHUD();
           });
         },
-        handleHostReceivedMessage: function (senderId, msg) {
-          if (!state.playersMap[senderId]) {
-            state.playersMap[senderId] = { name: "لاعب", score: 0, remaining: 28, ready: false, done: false };
+        join: function (code) {
+          if (!this.peer || !code) return;
+          var clean = code.trim().toUpperCase();
+          var targetId = clean.indexOf("BOYKA-") === 0 ? clean : "BOYKA-" + clean;
+          if (targetId === state.myPeerId) {
+            onlineStatusText.textContent = "هذا هو كود غرفتك أنت!";
+            return;
           }
-          if (msg.type === "HELLO") {
-            if (msg.name && String(msg.name).trim()) {
-              state.playersMap[senderId].name = String(msg.name).trim();
-            }
-            updateLobbyPlayersUI();
+          var self = this;
+          state.isHost = false;
+          syncRoundsAccessUI();
+          onlineStatusText.textContent = "جاري الاتصال بالغرفة " + clean + "...";
+          var conn = this.peer.connect(targetId, { reliable: true });
+          this.hostConn = conn;
+          conn.on("open", function () {
+            conn.send({
+              type: "JOIN_INFO",
+              name: getCleanPlayerName(),
+              ready: state.localReady
+            });
+          });
+          conn.on("data", function (data) {
+            self.handleClientData(data);
+          });
+          conn.on("close", function () {
+            state.isConnected = false;
+            state.isHost = true;
+            syncRoundsAccessUI();
+            onlineStatusText.textContent = "انقطع الاتصال بالغرفة.";
+            updateLobbyUI();
+            renderHUD();
+          });
+        },
+        broadcast: function (payload) {
+          var peers = Object.keys(this.clientConns);
+          for (var i = 0; i < peers.length; i++) {
+            var c = this.clientConns[peers[i]];
+            if (c && c.open) c.send(payload);
+          }
+        },
+        broadcastRoomRoster: function () {
+          if (!this.peer) return;
+          if (state.playersMap[state.myPeerId]) {
+            state.playersMap[state.myPeerId].name = getCleanPlayerName();
+            state.playersMap[state.myPeerId].ready = state.localReady;
+            state.playersMap[state.myPeerId].score = state.score;
+            state.playersMap[state.myPeerId].remaining = countRemainingCards();
+          }
+          this.broadcast({
+            type: "ROOM_ROSTER",
+            players: state.playersMap,
+            totalRounds: state.totalRounds
+          });
+        },
+        sendToHost: function (payload) {
+          if (this.hostConn && this.hostConn.open) {
+            this.hostConn.send(payload);
+          }
+        },
+        handleHostData: function (senderId, msg) {
+          if (!msg || !msg.type || !state.playersMap[senderId]) return;
+          if (msg.type === "JOIN_INFO" || msg.type === "PLAYER_UPDATE") {
+            if (msg.name) state.playersMap[senderId].name = msg.name;
+            if (typeof msg.ready === "boolean") state.playersMap[senderId].ready = msg.ready;
             this.broadcastRoomRoster();
-          } else if (msg.type === "PLAYER_READY") {
-            state.playersMap[senderId].ready = true;
-            if (msg.name && String(msg.name).trim()) {
-              state.playersMap[senderId].name = String(msg.name).trim();
-            }
-            updateLobbyPlayersUI();
-            this.broadcastRoomRoster();
+            updateLobbyUI();
             checkAllPlayersReadyToStart();
-          } else if (msg.type === "SYNC_SCORE") {
+          } else if (msg.type === "SCORE_UPDATE") {
             state.playersMap[senderId].score = msg.score || 0;
-            state.playersMap[senderId].remaining = typeof msg.remaining === "number" ? msg.remaining : 28;
-            if (msg.name && String(msg.name).trim()) {
-              state.playersMap[senderId].name = String(msg.name).trim();
-            }
+            state.playersMap[senderId].remaining = msg.remaining;
             this.broadcastRoomRoster();
             renderHUD();
           } else if (msg.type === "ROUND_FINISHED") {
@@ -2290,453 +2315,159 @@
             if (areAllPlayersDoneRound()) {
               showRoundEndModal(countRemainingCards() === 0);
             }
+          } else if (msg.type === "PAUSE_REQUEST") {
+            openPauseApprovalPrompt(msg.requesterName || "الخصم");
+          } else if (msg.type === "PAUSE_APPROVED") {
+            this.broadcast({ type: "PAUSE_START" });
+            startOnlinePauseCountdown();
+          } else if (msg.type === "PAUSE_REJECTED") {
+            this.broadcast({ type: "PAUSE_REJECTED" });
+            handlePauseRejectedUI();
+          } else if (msg.type === "PAUSE_RESUME") {
+            this.broadcast({ type: "PAUSE_RESUME" });
+            resumeFromOnlinePause();
           }
         },
-        attachGuestToHost: function (c) {
-          this.hostConn = c;
-          c.on("open", function () {
-            state.isOnline = true;
-            state.isConnected = true;
-            c.send({ type: "HELLO", name: getCleanPlayerName() });
-            updateLobbyPlayersUI();
-          });
-
-          c.on("data", function (msg) {
-            if (!msg || typeof msg !== "object") return;
-            net.handleGuestMessage(msg);
-          });
-
-          c.on("close", function () {
-            state.isConnected = false;
-            state.isHost = true;
-            state.playersMap = {};
-            updateLobbyPlayersUI();
-            renderHUD();
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "انقطع الاتصال بصاحب الغرفة.";
-          });
-        },
-        handleGuestMessage: function (msg) {
+        handleClientData: function (msg) {
+          if (!msg || !msg.type) return;
           if (msg.type === "ROOM_FULL") {
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "الغرفة ممتلئة (الحد الأقصى 4 لاعبين).";
+            onlineStatusText.textContent = "عذراً، الغرفة ممتلئة (الحد الأقصى 4 لاعبين).";
             return;
           }
-          if (msg.type === "ROOM_ROSTER" && msg.roster) {
-            var nextMap = {};
-            var ids = Object.keys(msg.roster);
-            for (var i = 0; i < ids.length; i++) {
-              if (ids[i] !== state.myPeerId) {
-                nextMap[ids[i]] = msg.roster[ids[i]];
-              }
-            }
-            state.playersMap = nextMap;
-            if (typeof msg.totalRounds === "number" && msg.totalRounds >= 1) {
-              state.totalRounds = msg.totalRounds;
-              customRoundsInput.value = String(msg.totalRounds);
-            }
-            updateLobbyPlayersUI();
+          if (msg.type === "ROOM_ROSTER") {
+            state.playersMap = msg.players || {};
+            if (msg.totalRounds) applyTotalRoundsUI(msg.totalRounds);
+            updateLobbyUI();
             renderHUD();
-            if (areAllPlayersDoneRound() && !modalEl.classList.contains("hidden")) {
+            if (state.isGameOver && !setupModalEl.classList.contains("hidden") === false && areAllPlayersDoneRound()) {
               showRoundEndModal(countRemainingCards() === 0);
             }
           } else if (msg.type === "START_MATCH") {
-            state.totalRounds = msg.totalRounds || 3;
+            state.totalRounds = msg.totalRounds;
             state.sharedSeed = msg.seed;
+            state.playersMap = msg.players || {};
             state.localReady = false;
             setupModalEl.classList.add("hidden");
-            initRound(true);
+            modalEl.classList.add("hidden");
+            startNewMatch();
           } else if (msg.type === "NEXT_ROUND") {
             state.currentRound = msg.round;
             state.sharedSeed = msg.seed;
             modalEl.classList.add("hidden");
             initRound(false);
-          }
-        },
-        broadcastRoomRoster: function () {
-          if (!state.isHost) return;
-          var roster = {};
-          roster[state.myPeerId] = {
-            name: getCleanPlayerName(),
-            score: state.score,
-            remaining: countRemainingCards(),
-            ready: state.localReady,
-            done: state.isGameOver
-          };
-          var keys = Object.keys(state.playersMap);
-          for (var i = 0; i < keys.length; i++) {
-            roster[keys[i]] = state.playersMap[keys[i]];
-          }
-          this.broadcast({ type: "ROOM_ROSTER", roster: roster, totalRounds: state.totalRounds });
-        },
-        broadcast: function (payload) {
-          var keys = Object.keys(this.conns);
-          for (var i = 0; i < keys.length; i++) {
-            var c = this.conns[keys[i]];
-            if (c && c.open) {
-              try { c.send(payload); } catch (e) {}
-            }
-          }
-        },
-        sendToHost: function (payload) {
-          if (this.hostConn && this.hostConn.open) {
-            try { this.hostConn.send(payload); } catch (e) {}
-          }
-        },
-        syncProgress: function () {
-          if (!state.isOnline || !state.isConnected) return;
-          var myName = getCleanPlayerName();
-          var rem = countRemainingCards();
-          if (state.isHost) {
-            this.broadcastRoomRoster();
-          } else {
-            this.sendToHost({
-              type: "SYNC_SCORE",
-              name: myName,
-              score: state.score,
-              remaining: rem
-            });
+          } else if (msg.type === "PAUSE_REQUEST") {
+            openPauseApprovalPrompt(msg.requesterName || "الخصم");
+          } else if (msg.type === "PAUSE_START") {
+            startOnlinePauseCountdown();
+          } else if (msg.type === "PAUSE_REJECTED") {
+            handlePauseRejectedUI();
+          } else if (msg.type === "PAUSE_RESUME") {
+            resumeFromOnlinePause();
           }
         }
       };
 
-      function showRoundEndModal(isCleared) {
-        var ids = Object.keys(state.playersMap);
-        var waitForOpponents = state.isOnline && state.isConnected && !areAllPlayersDoneRound();
-        var isSeriesOver = state.currentRound >= state.totalRounds;
-
-        if (waitForOpponents) {
-          modalBadgeEl.textContent = "⏳";
-          modalTitleEl.textContent = isCleared ? "أنهيت القمم!" : "انتهت محاولاتك";
-          modalSubtitleEl.textContent = "بانتظار إنهاء باقي اللاعبين للبارتي الحالي...";
-          modalBaseScoreEl.textContent = state.score.toLocaleString();
-          modalPeakBonusEl.textContent = "البارتي " + state.currentRound + " / " + state.totalRounds;
-          modalTimeBonusEl.textContent = "جاري الانتظار...";
-          modalTotalScoreEl.textContent = state.score.toLocaleString();
-          modalActionBtn.disabled = true;
-          modalActionBtn.textContent = "في انتظار باقي اللاعبين...";
-          modalEl.classList.remove("hidden");
-          return;
-        }
-
-        modalActionBtn.disabled = false;
-
-        if (state.isOnline && state.isConnected) {
-          var ranking = [{ name: getCleanPlayerName() + " (أنت)", score: state.score }];
-          for (var i = 0; i < ids.length; i++) {
-            ranking.push({ name: state.playersMap[ids[i]].name, score: state.playersMap[ids[i]].score || 0 });
-          }
-          ranking.sort(function (a, b) { return b.score - a.score; });
-          var topScore = ranking[0].score;
-          var iAmFirst = ranking[0].name.indexOf("(أنت)") !== -1;
-
-          var rankLines = [];
-          for (var r = 0; r < ranking.length; r++) {
-            rankLines.push((r + 1) + ". " + ranking[r].name + ": " + ranking[r].score.toLocaleString());
-          }
-
-          if (isSeriesOver) {
-            modalBadgeEl.textContent = iAmFirst ? "🏆" : "🥈";
-            modalTitleEl.textContent = iAmFirst ? "فزت بالمركز الأول!" : "نهاية السلسلة الجماعية";
-            modalSubtitleEl.textContent = rankLines.join(" | ");
-            modalBaseScoreEl.textContent = ranking[0].name;
-            modalPeakBonusEl.textContent = topScore.toLocaleString();
-            modalTimeBonusEl.textContent = state.score.toLocaleString();
-            modalTotalScoreEl.textContent = state.score.toLocaleString();
-            modalActionBtn.textContent = "العودة للقائمة";
-          } else {
-            modalBadgeEl.textContent = isCleared ? "🏆" : "⌛";
-            modalTitleEl.textContent = "نهاية البارتي " + state.currentRound + " من " + state.totalRounds;
-            modalSubtitleEl.textContent = rankLines.join(" | ");
-            modalBaseScoreEl.textContent = ranking[0].name;
-            modalPeakBonusEl.textContent = topScore.toLocaleString();
-            modalTimeBonusEl.textContent = state.score.toLocaleString();
-            modalTotalScoreEl.textContent = state.score.toLocaleString();
-            modalActionBtn.textContent = state.isHost ? "البارتي التالي (" + (state.currentRound + 1) + ")" : "بانتظار صاحب الغرفة...";
-            if (!state.isHost) modalActionBtn.disabled = true;
-          }
-          modalEl.classList.remove("hidden");
-          return;
-        }
-
-        if (isSeriesOver) {
-          modalBadgeEl.textContent = isCleared ? "🏆" : "🏁";
-          modalTitleEl.textContent = "نهاية السلسلة!";
-          modalSubtitleEl.textContent = "أكملت جميع البارتيات (" + state.totalRounds + " / " + state.totalRounds + ")";
-          modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
-          modalPeakBonusEl.textContent = state.totalRounds + " بارتي";
-          modalTimeBonusEl.textContent = state.highscore.toLocaleString();
-          modalTotalScoreEl.textContent = state.score.toLocaleString();
-          modalActionBtn.textContent = "تغيير عدد البارتيات / إعادة";
-        } else {
-          modalBadgeEl.textContent = isCleared ? "🏆" : "⌛";
-          modalTitleEl.textContent = isCleared ? "أحسنت! انتهى البارتي " + state.currentRound : "انتهى الوقت / الحزمة";
-          modalSubtitleEl.textContent = "البارتي " + state.currentRound + " من " + state.totalRounds + " — رصيدك التراكمي محفوظ";
-          modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
-          modalPeakBonusEl.textContent = "+" + ((state.peaksCleared.filter(Boolean).length) * 3000).toLocaleString();
-          modalTimeBonusEl.textContent = "+" + (state.timeLeft * 150).toLocaleString();
-          modalTotalScoreEl.textContent = state.score.toLocaleString();
-          modalActionBtn.textContent = "البارتي التالي (" + (state.currentRound + 1) + " / " + state.totalRounds + ")";
-        }
-        modalEl.classList.remove("hidden");
+      function createSeededRng(seed) {
+        var s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
       }
 
-      function renderCardFaceHTML(cardObj, cardWidth, cardHeight) {
-        var colorClass = cardObj.suit.color === "red" ? "suit-red" : "suit-black";
-        var rankSize = Math.max(12, Math.round(cardWidth * 0.25));
-        var cornerSuitSize = Math.max(10, Math.round(cardWidth * 0.20));
-        var centerSuitSize = Math.max(20, Math.round(cardWidth * 0.44));
-
-        var centerHTML = "";
-        if (cardObj.rank.value >= 11) {
-          var badgeChar = cardObj.rank.value === 11 ? "♞" : (cardObj.rank.value === 12 ? "♛" : "♚");
-          centerHTML =
-            '<div style="font-size:' + Math.round(cardWidth * 0.34) + 'px;line-height:1;">' + badgeChar + '</div>' +
-            '<div style="font-size:' + Math.round(cardWidth * 0.24) + 'px;line-height:1;margin-top:2px;">' + cardObj.suit.symbol + '</div>';
-        } else {
-          centerHTML = '<div style="font-size:' + centerSuitSize + 'px;line-height:1;">' + cardObj.suit.symbol + '</div>';
-        }
-
-        return (
-          '<div class="card-face-layout ' + colorClass + '">' +
-            '<div class="corner-pip corner-top">' +
-              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + cardObj.rank.label + '</span>' +
-              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardObj.suit.symbol + '</span>' +
-            '</div>' +
-            '<div class="center-artwork">' + centerHTML + '</div>' +
-            '<div class="corner-pip corner-bottom">' +
-              '<span class="corner-rank" style="font-size:' + rankSize + 'px;">' + cardObj.rank.label + '</span>' +
-              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardObj.suit.symbol + '</span>' +
-            '</div>' +
-          '</div>'
-        );
-      }
-
-      function spawnFloatingScore(text, x, y, isPenalty) {
-        var el = document.createElement("div");
-        el.className = "floating-score" + (isPenalty ? " floating-penalty" : "");
-        el.textContent = text;
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        document.getElementById("game-root").appendChild(el);
-        setTimeout(function () {
-          if (el.parentNode) el.parentNode.removeChild(el);
-        }, 880);
-      }
-
-      function spawnSparkles(x, y, color) {
-        var root = document.getElementById("game-root");
-        var sparkColor = color || "#fde047";
-        for (var i = 0; i < 12; i++) {
-          var p = document.createElement("div");
-          p.className = "particle";
-          var size = 4 + Math.random() * 5;
-          p.style.width = size + "px";
-          p.style.height = size + "px";
-          p.style.backgroundColor = sparkColor;
-          p.style.left = x + "px";
-          p.style.top = y + "px";
-          root.appendChild(p);
-
-          var angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
-          var dist = 28 + Math.random() * 48;
-          var tx = Math.cos(angle) * dist;
-          var ty = Math.sin(angle) * dist - 14;
-
-          if (p.animate) {
-            p.animate([
-              { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-              { transform: "translate(calc(-50% + " + tx + "px), calc(-50% + " + ty + "px)) scale(0)", opacity: 0 }
-            ], {
-              duration: 500 + Math.random() * 220,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "forwards"
+      function buildDeck(seed) {
+        var deck = [];
+        for (var s = 0; s < SUITS.length; s++) {
+          for (var r = 0; r < RANKS.length; r++) {
+            deck.push({
+              suit: SUITS[s],
+              rank: RANKS[r]
             });
           }
-
-          (function (node) {
-            setTimeout(function () {
-              if (node.parentNode) node.parentNode.removeChild(node);
-            }, 750);
-          })(p);
         }
+        var rng = typeof seed === "number" ? createSeededRng(seed) : Math.random;
+        for (var i = deck.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var temp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = temp;
+        }
+        return deck;
       }
 
-      function updateHighscoreIfNeeded() {
-        if (state.score > state.highscore) {
-          state.highscore = state.score;
-          safeSetStorage("tripeaks_highscore", state.highscore);
-          if (state.currentUser) {
-            var db = getAccountsDB();
-            var key = state.currentUser.username.toLowerCase();
-            if (db[key]) {
-              db[key].highscore = state.highscore;
-              state.currentUser = db[key];
-              saveAccountsDB(db);
-            }
-          }
-        }
+      function isAdjacentRank(rankA, rankB) {
+        var diff = Math.abs(rankA - rankB);
+        return diff === 1 || diff === 12;
       }
 
-      function renderHUD() {
-        updateAccountUI();
-        if (hudPlayerNameEl) hudPlayerNameEl.textContent = getCleanPlayerName();
-        hudScoreEl.textContent = state.score.toLocaleString();
-        hudHighscoreEl.textContent = state.highscore.toLocaleString();
-        hudLevelEl.textContent = state.currentRound + " / " + state.totalRounds;
-        hudCombosEl.textContent = state.combo;
-        hudRemainingEl.textContent = countRemainingCards();
-
-        var ids = Object.keys(state.playersMap);
-        if (state.isOnline && state.isConnected && ids.length > 0) {
-          opponentHudEl.classList.remove("hidden");
-          var chips = [];
-          for (var i = 0; i < ids.length; i++) {
-            var p = state.playersMap[ids[i]];
-            chips.push(
-              '<span class="opp-chip">' +
-                '<span class="online-status-dot"></span>' +
-                '<span>' + p.name + ': ' + (p.score || 0).toLocaleString() + ' (' + (typeof p.remaining === "number" ? p.remaining : 28) + ')</span>' +
-              '</span>'
-            );
-          }
-          opponentHudEl.innerHTML = chips.join("");
-        } else {
-          opponentHudEl.classList.add("hidden");
-        }
-
-        if (state.stock.length > 0) {
-          stockCardVisual.classList.remove("hidden");
-          stockEmptyVisual.classList.add("hidden");
-          stockCountEl.textContent = state.stock.length;
-        } else {
-          stockCardVisual.classList.add("hidden");
-          stockEmptyVisual.classList.remove("hidden");
-        }
-
-        var wasteRect = wastePileEl.getBoundingClientRect();
-        var w = wasteRect.width || 96;
-        var h = wasteRect.height || 130;
-        var wasteUid = state.waste ? state.waste.uid : "";
-        if (state.waste && wastePileEl.getAttribute("data-rendered-uid") !== wasteUid) {
-          wastePileEl.setAttribute("data-rendered-uid", wasteUid);
-          wastePileEl.innerHTML =
-            '<div class="card-face card-flip-in" style="width:100%;height:100%;">' +
-              renderCardFaceHTML(state.waste, w, h) +
-            '</div>';
-        }
-
-        var bonusUid = state.bonusWaste ? state.bonusWaste.uid : "";
-        if (state.bonusWaste) {
-          bonusWastePileEl.classList.add("active");
-          if (bonusWastePileEl.getAttribute("data-rendered-uid") !== bonusUid) {
-            bonusWastePileEl.setAttribute("data-rendered-uid", bonusUid);
-            bonusWastePileEl.innerHTML =
-              '<div class="card-face card-flip-in" style="width:100%;height:100%;">' +
-                renderCardFaceHTML(state.bonusWaste, w, h) +
-              '</div>';
-          }
-        } else {
-          bonusWastePileEl.classList.remove("active");
-          if (bonusWastePileEl.getAttribute("data-rendered-uid") !== "") {
-            bonusWastePileEl.setAttribute("data-rendered-uid", "");
-            bonusWastePileEl.innerHTML = '<span class="bonus-slot-hint">بونيس<br>3 كومبو</span>';
-          }
-        }
+      function isCardPlayableAgainstPiles(cardRank) {
+        if (state.waste && isAdjacentRank(cardRank, state.waste.rank.value)) return true;
+        if (state.bonusWaste && isAdjacentRank(cardRank, state.bonusWaste.rank.value)) return true;
+        return false;
       }
 
-      function renderPyramid() {
-        stageEl.innerHTML = "";
-        var rect = stageEl.getBoundingClientRect();
-        var stageW = rect.width || window.innerWidth;
-        var stageH = rect.height || (window.innerHeight * 0.62);
+      function getTargetPileForCard(cardRank) {
+        if (state.waste && isAdjacentRank(cardRank, state.waste.rank.value)) return "main";
+        if (state.bonusWaste && isAdjacentRank(cardRank, state.bonusWaste.rank.value)) return "bonus";
+        return null;
+      }
 
-        var isLandscapeMobile = window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
-        var hPadding = isLandscapeMobile ? 16 : Math.max(16, stageW * 0.03);
-        var availW = stageW - hPadding * 2;
-        var topGap = isLandscapeMobile ? 2 : 6;
-        var bottomGap = isLandscapeMobile ? 4 : 8;
-        var availH = Math.max(120, stageH - topGap - bottomGap);
+      function isCardUncovered(cardNode) {
+        if (cardNode.removed) return false;
+        if (cardNode.children.length === 0) return true;
+        for (var i = 0; i < cardNode.children.length; i++) {
+          var child = state.tableau[cardNode.children[i]];
+          if (child && !child.removed) return false;
+        }
+        return true;
+      }
 
-        var rowStepFactor = isLandscapeMobile ? 0.36 : 0.42;
-        var maxCardWByWidth = availW / 10.35;
-        var maxCardWByHeight = availH / ((1 + 3 * rowStepFactor) * 1.42);
-        var cardW = Math.floor(Math.min(maxCardWByWidth, maxCardWByHeight, 92));
-        cardW = Math.max(30, cardW);
-        var cardH = Math.round(cardW * 1.42);
-
-        var colStep = cardW * 0.518;
-        var rowStep = cardH * rowStepFactor;
-        var totalGridW = 18 * colStep + cardW;
-        var totalGridH = 3 * rowStep + cardH;
-
-        var startX = Math.max(6, (stageW - totalGridW) / 2);
-        var startY = isLandscapeMobile
-          ? Math.max(2, (stageH - totalGridH) * 0.25)
-          : Math.max(4, (stageH - totalGridH) * 0.42);
-
+      function updateFaceUpStates() {
+        var anyRevealed = false;
         for (var i = 0; i < state.tableau.length; i++) {
           var card = state.tableau[i];
-          if (card.removed) continue;
-
-          var bp = PYRAMID_BLUEPRINT[i];
-          var x = startX + bp.col * colStep;
-          var y = startY + bp.row * rowStep;
-
-          var cardEl = document.createElement("div");
-          cardEl.style.position = "absolute";
-          cardEl.style.left = x + "px";
-          cardEl.style.top = y + "px";
-          cardEl.style.width = cardW + "px";
-          cardEl.style.height = cardH + "px";
-          cardEl.style.zIndex = String(10 + bp.row);
-
-          if (card.faceUp) {
-            var playable = canPlayAgainstAnyWaste(card);
-            cardEl.className = "card-face" + (playable ? " card-playable" : "");
-            if (card.justFlipped) {
-              cardEl.className += " card-flip-in";
-              card.justFlipped = false;
-            }
-            if (state.hintCardId === card.id) {
-              cardEl.className += " card-hint";
-            }
-            cardEl.innerHTML = renderCardFaceHTML(card, cardW, cardH);
-
-            (function (clickedCard, element) {
-              element.addEventListener("click", function () {
-                handleTableauCardClick(clickedCard, element);
-              });
-            })(card, cardEl);
-          } else {
-            cardEl.className = "card-back";
-            cardEl.innerHTML = '<div class="card-back-inner"></div>';
+          if (!card.removed && !card.faceUp && isCardUncovered(card)) {
+            card.faceUp = true;
+            card.justFlipped = true;
+            anyRevealed = true;
           }
-
-          stageEl.appendChild(cardEl);
         }
+        if (anyRevealed) sfx.cardFlip();
       }
 
-      function updateTimerUI() {
-        var mins = Math.floor(state.timeLeft / 60);
-        var secs = state.timeLeft % 60;
-        hudTimerEl.textContent = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
-        var pct = Math.max(0, Math.min(100, (state.timeLeft / state.maxTime) * 100));
-        timerProgressEl.style.width = pct + "%";
-
-        if (state.timeLeft <= 12) {
-          timerProgressEl.style.background = "linear-gradient(90deg, #ef4444 0%, #f97316 100%)";
-        } else {
-          timerProgressEl.style.background = "linear-gradient(90deg, #2dd4bf 0%, #67e8f9 50%, #6ee7b7 100%)";
+      function countRemainingCards() {
+        var count = 0;
+        for (var i = 0; i < state.tableau.length; i++) {
+          if (!state.tableau[i].removed) count++;
         }
+        return count;
+      }
+
+      function findValidMoves() {
+        var validIds = [];
+        for (var i = 0; i < state.tableau.length; i++) {
+          var card = state.tableau[i];
+          if (!card.removed && card.faceUp && isCardPlayableAgainstPiles(card.rank.value)) {
+            validIds.push(card.id);
+          }
+        }
+        return validIds;
+      }
+
+      function formatTime(totalSeconds) {
+        var sec = Math.max(0, totalSeconds);
+        var mins = Math.floor(sec / 60);
+        var rem = sec % 60;
+        return (mins < 10 ? "0" : "") + mins + ":" + (rem < 10 ? "0" : "") + rem;
       }
 
       function startTimer() {
         stopTimer();
         var roundStepMs = Math.max(300, Math.round(((60 - (state.currentRound - 1) * 2) * 1000) / 60));
         state.timerInterval = setInterval(function () {
-          if (state.isGameOver) {
-            stopTimer();
+          if (state.isGameOver || state.isPaused) {
+            if (state.isGameOver) stopTimer();
             return;
           }
           state.timeLeft--;
@@ -2756,161 +2487,670 @@
         }
       }
 
-      function checkPeaksAndWin(cardRect) {
-        for (var p = 0; p < 3; p++) {
-          if (!state.peaksCleared[p] && state.tableau[p].removed) {
-            state.peaksCleared[p] = true;
-            state.score += 3000;
-            state.roundScore += 3000;
-            updateHighscoreIfNeeded();
-            sfx.giftUnlock();
-            if (cardRect) {
-              spawnSparkles(cardRect.left + cardRect.width / 2, cardRect.top, "#38bdf8");
-              spawnFloatingScore("+3,000 القمة!", cardRect.left + cardRect.width / 2, cardRect.top - 10, false);
-            }
-          }
-        }
-
-        if (countRemainingCards() === 0) {
-          endRound(true);
+      function stopPauseTimer() {
+        if (state.pauseInterval) {
+          clearInterval(state.pauseInterval);
+          state.pauseInterval = null;
         }
       }
 
-      function checkDeadlock() {
-        if (state.isGameOver || state.stock.length > 0) return;
-        for (var i = 0; i < state.tableau.length; i++) {
-          var c = state.tableau[i];
-          if (!c.removed && c.faceUp && canPlayAgainstAnyWaste(c)) {
-            return;
+      function openPauseApprovalPrompt(requesterName) {
+        if (state.isGameOver || state.isPaused) return;
+        pauseModalTitleEl.textContent = "طلب إيقاف مؤقت";
+        pauseModalSubtitleEl.textContent = "يطلب (" + requesterName + ") إيقاف اللعبة لمدة دقيقة واحدة. هل توافق؟";
+        pauseCountdownBox.classList.add("hidden");
+        btnResumeNow.classList.add("hidden");
+        btnCancelPauseReq.classList.add("hidden");
+        pauseApprovalActions.classList.remove("hidden");
+        pauseModalEl.classList.remove("hidden");
+      }
+
+      function handlePauseRejectedUI() {
+        stopPauseTimer();
+        state.isPaused = false;
+        pauseApprovalActions.classList.add("hidden");
+        pauseCountdownBox.classList.add("hidden");
+        btnResumeNow.classList.add("hidden");
+        btnCancelPauseReq.classList.add("hidden");
+        pauseModalTitleEl.textContent = "تم رفض الطلب";
+        pauseModalSubtitleEl.textContent = "لم يوافق الخصم على إيقاف اللعبة مؤقتاً.";
+        setTimeout(function () {
+          pauseModalEl.classList.add("hidden");
+        }, 1600);
+      }
+
+      function startOnlinePauseCountdown() {
+        stopPauseTimer();
+        state.isPaused = true;
+        state.pauseSecondsLeft = 60;
+        pauseApprovalActions.classList.add("hidden");
+        btnCancelPauseReq.classList.add("hidden");
+        pauseCountdownBox.classList.remove("hidden");
+        btnResumeNow.classList.remove("hidden");
+        pauseModalTitleEl.textContent = "اللعبة متوقفة مؤقتاً";
+        pauseModalSubtitleEl.textContent = "وافق الخصم على الإيقاف المؤقت";
+        pauseTimerDigitsEl.textContent = "01:00";
+        pauseModalEl.classList.remove("hidden");
+
+        state.pauseInterval = setInterval(function () {
+          state.pauseSecondsLeft--;
+          var s = Math.max(0, state.pauseSecondsLeft);
+          pauseTimerDigitsEl.textContent = (s === 60 ? "01:00" : "00:" + (s < 10 ? "0" : "") + s);
+          if (state.pauseSecondsLeft <= 0) {
+            resumeFromOnlinePause();
+          }
+        }, 1000);
+      }
+
+      function resumeFromOnlinePause() {
+        stopPauseTimer();
+        state.isPaused = false;
+        pauseModalEl.classList.add("hidden");
+        pauseApprovalActions.classList.add("hidden");
+        pauseCountdownBox.classList.add("hidden");
+        btnResumeNow.classList.add("hidden");
+        btnCancelPauseReq.classList.add("hidden");
+      }
+
+      function updateTimerUI() {
+        hudTimerEl.textContent = formatTime(state.timeLeft);
+        var pct = Math.max(0, Math.min(100, (state.timeLeft / state.maxTime) * 100));
+        timerProgressEl.style.width = pct + "%";
+
+        if (state.timeLeft <= 12) {
+          timerProgressEl.style.background = "linear-gradient(90deg, #ef4444 0%, #f87171 100%)";
+          hudTimerEl.style.color = "#fca5a5";
+        } else {
+          timerProgressEl.style.background = "linear-gradient(90deg, #2dd4bf 0%, #67e8f9 50%, #6ee7b7 100%)";
+          hudTimerEl.style.color = "#ffffff";
+        }
+      }
+
+      function createCardFaceElement(cardData, cardWidth, cardHeight) {
+        var div = document.createElement("div");
+        div.className = "card-face";
+        div.style.width = cardWidth + "px";
+        div.style.height = cardHeight + "px";
+
+        var colorClass = cardData.suit.color === "red" ? "suit-red" : "suit-black";
+        var isFace = cardData.rank.value >= 11;
+        var isAce = cardData.rank.value === 1;
+
+        var cornerRankSize = Math.max(13, Math.round(cardWidth * 0.25));
+        var cornerSuitSize = Math.max(11, Math.round(cardWidth * 0.21));
+        var centerSuitSize = Math.max(24, Math.round(cardWidth * (isAce ? 0.54 : 0.44)));
+
+        var royalSvg = "";
+        if (isFace) {
+          var crownFill = cardData.suit.color === "red" ? "#d90429" : "#0f172a";
+          var accentGold = "#eab308";
+          var iconSize = Math.max(18, Math.round(cardWidth * 0.34));
+          if (cardData.rank.value === 13) {
+            royalSvg = '<svg width="' + iconSize + '" height="' + iconSize + '" viewBox="0 0 24 24" fill="' + crownFill + '" style="margin-bottom:2px;">' +
+              '<path d="M3 17h18v2H3v-2zm0-9l4.5 4.5L12 6l4.5 6.5L21 8l-2 7H5L3 8z"/>' +
+              '<circle cx="12" cy="4" r="1.6" fill="' + accentGold + '"/>' +
+              '</svg>';
+          } else if (cardData.rank.value === 12) {
+            royalSvg = '<svg width="' + iconSize + '" height="' + iconSize + '" viewBox="0 0 24 24" fill="' + crownFill + '" style="margin-bottom:2px;">' +
+              '<path d="M4 17h16v2H4v-2zm1-8l3.5 3L12 7l3.5 5L19 9l-1.5 6h-11L5 9z"/>' +
+              '</svg>';
+          } else {
+            royalSvg = '<svg width="' + iconSize + '" height="' + iconSize + '" viewBox="0 0 24 24" fill="' + crownFill + '" style="margin-bottom:2px;">' +
+              '<path d="M9 21h6v-2H9v2zm1-4h4l1-5-3-2 2-3-2-3-3 2-1 4 2 2-1 5z"/>' +
+              '</svg>';
           }
         }
+
+        div.innerHTML =
+          '<div class="card-face-layout ' + colorClass + '">' +
+            '<div class="corner-pip corner-top">' +
+              '<span class="corner-rank" style="font-size:' + cornerRankSize + 'px;">' + cardData.rank.label + '</span>' +
+              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardData.suit.symbol + '</span>' +
+            '</div>' +
+            '<div class="center-artwork">' +
+              royalSvg +
+              '<span style="font-size:' + (isFace ? Math.round(centerSuitSize * 0.68) : centerSuitSize) + 'px;line-height:1;">' + cardData.suit.symbol + '</span>' +
+            '</div>' +
+            '<div class="corner-pip corner-bottom">' +
+              '<span class="corner-rank" style="font-size:' + cornerRankSize + 'px;">' + cardData.rank.label + '</span>' +
+              '<span class="corner-suit" style="font-size:' + cornerSuitSize + 'px;">' + cardData.suit.symbol + '</span>' +
+            '</div>' +
+          '</div>';
+
+        return div;
+      }
+
+      function spawnScorePopup(x, y, text, isPenalty) {
+        var el = document.createElement("div");
+        el.className = "floating-score" + (isPenalty ? " floating-penalty" : "");
+        el.textContent = text;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        stageEl.appendChild(el);
         setTimeout(function () {
-          if (!state.isGameOver) {
-            endRound(false, "لا توجد حركات متاحة!");
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 880);
+      }
+
+      function spawnGoldBurst(x, y) {
+        var colors = ["#fde047", "#f59e0b", "#ffffff", "#fbbf24"];
+        for (var i = 0; i < 12; i++) {
+          (function () {
+            var p = document.createElement("div");
+            p.className = "particle";
+            var size = 4 + Math.random() * 5;
+            p.style.width = size + "px";
+            p.style.height = size + "px";
+            p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            p.style.left = x + "px";
+            p.style.top = y + "px";
+            stageEl.appendChild(p);
+
+            var angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.4);
+            var dist = 28 + Math.random() * 44;
+            var tx = Math.cos(angle) * dist;
+            var ty = Math.sin(angle) * dist - 12;
+
+            p.animate([
+              { transform: "translate(0, 0) scale(1)", opacity: 1 },
+              { transform: "translate(" + tx + "px, " + ty + "px) scale(0.15)", opacity: 0 }
+            ], {
+              duration: 500 + Math.random() * 180,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+            }).onfinish = function () {
+              if (p.parentNode) p.parentNode.removeChild(p);
+            };
+          })();
+        }
+      }
+
+      function renderBoard() {
+        stageEl.innerHTML = "";
+        var rect = stageEl.getBoundingClientRect();
+        var stageW = rect.width || window.innerWidth;
+        var stageH = rect.height || (window.innerHeight * 0.62);
+
+        var maxWByWidth = (stageW - 14) / 10.6;
+        var maxHByHeight = (stageH - 6) / 2.28;
+        var cardW = Math.floor(Math.min(maxWByWidth, maxHByHeight / 1.32, 92));
+        cardW = Math.max(30, cardW);
+        var cardH = Math.round(cardW * 1.32);
+
+        var colStep = cardW * 0.535;
+        var rowStep = cardH * 0.415;
+
+        var totalSpanW = 18 * colStep + cardW;
+        var totalSpanH = 3 * rowStep + cardH;
+
+        var startX = Math.max(4, (stageW - totalSpanW) / 2);
+        var startY = Math.max(2, Math.min(8, (stageH - totalSpanH) * 0.12));
+
+        for (var i = 0; i < state.tableau.length; i++) {
+          var card = state.tableau[i];
+          if (card.removed) continue;
+
+          var x = startX + card.col * colStep;
+          var y = startY + card.row * rowStep;
+
+          var el;
+          if (card.faceUp) {
+            el = createCardFaceElement(card, cardW, cardH);
+            el.classList.add("card-playable");
+            if (card.justFlipped) {
+              el.classList.add("card-flip-in");
+              card.justFlipped = false;
+            }
+            if (state.hintCardId === card.id) {
+              el.classList.add("card-hint");
+            }
+            (function (c, element) {
+              element.addEventListener("click", function () {
+                handleTableauCardClick(c, element);
+              });
+            })(card, el);
+          } else {
+            el = document.createElement("div");
+            el.className = "card-back";
+            el.style.width = cardW + "px";
+            el.style.height = cardH + "px";
+            el.innerHTML = '<div class="card-back-inner"></div>';
           }
-        }, 650);
+
+          el.style.position = "absolute";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.style.zIndex = String(10 + card.row);
+          el.dataset.cardId = String(card.id);
+          stageEl.appendChild(el);
+        }
+
+        renderPiles();
+        renderHUD();
+      }
+
+      var lastRenderedWasteKey = "";
+      var lastRenderedBonusKey = "";
+
+      function renderPiles() {
+        var wasteRect = wastePileEl.getBoundingClientRect();
+        var pileW = Math.round(wasteRect.width) || 74;
+        var pileH = Math.round(wasteRect.height) || 104;
+
+        if (state.stock.length > 0) {
+          stockCardVisual.classList.remove("hidden");
+          stockEmptyVisual.classList.add("hidden");
+          stockCountEl.textContent = String(state.stock.length);
+        } else {
+          stockCardVisual.classList.add("hidden");
+          stockEmptyVisual.classList.remove("hidden");
+        }
+
+        var currentWasteKey = state.waste
+          ? (state.waste.rank.value + "_" + state.waste.suit.id + "_" + pileW)
+          : "EMPTY";
+
+        if (currentWasteKey !== lastRenderedWasteKey) {
+          lastRenderedWasteKey = currentWasteKey;
+          wastePileEl.innerHTML = "";
+          if (state.waste) {
+            var wCard = createCardFaceElement(state.waste, pileW, pileH);
+            wastePileEl.appendChild(wCard);
+          }
+        }
+
+        var currentBonusKey = state.bonusWaste
+          ? (state.bonusWaste.rank.value + "_" + state.bonusWaste.suit.id + "_" + pileW)
+          : "EMPTY";
+
+        if (currentBonusKey !== lastRenderedBonusKey) {
+          lastRenderedBonusKey = currentBonusKey;
+          bonusWasteEl.innerHTML = "";
+          if (state.bonusWaste) {
+            bonusWasteEl.classList.add("active");
+            var bCard = createCardFaceElement(state.bonusWaste, pileW, pileH);
+            bonusWasteEl.appendChild(bCard);
+          } else {
+            bonusWasteEl.classList.remove("active");
+            bonusWasteEl.innerHTML = '<span class="bonus-slot-hint">بونيس<br>3 كومبو</span>';
+          }
+        }
+      }
+
+      function renderHUD() {
+        hudScoreEl.textContent = state.score.toLocaleString();
+        hudLevelEl.textContent = state.currentRound + " / " + state.totalRounds;
+        hudHighscoreEl.textContent = state.highscore.toLocaleString();
+        hudCombosEl.textContent = String(state.combo);
+        hudRemainingEl.textContent = String(countRemainingCards());
+
+        if (state.isOnline && state.isConnected) {
+          opponentHudEl.classList.remove("hidden");
+          var ids = Object.keys(state.playersMap);
+          var chips = [];
+          for (var i = 0; i < ids.length; i++) {
+            var pid = ids[i];
+            if (pid === state.myPeerId) continue;
+            var p = state.playersMap[pid];
+            chips.push(
+              '<span class="opp-chip"><span class="online-status-dot"></span>' +
+              escapeHtml(p.name) + ': <strong>' + (p.score || 0).toLocaleString() + '</strong> (' + p.remaining + ')</span>'
+            );
+          }
+          opponentHudEl.innerHTML = chips.join("");
+        } else {
+          opponentHudEl.classList.add("hidden");
+        }
       }
 
       function handleTableauCardClick(card, el) {
-        if (state.isGameOver || !card.faceUp || card.removed) return;
+        if (state.isGameOver || state.isPaused || !card.faceUp || card.removed) return;
         sfx.unlock();
-        state.hintCardId = null;
 
-        var rect = el.getBoundingClientRect();
-        var centerX = rect.left + rect.width / 2;
-        var centerY = rect.top + rect.height / 2;
-
-        var matchesPrimary = canPlayCard(card, state.waste);
-        var matchesBonus = canPlayCard(card, state.bonusWaste);
-
-        if (!matchesPrimary && !matchesBonus) {
-          state.combo = 0;
-          state.score = Math.max(0, state.score - 1000);
-          state.roundScore = Math.max(0, state.roundScore - 1000);
+        var targetPile = getTargetPileForCard(card.rank.value);
+        if (!targetPile) {
           sfx.invalidMove();
+          state.combo = 0;
+          var errRect = el.getBoundingClientRect();
+          var stgRect = stageEl.getBoundingClientRect();
+          var errX = errRect.left - stgRect.left + errRect.width / 2;
+          var errY = errRect.top - stgRect.top;
+          state.score = Math.max(0, state.score - 200);
+          state.roundScore = Math.max(0, state.roundScore - 200);
+          spawnScorePopup(errX, errY, "-200", true);
           el.classList.remove("card-shake");
           void el.offsetWidth;
           el.classList.add("card-shake");
-          spawnFloatingScore("-1,000", centerX, centerY - 12, true);
           renderHUD();
-          renderPyramid();
-          net.syncProgress();
           return;
         }
 
+        state.hintCardId = null;
         card.removed = true;
-        if (matchesPrimary) {
-          state.waste = card;
+        if (targetPile === "bonus") {
+          state.bonusWaste = { suit: card.suit, rank: card.rank };
         } else {
-          state.bonusWaste = card;
+          state.waste = { suit: card.suit, rank: card.rank };
         }
         state.combo++;
 
-        if (state.combo === 3 && !state.bonusWaste) {
-          var bonusDeck = createShuffledDeck();
-          state.bonusWaste = bonusDeck[0];
-          sfx.giftUnlock();
-        }
+        var cardRect = el.getBoundingClientRect();
+        var stageRect = stageEl.getBoundingClientRect();
+        var centerX = cardRect.left - stageRect.left + cardRect.width / 2;
+        var centerY = cardRect.top - stageRect.top + cardRect.height / 2;
 
-        var gained = 1000 * state.combo;
-        state.score += gained;
-        state.roundScore += gained;
-        updateHighscoreIfNeeded();
+        var earned = 100 * state.combo;
+        state.score += earned;
+        state.roundScore += earned;
 
         sfx.cardMatch(state.combo);
-        spawnSparkles(centerX, centerY, state.combo >= 3 ? "#fde047" : "#ffffff");
-        spawnFloatingScore(
-          "+" + gained.toLocaleString() + (state.combo > 1 ? " (x" + state.combo + ")" : ""),
-          centerX,
-          centerY - 12
-        );
+        spawnGoldBurst(centerX, centerY);
+        spawnScorePopup(centerX, centerY - 12, "+" + earned);
+
+        if (!state.bonusWaste && state.combo > 0 && state.combo % 3 === 0) {
+          var bonusCard = drawRandomBonusCard();
+          state.bonusWaste = bonusCard;
+          sfx.giftUnlock();
+          spawnScorePopup(centerX, centerY - 38, "ورقة بونيس! " + bonusCard.rank.label + bonusCard.suit.symbol);
+        }
 
         comboCoinEl.style.transform = "scale(1.22)";
         setTimeout(function () {
           comboCoinEl.style.transform = "scale(1)";
         }, 160);
 
-        for (var i = 0; i < state.tableau.length; i++) {
-          var candidate = state.tableau[i];
-          if (!candidate.removed && !candidate.faceUp && isCardExposed(candidate.id)) {
-            candidate.faceUp = true;
-            candidate.justFlipped = true;
-          }
+        checkPeakCompletions(centerX, centerY);
+        updateFaceUpStates();
+
+        if (state.score > state.highscore) {
+          state.highscore = state.score;
+          safeSetStorage("tripeaks_highscore", state.highscore);
         }
 
-        renderHUD();
-        renderPyramid();
-        net.syncProgress();
-        checkPeaksAndWin(rect);
-        if (!state.isGameOver) checkDeadlock();
+        renderBoard();
+        evaluateBoardState();
+      }
+
+      function drawRandomBonusCard() {
+        var suit = SUITS[Math.floor(Math.random() * SUITS.length)];
+        var rank = RANKS[Math.floor(Math.random() * RANKS.length)];
+        return { suit: suit, rank: rank };
       }
 
       function handleStockDraw() {
-        if (state.isGameOver || state.stock.length === 0) return;
+        if (state.isGameOver || state.isPaused || state.stock.length === 0) return;
         sfx.unlock();
-        state.hintCardId = null;
 
-        state.waste = state.stock.pop();
+        state.hintCardId = null;
         state.combo = 0;
         state.bonusWaste = null;
+        var nextCard = state.stock.pop();
+        state.waste = nextCard;
         sfx.cardFlip();
 
+        renderPiles();
         renderHUD();
-        renderPyramid();
-        checkDeadlock();
+        evaluateBoardState();
       }
 
-      function endRound(isCleared, customReason) {
+      function checkPeakCompletions(popupX, popupY) {
+        var peakIds = [0, 1, 2];
+        for (var p = 0; p < peakIds.length; p++) {
+          var pid = peakIds[p];
+          if (!state.peaksCleared[pid] && state.tableau[pid].removed) {
+            state.peaksCleared[pid] = true;
+            var peakBonus = 1500;
+            state.score += peakBonus;
+            state.roundScore += peakBonus;
+            sfx.giftUnlock();
+            spawnScorePopup(popupX, popupY - 36, "قمة مكتملة! +" + peakBonus);
+          }
+        }
+      }
+
+      function evaluateBoardState() {
+        var remCount = countRemainingCards();
+        if (state.isOnline && state.isConnected) {
+          if (state.isHost) {
+            if (state.playersMap[state.myPeerId]) {
+              state.playersMap[state.myPeerId].score = state.score;
+              state.playersMap[state.myPeerId].remaining = remCount;
+            }
+            net.broadcastRoomRoster();
+            renderHUD();
+          } else {
+            net.sendToHost({
+              type: "SCORE_UPDATE",
+              score: state.score,
+              remaining: remCount
+            });
+          }
+        }
+        if (remCount === 0) {
+          endRound(true);
+          return;
+        }
+
+        if (state.stock.length === 0) {
+          var moves = findValidMoves();
+          if (moves.length === 0) {
+            endRound(false, "لا توجد حركات متاحة!");
+          }
+        }
+      }
+
+      function showHint() {
+        if (state.isGameOver) return;
+        sfx.unlock();
+
+        var moves = findValidMoves();
+        if (moves.length > 0) {
+          state.hintCardId = moves[0];
+          sfx.cardFlip();
+          renderBoard();
+        } else if (state.stock.length > 0) {
+          stockCardVisual.style.transform = "scale(1.08)";
+          stockCardVisual.style.boxShadow = "0 0 18px #fde047";
+          setTimeout(function () {
+            stockCardVisual.style.transform = "";
+            stockCardVisual.style.boxShadow = "";
+          }, 500);
+        }
+      }
+
+      function endRound(isWin, failReason) {
         if (state.isGameOver) return;
         state.isGameOver = true;
         stopTimer();
+        resumeFromOnlinePause();
+        if (btnPauseOnline) btnPauseOnline.classList.add("hidden");
 
-        var timeBonus = isCleared ? state.timeLeft * 150 : 0;
-        if (isCleared) {
-          state.score += timeBonus;
-          state.roundScore += timeBonus;
-          updateHighscoreIfNeeded();
+        var peakBonus = 0;
+        for (var i = 0; i < 3; i++) {
+          if (state.peaksCleared[i]) peakBonus += 1500;
+        }
+
+        var timeBonus = isWin ? state.timeLeft * 35 : 0;
+        state.score += timeBonus;
+
+        if (state.score > state.highscore) {
+          state.highscore = state.score;
+          safeSetStorage("tripeaks_highscore", state.highscore);
+        }
+
+        renderHUD();
+
+        if (state.isOnline && state.isConnected) {
+          if (state.isHost) {
+            if (state.playersMap[state.myPeerId]) {
+              state.playersMap[state.myPeerId].score = state.score;
+              state.playersMap[state.myPeerId].remaining = 0;
+              state.playersMap[state.myPeerId].done = true;
+            }
+            net.broadcastRoomRoster();
+            renderHUD();
+            if (!areAllPlayersDoneRound()) {
+              modalBadgeEl.textContent = isWin ? "🏆" : "⏳";
+              modalTitleEl.textContent = isWin ? "أنهيت جولتك!" : (failReason || "انتهت جولتك!");
+              modalSubtitleEl.textContent = "في انتظار إنهاء باقي اللاعبين للجولة...";
+              modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
+              modalPeakBonusEl.textContent = "+" + peakBonus.toLocaleString();
+              modalTimeBonusEl.textContent = "+" + timeBonus.toLocaleString();
+              modalTotalScoreEl.textContent = state.score.toLocaleString();
+              modalActionBtn.disabled = true;
+              modalActionBtn.textContent = "في انتظار البقية...";
+              modalEl.classList.remove("hidden");
+              return;
+            }
+          } else {
+            net.sendToHost({
+              type: "ROUND_FINISHED",
+              score: state.score
+            });
+            modalBadgeEl.textContent = isWin ? "🏆" : "⏳";
+            modalTitleEl.textContent = isWin ? "أنهيت جولتك!" : (failReason || "انتهت جولتك!");
+            modalSubtitleEl.textContent = "تم إرسال نتيجتك! في انتظار بقية اللاعبين...";
+            modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
+            modalPeakBonusEl.textContent = "+" + peakBonus.toLocaleString();
+            modalTimeBonusEl.textContent = "+" + timeBonus.toLocaleString();
+            modalTotalScoreEl.textContent = state.score.toLocaleString();
+            modalActionBtn.disabled = true;
+            modalActionBtn.textContent = "في انتظار البقية...";
+            modalEl.classList.remove("hidden");
+            return;
+          }
+        }
+
+        showRoundEndModal(isWin, failReason, peakBonus, timeBonus);
+      }
+
+      function showRoundEndModal(isWin, failReason, peakBonusArg, timeBonusArg) {
+        var peakBonus = typeof peakBonusArg === "number" ? peakBonusArg : 0;
+        var timeBonus = typeof timeBonusArg === "number" ? timeBonusArg : 0;
+        var isFinalRound = state.currentRound >= state.totalRounds;
+        modalActionBtn.disabled = false;
+
+        if (isWin || isFinalRound) {
           sfx.winRound();
         } else {
           sfx.loseRound();
         }
 
-        syncAccountStats(isCleared);
-        renderHUD();
+        modalBaseScoreEl.textContent = state.roundScore.toLocaleString();
+        modalPeakBonusEl.textContent = "+" + peakBonus.toLocaleString();
+        modalTimeBonusEl.textContent = "+" + timeBonus.toLocaleString();
+        modalTotalScoreEl.textContent = state.score.toLocaleString();
+
+        var vsSummary = "";
+        var didWinSeries = isWin;
         if (state.isOnline && state.isConnected) {
-          if (state.isHost) {
-            net.broadcastRoomRoster();
-          } else {
-            net.sendToHost({ type: "ROUND_FINISHED", score: state.score });
+          var ranked = Object.keys(state.playersMap).map(function (k) {
+            return state.playersMap[k];
+          }).sort(function (a, b) {
+            return (b.score || 0) - (a.score || 0);
+          });
+          var rankLines = [];
+          for (var r = 0; r < ranked.length; r++) {
+            var medal = r === 0 ? "🥇" : (r === 1 ? "🥈" : (r === 2 ? "🥉" : "4️⃣"));
+            rankLines.push(medal + " " + ranked[r].name + ": " + (ranked[r].score || 0).toLocaleString());
+          }
+          vsSummary = " | الترتيب: " + rankLines.join(" • ");
+          if (isFinalRound && ranked.length > 0) {
+            var topScore = ranked[0].score || 0;
+            didWinSeries = state.score >= topScore;
+            if (state.score > topScore) {
+              modalBadgeEl.textContent = "🏆";
+              modalTitleEl.textContent = "فزت بالمركز الأول!";
+            } else if (state.score === topScore) {
+              modalBadgeEl.textContent = "🤝";
+              modalTitleEl.textContent = "تعادل في الصدارة!";
+            } else {
+              modalBadgeEl.textContent = "🥈";
+              modalTitleEl.textContent = "فاز " + ranked[0].name + "!";
+            }
           }
         }
-        showRoundEndModal(isCleared);
+
+        if (isFinalRound) {
+          recordAccountMatchResult(state.score, didWinSeries);
+        }
+
+        if (isFinalRound) {
+          if (!state.isOnline || !state.isConnected) {
+            modalBadgeEl.textContent = isWin ? "🏆" : "🏁";
+            modalTitleEl.textContent = "نهاية السلسلة!";
+          }
+          modalSubtitleEl.textContent = "أكملت " + state.totalRounds + " بارتيات بمجموع " + state.score.toLocaleString() + " نقطة!" + vsSummary;
+          modalActionBtn.textContent = "اختيار عدد بارتيات جديد";
+          modalActionBtn.onclick = function () {
+            modalEl.classList.add("hidden");
+            state.localReady = false;
+            var ids = Object.keys(state.playersMap);
+            for (var i = 0; i < ids.length; i++) state.playersMap[ids[i]].ready = false;
+            updateLobbyUI();
+            setupModalEl.classList.remove("hidden");
+          };
+        } else if (isWin) {
+          modalBadgeEl.textContent = "🏆";
+          modalTitleEl.textContent = "أحسنت!";
+          modalSubtitleEl.textContent = "انتهت البارتي " + state.currentRound + " من " + state.totalRounds + " بنجاح!" + vsSummary;
+          if (state.isOnline && state.isConnected && !state.isHost) {
+            modalActionBtn.disabled = true;
+            modalActionBtn.textContent = "في انتظار بدء المضيف للبارتي التالية...";
+          } else {
+            modalActionBtn.textContent = "البارتي التالية (" + (state.currentRound + 1) + "/" + state.totalRounds + ")";
+            modalActionBtn.onclick = function () {
+              modalEl.classList.add("hidden");
+              state.currentRound++;
+              if (state.isOnline && state.isConnected && state.isHost) {
+                var nextSeed = Math.floor(Math.random() * 1000000000) + 1;
+                state.sharedSeed = nextSeed;
+                var pIds = Object.keys(state.playersMap);
+                for (var idx = 0; idx < pIds.length; idx++) {
+                  state.playersMap[pIds[idx]].done = false;
+                  state.playersMap[pIds[idx]].remaining = 28;
+                }
+                net.broadcast({ type: "NEXT_ROUND", round: state.currentRound, seed: nextSeed });
+                net.broadcastRoomRoster();
+              }
+              initRound(false);
+            };
+          }
+        } else {
+          modalBadgeEl.textContent = "⏰";
+          modalTitleEl.textContent = failReason || "انتهت البارتي!";
+          modalSubtitleEl.textContent = "البارتي " + state.currentRound + " من " + state.totalRounds + " — ننتقل للتالية" + vsSummary;
+          if (state.isOnline && state.isConnected && !state.isHost) {
+            modalActionBtn.disabled = true;
+            modalActionBtn.textContent = "في انتظار بدء المضيف للبارتي التالية...";
+          } else {
+            modalActionBtn.textContent = "البارتي التالية (" + (state.currentRound + 1) + "/" + state.totalRounds + ")";
+            modalActionBtn.onclick = function () {
+              modalEl.classList.add("hidden");
+              state.currentRound++;
+              if (state.isOnline && state.isConnected && state.isHost) {
+                var nextSeed = Math.floor(Math.random() * 1000000000) + 1;
+                state.sharedSeed = nextSeed;
+                var pIds = Object.keys(state.playersMap);
+                for (var idx = 0; idx < pIds.length; idx++) {
+                  state.playersMap[pIds[idx]].done = false;
+                  state.playersMap[pIds[idx]].remaining = 28;
+                }
+                net.broadcast({ type: "NEXT_ROUND", round: state.currentRound, seed: nextSeed });
+                net.broadcastRoomRoster();
+              }
+              initRound(false);
+            };
+          }
+        }
+
+        modalEl.classList.remove("hidden");
       }
 
-      function initRound(resetCampaign) {
-        if (resetCampaign) {
-          state.currentRound = 1;
+      function initRound(resetTotalScore) {
+        stopTimer();
+        if (resetTotalScore) {
           state.score = 0;
+          state.currentRound = 1;
         }
 
         state.roundScore = 0;
@@ -2919,28 +3159,30 @@
         state.maxTime = 60;
         state.timeLeft = 60;
         state.isGameOver = false;
-        state.hintCardId = null;
-        state.bonusWaste = null;
-        if (wastePileEl) wastePileEl.removeAttribute("data-rendered-uid");
-        if (bonusWastePileEl) bonusWastePileEl.removeAttribute("data-rendered-uid");
-        var oppKeys = Object.keys(state.playersMap);
-        for (var k = 0; k < oppKeys.length; k++) {
-          state.playersMap[oppKeys[k]].done = false;
-          state.playersMap[oppKeys[k]].remaining = 28;
+        resumeFromOnlinePause();
+        if (btnPauseOnline) {
+          btnPauseOnline.classList.toggle("hidden", !(state.isOnline && state.isConnected));
         }
+        state.hintCardId = null;
+        modalEl.classList.add("hidden");
 
-        var roundSeed = state.sharedSeed ? (state.sharedSeed + state.currentRound * 997) : null;
-        var deck = createShuffledDeck(roundSeed);
+        var roundSeed = (state.isOnline && state.sharedSeed)
+          ? (state.sharedSeed + state.currentRound * 7919)
+          : undefined;
+        var deck = buildDeck(roundSeed);
         state.tableau = [];
 
-        for (var i = 0; i < 28; i++) {
-          var card = deck.pop();
+        for (var i = 0; i < PYRAMID_BLUEPRINT.length; i++) {
           var bp = PYRAMID_BLUEPRINT[i];
+          var drawn = deck.pop();
           state.tableau.push({
-            id: i,
-            suit: card.suit,
-            rank: card.rank,
-            uid: card.uid,
+            id: bp.id,
+            row: bp.row,
+            col: bp.col,
+            peak: bp.peak,
+            children: bp.children.slice(),
+            suit: drawn.suit,
+            rank: drawn.rank,
             faceUp: bp.row === 3,
             removed: false,
             justFlipped: false
@@ -2948,40 +3190,140 @@
         }
 
         state.waste = deck.pop();
-        var targetStockCount = Math.max(10, 23 - (state.currentRound - 1));
-        state.stock = deck.slice(0, targetStockCount);
+        state.bonusWaste = null;
+        lastRenderedWasteKey = "";
+        lastRenderedBonusKey = "";
+        state.stock = deck;
 
-        modalEl.classList.add("hidden");
-        renderHUD();
-        renderPyramid();
         updateTimerUI();
+        renderBoard();
         startTimer();
-        net.syncProgress();
+      }
+
+      function startNewMatch() {
+        var val = parseInt(customRoundsInput.value, 10);
+        if (!val || val < 1) val = 1;
+        if (val > 50) val = 50;
+        state.totalRounds = val;
+        setupModalEl.classList.add("hidden");
+        initRound(true);
       }
 
       stockBtn.addEventListener("click", handleStockDraw);
-
-      document.getElementById("btn-hint").addEventListener("click", function () {
-        if (state.isGameOver) return;
+      document.getElementById("btn-hint").addEventListener("click", showHint);
+      document.getElementById("btn-restart").addEventListener("click", function () {
         sfx.unlock();
+        stopTimer();
+        resumeFromOnlinePause();
+        if (btnPauseOnline) btnPauseOnline.classList.add("hidden");
+        state.localReady = false;
+        var ids = Object.keys(state.playersMap);
+        for (var i = 0; i < ids.length; i++) state.playersMap[ids[i]].ready = false;
+        updateLobbyUI();
+        setupModalEl.classList.remove("hidden");
+      });
 
-        for (var i = 0; i < state.tableau.length; i++) {
-          var c = state.tableau[i];
-          if (!c.removed && c.faceUp && canPlayAgainstAnyWaste(c)) {
-            state.hintCardId = c.id;
-            sfx.cardFlip();
-            renderPyramid();
-            return;
+      var presetBtns = document.querySelectorAll(".round-choice-btn");
+      for (var b = 0; b < presetBtns.length; b++) {
+        presetBtns[b].addEventListener("click", function () {
+          if (state.isOnline && !state.isHost) return;
+          sfx.unlock();
+          var chosen = parseInt(this.getAttribute("data-rounds"), 10);
+          applyTotalRoundsUI(chosen);
+          if (state.isOnline && state.isHost) {
+            net.broadcastRoomRoster();
           }
-        }
+        });
+      }
 
-        if (state.stock.length > 0) {
-          stockBtn.classList.remove("card-hint");
-          void stockBtn.offsetWidth;
-          stockBtn.classList.add("card-hint");
-          setTimeout(function () {
-            stockBtn.classList.remove("card-hint");
-          }, 1200);
+      customRoundsInput.addEventListener("input", function () {
+        if (state.isOnline && !state.isHost) return;
+        applyTotalRoundsUI(customRoundsInput.value);
+        if (state.isOnline && state.isHost) {
+          net.broadcastRoomRoster();
+        }
+      });
+
+      var tabSoloBtn = document.getElementById("tab-solo");
+      var tabOnlineBtn = document.getElementById("tab-online");
+      var onlineSetupBox = document.getElementById("online-setup-box");
+
+      tabSoloBtn.addEventListener("click", function () {
+        sfx.unlock();
+        state.isOnline = false;
+        state.localReady = false;
+        tabSoloBtn.classList.add("active");
+        tabOnlineBtn.classList.remove("active");
+        onlineSetupBox.classList.add("hidden");
+        syncRoundsAccessUI();
+        syncStartButtonState();
+      });
+
+      tabOnlineBtn.addEventListener("click", function () {
+        sfx.unlock();
+        state.isOnline = true;
+        state.localReady = false;
+        tabOnlineBtn.classList.add("active");
+        tabSoloBtn.classList.remove("active");
+        onlineSetupBox.classList.remove("hidden");
+        syncRoundsAccessUI();
+        updateLobbyUI();
+        try {
+          net.init();
+        } catch (e) {}
+      });
+
+      document.getElementById("btn-copy-code").addEventListener("click", function () {
+        var code = myRoomCodeEl.textContent;
+        if (!code || code === "----") return;
+        try {
+          var temp = document.createElement("textarea");
+          temp.value = code;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          onlineStatusText.textContent = "تم نسخ الكود: " + code;
+        } catch (e) {}
+      });
+
+      document.getElementById("btn-join-room").addEventListener("click", function () {
+        sfx.unlock();
+        syncPlayerNameUI();
+        net.join(joinRoomInput.value);
+      });
+
+      document.getElementById("btn-start-match").addEventListener("click", function () {
+        sfx.unlock();
+        syncPlayerNameUI();
+        if (!state.isOnline) {
+          startNewMatch();
+          return;
+        }
+        if (Object.keys(state.playersMap).length < 2) {
+          onlineStatusText.textContent = "يجب دخول لاعب واحد على الأقل قبل الضغط على Start!";
+          return;
+        }
+        state.localReady = true;
+        if (state.isHost) {
+          if (state.playersMap[state.myPeerId]) {
+            state.playersMap[state.myPeerId].name = getCleanPlayerName();
+            state.playersMap[state.myPeerId].ready = true;
+          }
+          net.broadcastRoomRoster();
+          updateLobbyUI();
+          checkAllPlayersReadyToStart();
+        } else {
+          if (state.playersMap[state.myPeerId]) {
+            state.playersMap[state.myPeerId].name = getCleanPlayerName();
+            state.playersMap[state.myPeerId].ready = true;
+          }
+          net.sendToHost({
+            type: "PLAYER_UPDATE",
+            name: getCleanPlayerName(),
+            ready: true
+          });
+          updateLobbyUI();
         }
       });
 
@@ -2989,27 +3331,14 @@
         sfx.enabled = !sfx.enabled;
         document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
         document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
-        if (sfx.enabled) sfx.cardFlip();
+        updateHomeScreenUI();
+        if (sfx.enabled) {
+          sfx.unlock();
+          sfx.cardFlip();
+        }
       });
 
-      document.getElementById("btn-restart").addEventListener("click", function () {
-        sfx.unlock();
-        stopTimer();
-        state.localReady = false;
-        setupModalEl.classList.add("hidden");
-        modalEl.classList.add("hidden");
-        updateAccountUI();
-        homeScreenEl.classList.remove("hidden");
-      });
-
-      document.getElementById("btn-back-to-home").addEventListener("click", function () {
-        sfx.unlock();
-        state.localReady = false;
-        setupModalEl.classList.add("hidden");
-        updateAccountUI();
-        homeScreenEl.classList.remove("hidden");
-      });
-
+      // Home Screen Buttons
       document.getElementById("home-play-solo-btn").addEventListener("click", function () {
         sfx.unlock();
         homeScreenEl.classList.add("hidden");
@@ -3034,382 +3363,135 @@
         openAccountModal();
       });
 
-      document.getElementById("home-sound-btn").addEventListener("click", function () {
-        sfx.enabled = !sfx.enabled;
-        document.getElementById("icon-sound-on").classList.toggle("hidden", !sfx.enabled);
-        document.getElementById("icon-sound-off").classList.toggle("hidden", sfx.enabled);
-        this.textContent = sfx.enabled ? "🔊 الصوت: مفعل" : "🔇 الصوت: مكتوم";
-        if (sfx.enabled) sfx.cardFlip();
+      homeSoundBtn.addEventListener("click", function () {
+        document.getElementById("btn-sound").click();
       });
 
-      for (var p = 0; p < presetButtons.length; p++) {
-        presetButtons[p].addEventListener("click", function () {
-          if (tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost) return;
-          for (var k = 0; k < presetButtons.length; k++) {
-            presetButtons[k].classList.remove("selected");
-          }
+      document.getElementById("btn-back-to-home").addEventListener("click", function () {
+        sfx.unlock();
+        setupModalEl.classList.add("hidden");
+        updateHomeScreenUI();
+        homeScreenEl.classList.remove("hidden");
+      });
+
+      // Account & Auth Event Listeners
+      document.getElementById("btn-open-account").addEventListener("click", function () {
+        sfx.unlock();
+        openAccountModal();
+      });
+      document.getElementById("hud-player-card").addEventListener("click", function () {
+        sfx.unlock();
+        openAccountModal();
+      });
+
+      var tabRegisterBtn = document.getElementById("tab-register");
+      var tabLoginBtn = document.getElementById("tab-login");
+
+      tabRegisterBtn.addEventListener("click", function () {
+        authMode = "register";
+        authErrorMsg.textContent = "";
+        tabRegisterBtn.classList.add("active");
+        tabLoginBtn.classList.remove("active");
+        avatarPickerWrap.classList.remove("hidden");
+        btnSubmitAuth.textContent = "إنشاء الحساب والدخول";
+      });
+
+      tabLoginBtn.addEventListener("click", function () {
+        authMode = "login";
+        authErrorMsg.textContent = "";
+        tabLoginBtn.classList.add("active");
+        tabRegisterBtn.classList.remove("active");
+        avatarPickerWrap.classList.add("hidden");
+        btnSubmitAuth.textContent = "تسجيل الدخول";
+      });
+
+      var avatarBtns = document.querySelectorAll(".avatar-opt-btn");
+      for (var av = 0; av < avatarBtns.length; av++) {
+        avatarBtns[av].addEventListener("click", function () {
+          for (var j = 0; j < avatarBtns.length; j++) avatarBtns[j].classList.remove("selected");
           this.classList.add("selected");
-          customRoundsInput.value = this.getAttribute("data-rounds");
-          var val = parseInt(customRoundsInput.value, 10);
-          if (!isNaN(val) && val >= 1) {
-            state.totalRounds = Math.min(50, val);
-            if (state.isOnline && state.isHost) net.broadcastRoomRoster();
-          }
+          selectedAvatar = this.getAttribute("data-avatar") || "👑";
+          document.getElementById("account-modal-badge").textContent = selectedAvatar;
         });
       }
 
-      customRoundsInput.addEventListener("input", function () {
-        if (tabOnlineBtn.classList.contains("active") && state.isConnected && !state.isHost) return;
-        for (var k = 0; k < presetButtons.length; k++) {
-          presetButtons[k].classList.remove("selected");
-        }
-        var val = parseInt(customRoundsInput.value, 10);
-        if (!isNaN(val) && val >= 1) {
-          state.totalRounds = Math.min(50, val);
-          if (state.isOnline && state.isHost) net.broadcastRoomRoster();
-        }
-      });
-
-      document.getElementById("btn-start-match").addEventListener("click", function () {
+      btnSubmitAuth.addEventListener("click", function () {
         sfx.unlock();
-        var myName = getCleanPlayerName();
-        var chosen = parseInt(customRoundsInput.value, 10);
-        if (isNaN(chosen) || chosen < 1) chosen = 1;
-        if (chosen > 50) chosen = 50;
-        if (!tabOnlineBtn.classList.contains("active") || !state.isConnected || state.isHost) {
-          state.totalRounds = chosen;
-        }
-        if (tabOnlineBtn.classList.contains("active")) {
-          if (!state.isConnected) {
-            btnStartMatch.disabled = true;
-            btnStartMatch.textContent = "بانتظار دخول لاعب للغرفة...";
-            onlineStatusText.style.color = "#fca5a5";
-            onlineStatusText.textContent = "لا يمكنك بدء اللعب قبل دخول لاعب واحد على الأقل إلى الغرفة!";
-            return;
-          }
-          state.isOnline = true;
-          state.localReady = true;
-          updateLobbyPlayersUI();
-          if (state.isHost) {
-            net.broadcastRoomRoster();
-            checkAllPlayersReadyToStart();
-          } else {
-            net.sendToHost({
-              type: "PLAYER_READY",
-              name: myName
-            });
-            onlineStatusText.style.color = "#fde047";
-            onlineStatusText.textContent = "تم تأكيد استعدادك! في انتظار ضغط باقي اللاعبين على Start...";
-          }
+        var uname = (authUsernameInput.value || "").trim();
+        var pass = (authPasswordInput.value || "").trim();
+        if (uname.length < 2) {
+          authErrorMsg.textContent = "يرجى إدخال اسم مستخدم من حرفين على الأقل.";
           return;
         }
-        setupModalEl.classList.add("hidden");
-        initRound(true);
-      });
-
-      tabSoloBtn.addEventListener("click", function () {
-        state.isOnline = false;
-        tabSoloBtn.classList.add("active");
-        tabOnlineBtn.classList.remove("active");
-        onlineSetupBox.classList.add("hidden");
-        syncRoundsControlLock();
-        btnStartMatch.disabled = false;
-        btnStartMatch.textContent = "ابدأ اللعب";
-      });
-
-      tabOnlineBtn.addEventListener("click", function () {
-        tabOnlineBtn.classList.add("active");
-        tabSoloBtn.classList.remove("active");
-        onlineSetupBox.classList.remove("hidden");
-        updateLobbyPlayersUI();
-        net.init();
-      });
-
-      if (playerNameInput) {
-        playerNameInput.addEventListener("input", function () {
-          getCleanPlayerName();
-          updateLobbyPlayersUI();
-          if (state.isConnected) {
-            if (state.isHost) {
-              net.broadcastRoomRoster();
-            } else {
-              net.sendToHost({ type: "HELLO", name: getCleanPlayerName() });
-            }
-          }
-        });
-      }
-
-      btnCopyCode.addEventListener("click", function () {
-        var code = state.myPeerId;
-        if (!code) return;
-        try {
-          var temp = document.createElement("textarea");
-          temp.value = code;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-          btnCopyCode.textContent = "تم النسخ ✓";
-          setTimeout(function () { btnCopyCode.textContent = "نسخ"; }, 1400);
-        } catch (e) {}
-      });
-
-      btnJoinRoom.addEventListener("click", function () {
-        net.init();
-        net.join(joinRoomInput.value);
-      });
-
-      joinRoomInput.addEventListener("input", function () {
-        if (this.value.trim().length === 5) {
-          net.init();
-          net.join(this.value);
+        if (pass.length < 4) {
+          authErrorMsg.textContent = "يرجى إدخال كلمة مرور من 4 أحرف على الأقل.";
+          return;
         }
-      });
 
-      modalActionBtn.addEventListener("click", function () {
-        sfx.unlock();
-        if (state.currentRound >= state.totalRounds) {
-          modalEl.classList.add("hidden");
-          state.localReady = false;
-          updateAccountUI();
-          homeScreenEl.classList.remove("hidden");
-        } else {
-          if (state.isOnline && state.isConnected) {
-            if (!state.isHost) return;
-            state.currentRound++;
-            var nextSeed = Math.floor(Math.random() * 900000) + 100000;
-            state.sharedSeed = nextSeed;
-            net.broadcast({
-              type: "NEXT_ROUND",
-              round: state.currentRound,
-              seed: nextSeed
-            });
-            initRound(false);
+        var db = getAccountsDB();
+        if (authMode === "register") {
+          if (db[uname]) {
+            authErrorMsg.textContent = "هذا الاسم مستخدم بالفعل، اختر اسماً آخر أو سجّل الدخول.";
             return;
           }
-          state.currentRound++;
-          initRound(false);
+          db[uname] = {
+            username: uname,
+            password: pass,
+            avatar: selectedAvatar,
+            bestScore: state.highscore || 0,
+            gamesPlayed: 0,
+            gamesWon: 0
+          };
+          saveAccountsDB(db);
+          safeSetStorage("tripeaks_active_user", uname);
+          syncAccountUI();
+          renderHUD();
+          accountModalEl.classList.add("hidden");
+        } else {
+          if (!db[uname] || db[uname].password !== pass) {
+            authErrorMsg.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
+            return;
+          }
+          safeSetStorage("tripeaks_active_user", uname);
+          syncAccountUI();
+          renderHUD();
+          accountModalEl.classList.add("hidden");
         }
+      });
+
+      document.getElementById("btn-close-account-guest").addEventListener("click", function () {
+        accountModalEl.classList.add("hidden");
+      });
+
+      document.getElementById("btn-close-profile").addEventListener("click", function () {
+        accountModalEl.classList.add("hidden");
+      });
+
+      document.getElementById("btn-logout-account").addEventListener("click", function () {
+        safeSetStorage("tripeaks_active_user", "");
+        state.currentUser = null;
+        state.playerAvatar = "👑";
+        syncAccountUI();
+        renderHUD();
+        accountModalEl.classList.add("hidden");
       });
 
       var resizeTimer = null;
       window.addEventListener("resize", function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(renderPyramid, 60);
+        resizeTimer = setTimeout(function () {
+          if (state.tableau.length > 0) renderBoard();
+        }, 90);
       });
 
-      document.getElementById("btn-open-account").addEventListener("click", openAccountModal);
-      document.getElementById("hud-player-card").addEventListener("click", openAccountModal);
-      document.getElementById("btn-close-account-guest").addEventListener("click", function () {
-        accountModalEl.classList.add("hidden");
-      });
-      document.getElementById("btn-close-profile").addEventListener("click", function () {
-        accountModalEl.classList.add("hidden");
-      });
+      syncAccountUI();
+      syncStartButtonState();
+      initRound(true);
+      stopTimer();
+      setupModalEl.classList.add("hidden");
+      homeScreenEl.classList.remove("hidden");
 
-      for (var av = 0; av < avatarOptButtons.length; av++) {
-        avatarOptButtons[av].addEventListener("click", function () {
-          for (var j = 0; j < avatarOptButtons.length; j++) {
-            avatarOptButtons[j].classList.remove("selected");
-          }
-          this.classList.add("selected");
-          selectedAuthAvatar = this.getAttribute("data-avatar") || "👑";
-        });
-      }
-
-      tabRegisterBtn.addEventListener("click", function () {
-        isRegisterMode = true;
-        tabRegisterBtn.classList.add("active");
-        tabLoginBtn.classList.remove("active");
-        avatarPickerWrap.classList.remove("hidden");
-        btnSubmitAuth.textContent = "إنشاء الحساب والدخول";
-        document.getElementById("account-modal-title").textContent = "إنشاء حساب جديد";
-        authErrorMsg.textContent = "";
-      });
-
-      tabLoginBtn.addEventListener("click", function () {
-        isRegisterMode = false;
-        tabLoginBtn.classList.add("active");
-        tabRegisterBtn.classList.remove("active");
-        avatarPickerWrap.classList.add("hidden");
-        btnSubmitAuth.textContent = "دخول للحساب";
-        document.getElementById("account-modal-title").textContent = "تسجيل الدخول";
-        authErrorMsg.textContent = "";
-      });
-
-      btnSubmitAuth.addEventListener("click", function () {
-        var username = (authUsernameInput.value || "").trim();
-        var password = (authPasswordInput.value || "").trim();
-        if (username.length < 2) {
-          authErrorMsg.textContent = "يرجى إدخال اسم مستخدم من حرفين على الأقل.";
-          return;
-        }
-        if (password.length < 4) {
-          authErrorMsg.textContent = "كلمة المرور يجب أن تتكون من 4 أحرف على الأقل.";
-          return;
-        }
-        var db = getAccountsDB();
-        var key = username.toLowerCase();
-
-        if (isRegisterMode) {
-          if (db[key]) {
-            authErrorMsg.textContent = "هذا الاسم مستخدم مسبقاً، اختر اسماً آخر أو سجل الدخول.";
-            return;
-          }
-          var newAcc = {
-            username: username,
-            password: password,
-            avatar: selectedAuthAvatar,
-            highscore: state.highscore || 0,
-            played: 0,
-            won: 0
-          };
-          db[key] = newAcc;
-          saveAccountsDB(db);
-          state.currentUser = newAcc;
-          state.playerName = username;
-          state.playerAvatar = selectedAuthAvatar;
-          safeSetStorage("tripeaks_active_user", username);
-          safeSetStorage("tripeaks_player_name", username);
-          authPasswordInput.value = "";
-          updateAccountUI();
-          renderHUD();
-          openAccountModal();
-        } else {
-          var existing = db[key];
-          if (!existing || existing.password !== password) {
-            authErrorMsg.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
-            return;
-          }
-          state.currentUser = existing;
-          state.playerName = existing.username;
-          state.playerAvatar = existing.avatar || "👑";
-          state.highscore = existing.highscore || 0;
-          safeSetStorage("tripeaks_active_user", existing.username);
-          safeSetStorage("tripeaks_player_name", existing.username);
-          safeSetStorage("tripeaks_highscore", state.highscore);
-          authPasswordInput.value = "";
-          updateAccountUI();
-          renderHUD();
-          openAccountModal();
-        }
-      });
-
-      document.getElementById("btn-logout-account").addEventListener("click", function () {
-        state.currentUser = null;
-        state.playerName = "اللاعب 1";
-        state.playerAvatar = "👑";
-        safeSetStorage("tripeaks_active_user", "");
-        updateAccountUI();
-        renderHUD();
-        openAccountModal();
-      });
-
-      window.addEventListener("load", function () {
-        generateAppIcons();
-        updateAccountUI();
-        renderHUD();
-        updateTimerUI();
-      });
-
-      function generateAppIcons() {
-        try {
-          var canvas = document.createElement("canvas");
-          canvas.width = 512;
-          canvas.height = 512;
-          var ctx = canvas.getContext("2d");
-          if (!ctx) return;
-
-          // Crimson Casino Background
-          var bgGrad = ctx.createRadialGradient(256, 200, 40, 256, 256, 360);
-          bgGrad.addColorStop(0, "#9e1526");
-          bgGrad.addColorStop(1, "#3b040a");
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, 512, 512);
-
-          // Gold Border
-          ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 18;
-          ctx.strokeRect(18, 18, 476, 476);
-
-          // Back Card (Left tilted)
-          ctx.save();
-          ctx.translate(215, 200);
-          ctx.rotate(-0.22);
-          ctx.fillStyle = "#f8fafc";
-          ctx.beginPath();
-          ctx.roundRect(-80, -110, 160, 220, 20);
-          ctx.fill();
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = "#cbd5e1";
-          ctx.stroke();
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "900 72px Arial";
-          ctx.textAlign = "center";
-          ctx.fillText("♠", 0, 20);
-          ctx.restore();
-
-          // Front Card (Right tilted)
-          ctx.save();
-          ctx.translate(295, 200);
-          ctx.rotate(0.18);
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.roundRect(-80, -110, 160, 220, 20);
-          ctx.fill();
-          ctx.lineWidth = 7;
-          ctx.strokeStyle = "#fbbf24";
-          ctx.stroke();
-          ctx.fillStyle = "#d90429";
-          ctx.font = "900 84px Arial";
-          ctx.textAlign = "center";
-          ctx.fillText("♥", 0, 28);
-          ctx.restore();
-
-          // Crown Emblem
-          ctx.fillStyle = "#fde047";
-          ctx.beginPath();
-          ctx.moveTo(186, 356);
-          ctx.lineTo(212, 318);
-          ctx.lineTo(256, 346);
-          ctx.lineTo(300, 318);
-          ctx.lineTo(326, 356);
-          ctx.closePath();
-          ctx.fill();
-
-          // BOYKA Title
-          ctx.fillStyle = "#fde047";
-          ctx.font = "900 74px Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("BOYKA", 256, 434);
-
-          ctx.fillStyle = "#fef3c7";
-          ctx.font = "700 28px Arial, sans-serif";
-          ctx.fillText("SOLITAIRE", 256, 472);
-
-          var pngDataUrl = canvas.toDataURL("image/png");
-          var appleLink = document.getElementById("apple-touch-icon-link");
-          if (appleLink) appleLink.href = pngDataUrl;
-
-          var manifestObj = {
-            name: "Boyka Solitaire",
-            short_name: "Boyka Solitaire",
-            start_url: ".",
-            display: "standalone",
-            orientation: "landscape",
-            background_color: "#4a040c",
-            theme_color: "#4a040c",
-            icons: [
-              { src: pngDataUrl, sizes: "512x512", type: "image/png" }
-            ]
-          };
-          var manifestLink = document.getElementById("web-manifest-link");
-          if (manifestLink) {
-            manifestLink.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifestObj));
-          }
-        } catch (e) {}
-      }
-
+      // Attempt to lock screen orientation to landscape on supported mobile browsers
       function tryLockLandscape() {
         try {
           if (screen.orientation && screen.orientation.lock) {
@@ -3417,8 +3499,68 @@
           }
         } catch (e) {}
       }
-
       document.addEventListener("click", tryLockLandscape, { once: true });
+
+      if (btnPauseOnline) {
+        btnPauseOnline.addEventListener("click", function () {
+          if (!state.isOnline || !state.isConnected || state.isGameOver || state.isPaused) return;
+          sfx.unlock();
+          pauseModalTitleEl.textContent = "طلب إيقاف مؤقت";
+          pauseModalSubtitleEl.textContent = "تم إرسال الطلب، في انتظار موافقة الخصم...";
+          pauseApprovalActions.classList.add("hidden");
+          pauseCountdownBox.classList.add("hidden");
+          btnResumeNow.classList.add("hidden");
+          btnCancelPauseReq.classList.remove("hidden");
+          pauseModalEl.classList.remove("hidden");
+
+          var payload = { type: "PAUSE_REQUEST", requesterName: getCleanPlayerName() };
+          if (state.isHost) {
+            net.broadcast(payload);
+          } else {
+            net.sendToHost(payload);
+          }
+        });
+      }
+
+      if (btnCancelPauseReq) {
+        btnCancelPauseReq.addEventListener("click", function () {
+          pauseModalEl.classList.add("hidden");
+        });
+      }
+
+      if (btnApprovePause) {
+        btnApprovePause.addEventListener("click", function () {
+          if (state.isHost) {
+            net.broadcast({ type: "PAUSE_START" });
+            startOnlinePauseCountdown();
+          } else {
+            net.sendToHost({ type: "PAUSE_APPROVED" });
+            startOnlinePauseCountdown();
+          }
+        });
+      }
+
+      if (btnRejectPause) {
+        btnRejectPause.addEventListener("click", function () {
+          pauseModalEl.classList.add("hidden");
+          if (state.isHost) {
+            net.broadcast({ type: "PAUSE_REJECTED" });
+          } else {
+            net.sendToHost({ type: "PAUSE_REJECTED" });
+          }
+        });
+      }
+
+      if (btnResumeNow) {
+        btnResumeNow.addEventListener("click", function () {
+          resumeFromOnlinePause();
+          if (state.isHost) {
+            net.broadcast({ type: "PAUSE_RESUME" });
+          } else {
+            net.sendToHost({ type: "PAUSE_RESUME" });
+          }
+        });
+      }
     })();
   </script>
 </body>
